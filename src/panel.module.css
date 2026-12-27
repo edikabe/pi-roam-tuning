@@ -293,3 +293,59 @@ body:has(.marker[data-tuning-width="full"])
 [aria-pressed="true"] .sample {
 	color: var(--tuning-accent);
 }
+.panel {
+	container-type: inline-size;
+}
+.section {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.15rem;
+}
+.tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.2rem;
+	padding: 0.22rem;
+	background: var(--semantic-color-background-fill-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	margin-bottom: 0.55rem;
+}
+.tabs button {
+	flex: auto;
+	padding: 0.52rem 0.45rem;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--tuning-muted);
+	cursor: pointer;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: transparent;
+}
+.tabs button:hover {
+	background: var(--tuning-hover);
+	color: var(--semantic-color-text-primary);
+}
+.tabs button[aria-current] {
+	color: var(--tuning-accent);
+	background: var(--semantic-color-background-canvas);
+	font-weight: 600;
+	box-shadow: 0 1px 3px #0002;
+}
+.jump {
+	display: none;
+	margin-bottom: 0.6rem;
+}
+@container (width < 35rem) {
+	.tabs {
+		display: none;
+	}
+	.jump {
+		display: block;
+	}
+}
+.panel :is(select, .filters input, .minor, .reset button, .widths button) {
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+.reset svg {
+	inline-size: 1rem;
+	block-size: 1rem;
+}

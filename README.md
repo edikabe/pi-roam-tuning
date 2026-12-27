@@ -2,13 +2,33 @@
 
 [Français](README.fr.md)
 
-Personalize Pi Roam on this device. Open **your name → Your preferences → Tuning**. Settings apply immediately. Select **Restore defaults** and confirm to reset Tuning only.
+Personalize Pi Roam on this device. Open **your name → Your preferences → Tuning**. Settings apply immediately. Use the tabs at the top or the section menu on a small screen.
 
-## What you can change
+## Appearance
 
+- **Theme**: keep Pi Roam or choose Graphite, Midnight, Nord or OLED. All follow Pi’s light/dark setting. OLED uses a black canvas in dark mode.
+- **Accent color**: follow the theme or pick one of eight colors for links, focus and selected controls. Folder colors stay independent.
+- **Corners**: keep the native style or use square, soft or rounded corners on controls that use Pi’s shared styles. **Reduce motion** shortens movement transitions without hiding activity indicators.
+
+## Typography
+
+Preview your choices on sample text. Choose the font for plugin README files, changelogs and help topics. **Interface** is the default; **Pi Roam** restores the original typography. System, serif and monospace fonts are also available. Code keeps its own font.
+
+With Coding enabled, set separate fonts and sizes for conversation messages and sidebar labels. The composer, other documents and Pi’s text size preference are unchanged.
+
+## Conversations
+
+- **Tint my messages**: distinguish your messages from replies using the accent color.
+- **Conversation width** (desktop): choose **Narrow**, **Default**, **Wide** or **Full width**. The conversation and composer share the available space in their pane. **Default** leaves Pi’s width untouched.
+
+## Sidebar
+
+- **Highlight the current conversation**: add an accent stripe and a tinted background to its row.
 - **Keep the sidebar in all apps** (owners, desktop): jump between Home, Tasks, Agent activity, Plugins, standalone resources and settings with Coding’s sidebar on the left. Resize or collapse it manually and jump back to a session. Coding keeps the width and collapse state. Turning this off restores each app’s layout without hiding Coding’s own sidebar. The former Plugins switch keeps your choice and is also in **Global settings → This Pi**.
 - **Project folders**: open **… → Customize folder…** on a project or pick one in Tuning. Choose from 31 colors, 32 icons that take the folder color and 240 emoji, or keep the default folder. Browse 11 categories or search by English or French name, with or without accents. Arrow keys move through the grid; Enter or Space selects an item. Reset one folder or turn off the whole feature without losing your choices. Nothing renames the project or changes what other people see.
-- **Conversation width** (desktop): choose **Narrow**, **Default**, **Wide** or **Full width**. The conversation and composer share the available space in their pane. **Default** leaves Pi’s width untouched.
+
+## Shortcuts
+
 - **Command menu** (owners): press **⌘K** or **Ctrl+K**. Search by plugin name, original title or ID (for example `edikabe.tasks`), or type **My plugins** to browse the list. This works independently of the dock. Turn off **Show my plugins in the command menu** to remove these commands.
 - **Shortcut dock** (desktop): use the gear above the folders to select a source (Global or a project) and add an app or a resource with a view. Reorder or remove up to eight shortcuts. A missing resource disappears from the dock but stays removable in Tuning. An empty list stays empty. Turning the dock off keeps the list.
 
@@ -16,13 +36,17 @@ The dock starts on for owners only, with Tasks, Agent activity and Plugins when 
 
 The command menu follows active plugins in **Yours**, including installed plugins but not built-ins. Tuning opens its preferences. Other entries open a listed app (with the same session panes as the dock), a visible resource in the current workspace or inherited from above, or an accessible workspace container. If there are multiple destinations, choose one in the menu. If there are none, the plugin’s details open instead. No resources are created.
 
+## Reset and upgrade
+
+In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder choices, shortcuts, command menu, conversation width and sidebar preferences. Both actions require confirmation. Upgrading from 0.5.0 preserves your existing preferences.
+
 **Upgrading from 0.4.0:** to avoid an error when the old version shuts down, close Pi Roam pages before applying, then reopen them. If a page was open, refresh it after the update. Version 0.5.0 fixes this for future hot reloads.
 
 ## Compatibility and privacy
 
 Tested with Pi Roam 1.12.0. Web only: no server, worker or agent tools. The browser keeps versioned preferences per person, including the original 0.1.0 sidebar choice. Shortcuts store IDs rather than names, URLs or permissions. Pi resolves access and navigation. Disable **Tuning** in Plugins to remove all effects.
 
-The panel, folder controls and dock use Pi’s preferences and Coding rail extension points. The width setting targets Coding’s transcript and start layout. Pi doesn’t expose a self-contained sidebar: a page hold renders the rail next to the original main area via a React portal. Coding keeps its own sidebar, and apps that control their own chrome (such as the guided tour) stay untouched. A local, sessionless message route avoids mounting a second composer and never enters the address bar. No core edits or click interception. If Coding is off or expected layout markers are missing, each app keeps its native layout. Retest after Pi updates.
+Appearance follows Pi’s design tokens and scoped page markers, without downloading fonts or changing the native theme preference. The panel, folder controls and dock use Pi’s preferences and Coding rail extension points. The width setting targets Coding’s transcript and start layout. Pi doesn’t expose a self-contained sidebar: a page hold renders the rail next to the original main area via a React portal. Coding keeps its own sidebar, and apps that control their own chrome (such as the guided tour) stay untouched. A local, sessionless message route avoids mounting a second composer and never enters the address bar. No core edits or click interception. If Coding is off or expected layout markers are missing, the extra sidebar stays out of the way. Appearance and documentation settings do not require Coding. Retest after Pi updates.
 
 ## Local development
 

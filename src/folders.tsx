@@ -30,7 +30,7 @@ export function registerFolders(self: FacetSelf) {
 			icon: FolderIcon,
 			appliesTo: (row) =>
 				row.kind === "workspace" && row.workspaceKind === Project.name && row.presence.kind === "present",
-			run: async (row) => openModalRoute(MeModalRoute, [section, row.workspace]),
+			run: async (row) => openModalRoute(MeModalRoute, [section, "sidebar", row.workspace]),
 		},
 	]);
 }

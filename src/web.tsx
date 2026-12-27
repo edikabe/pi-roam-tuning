@@ -13,6 +13,7 @@ import {
 import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
 import { Commands } from "@earendil-works/pi-roam/v1/web/kit";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
+import { AppearanceMarker } from "./appearance/marker.tsx";
 import { PluginCommands } from "./commands.tsx";
 import { DockSection } from "./dock.tsx";
 import { registerFolders } from "./folders.tsx";
@@ -63,7 +64,7 @@ export default defineFacet((host, self) => {
 			plugins: {
 				"edikabe.tuning": {
 					description:
-						"Personnalise la barre latérale, les couleurs et icônes de projets, la largeur des conversations, le menu de commandes et les raccourcis sur cet appareil.",
+						"Personnalise les thèmes, les polices, les discussions, la barre latérale, les dossiers et les raccourcis sur cet appareil.",
 				},
 			},
 		},
@@ -80,6 +81,7 @@ export default defineFacet((host, self) => {
 		live.contribute(Commands, declarations);
 		pageHold(live, Tuning);
 		pageHold(live, WidthMarker);
+		pageHold(live, AppearanceMarker);
 		pageHold(live, () => <PluginCommands declarations={declarations} />);
 	});
 });

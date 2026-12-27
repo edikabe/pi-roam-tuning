@@ -17,9 +17,12 @@ import {
 } from "@earendil-works/pi-roam/v1/web";
 import type { PreferenceSectionProps } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useState } from "react";
+import { AppearanceEditor, Highlight, TypographyEditor } from "./appearance/editor.tsx";
+import { appearance, choice, defaults } from "./appearance/options.ts";
 import { DockEditor } from "./dock.tsx";
 import { FolderEditor } from "./folders.tsx";
 import { messages } from "./messages.ts";
+import { navigation } from "./navigation.ts";
 import styles from "./panel.module.css";
 import { showCommands, sidebar, useReset } from "./settings.ts";
 
@@ -64,38 +67,103 @@ function CommandSetting() {
 }
 
 export function Panel(props: PreferenceSectionProps) {
-	const { t } = useMessages(messages);
 	const apps = useRegistry(Apps);
-	if (apps?.byId.has(CodingApp)) return <CodingPreferences {...props} />;
+	return apps?.byId.has(CodingApp) ? <CodingPreferences {...props} /> : <Preferences {...props} coding={false} />;
+}
+
+function CodingPreferences(props: PreferenceSectionProps) {
+	const { t } = useMessages(messages);
+	const pi = useWorkspace(PI_WORKSPACE, ["info"]);
+	if (pi.kind === "loading") return <p>{t("loading")}</p>;
+	// Never query places if the root is not visible.
+	return <Preferences {...props} coding root={pi.kind === "ready" ? pi.held.data.info.workspace : undefined} />;
+}
+
+function Preferences({
+	piece,
+	onPiece,
+	coding,
+	root,
+}: PreferenceSectionProps & { coding: boolean; root?: WorkspaceId }) {
+	const { t } = useMessages(messages);
+	const me = useMe();
+	const owner = me?.kind === "person" && me.owner;
+	const { available, active, project } = navigation(piece, coding, owner, root !== undefined);
+	function change(raw: string) {
+		const next = choice(available, raw);
+		if (next && next !== active) onPiece(next === "appearance" ? [] : [next], "replace");
+	}
 	return (
-		<div className={styles.panel}>
-			<CommandSetting />
-			<p data-tuning-no-coding="">{t("noCoding")}</p>
+		<div data-tuning-panel="" className={styles.panel}>
+			<div>
+				<nav className={styles.tabs} aria-label={t("sections")}>
+					{available.map((tab) => (
+						<button
+							type="button"
+							data-tuning-tab={tab}
+							key={tab}
+							aria-current={tab === active ? "page" : undefined}
+							onClick={() => change(tab)}
+						>
+							{t(tab === "dock" ? "shortcuts" : tab)}
+						</button>
+					))}
+				</nav>
+				<select
+					className={styles.jump}
+					data-tuning-jump=""
+					aria-label={t("sections")}
+					value={active}
+					onChange={(event) => change(event.target.value)}
+				>
+					{available.map((tab) => (
+						<option key={tab} value={tab}>
+							{t(tab === "dock" ? "shortcuts" : tab)}
+						</option>
+					))}
+				</select>
+				<p className={styles.hint}>{t("device")}</p>
+				{!coding ? (
+					<p className={styles.hint} data-tuning-no-coding="">
+						{t("noCoding")}
+					</p>
+				) : null}
+			</div>
+			<div data-tuning-section={active} className={styles.section} key={active}>
+				{active === "appearance" ? <AppearanceEditor /> : null}
+				{active === "typography" ? <TypographyEditor coding={coding} /> : null}
+				{active === "conversations" ? (
+					<>
+						<WidthEditor />
+						<Highlight area="conversations" />
+					</>
+				) : null}
+				{active === "sidebar" ? (
+					<>
+						{owner ? (
+							<RowList>
+								<SidebarSetting />
+							</RowList>
+						) : null}
+						<Highlight area="sidebar" />
+						{root ? <PlacesEditor root={root} selected={project} key={project} dock={false} /> : null}
+					</>
+				) : null}
+				{active === "dock" ? (
+					<>
+						{root ? <PlacesEditor root={root} dock /> : null}
+						<CommandSetting />
+					</>
+				) : null}
+			</div>
+			<Restore key={`reset-${active}`} showLook={active === "appearance" || active === "typography"} />
 		</div>
 	);
 }
 
-function CodingPreferences({ piece }: PreferenceSectionProps) {
-	const { t } = useMessages(messages);
-	const pi = useWorkspace(PI_WORKSPACE, ["info"]);
-	if (pi.kind === "loading") return <p>{t("loading")}</p>;
-	// A guest without a visible root can still tune the reading width. Do not query places or resources.
-	if (pi.kind !== "ready")
-		return (
-			<div data-tuning-panel="" className={styles.panel}>
-				<p className={styles.hint}>{t("device")}</p>
-				<CommandSetting />
-				<WidthEditor />
-				<Restore />
-			</div>
-		);
-	return <Preferences root={pi.held.data.info.workspace} selected={piece[0]} key={piece[0]} />;
-}
-
-function Preferences({ root, selected }: { root: WorkspaceId; selected?: string }) {
-	const { t, locale } = useMessages(messages);
+function PlacesEditor({ root, selected, dock }: { root: WorkspaceId; selected?: string; dock: boolean }) {
+	const { locale } = useMessages(messages);
 	const names = useNames();
-	const me = useMe();
 	const places = useRolePlaces(root, { containers: true });
 	function place(row: RolePlaceRow): Place {
 		return {
@@ -118,55 +186,53 @@ function Preferences({ root, selected }: { root: WorkspaceId; selected?: string 
 			: [];
 	const global = places.kind === "ready" ? places.rows.find((r) => r.workspace === root) : undefined;
 	const sources = global ? [place(global), ...projects] : projects;
-	return (
-		<div data-tuning-panel="" className={styles.panel}>
-			<p className={styles.hint}>{t("device")}</p>
-			{selected === "dock" ? <DockEditor sources={sources} /> : null}
-			<section>
-				<h3>{t("sidebar")}</h3>
-				{me?.kind === "person" && me.owner ? (
-					<RowList>
-						<SidebarSetting />
-					</RowList>
-				) : null}
-				<FolderEditor projects={projects} selected={selected} status={places.kind} />
-			</section>
-			<WidthEditor />
-			<CommandSetting />
-			{selected !== "dock" ? <DockEditor sources={sources} /> : null}
-			<Restore />
-		</div>
+	return dock ? (
+		<DockEditor sources={sources} />
+	) : (
+		<section>
+			<FolderEditor projects={projects} selected={selected} status={places.kind} />
+		</section>
 	);
 }
 
-function Restore() {
+function Restore({ showLook }: { showLook: boolean }) {
 	const { t } = useMessages(messages);
 	const reset = useReset();
-	const [ask, setAsk] = useState(false);
+	const [, setLook] = usePageSlot(appearance);
+	const [ask, setAsk] = useState<"look" | "all" | null>(null);
 	return (
 		<div className={styles.reset}>
 			{ask ? (
 				<>
-					<span>{t("resetAsk")}</span>
-					<button type="button" data-tuning-cancel="" onClick={() => setAsk(false)}>
+					<span>{t(ask === "look" ? "resetLookAsk" : "resetAsk")}</span>
+					<button type="button" data-tuning-cancel="" onClick={() => setAsk(null)}>
 						{t("cancel")}
 					</button>
 					<button
 						type="button"
 						data-tuning-confirm=""
 						onClick={() => {
-							reset();
-							setAsk(false);
+							if (ask === "look") setLook(defaults);
+							else reset();
+							setAsk(null);
 						}}
 					>
 						{t("resetNow")}
 					</button>
 				</>
 			) : (
-				<button type="button" data-tuning-reset="" onClick={() => setAsk(true)}>
-					<RestartAltIcon />
-					{t("reset")}
-				</button>
+				<>
+					{showLook ? (
+						<button type="button" data-tuning-reset-look="" onClick={() => setAsk("look")}>
+							<RestartAltIcon />
+							{t("resetLook")}
+						</button>
+					) : null}
+					<button type="button" data-tuning-reset="" onClick={() => setAsk("all")}>
+						<RestartAltIcon />
+						{t("reset")}
+					</button>
+				</>
 			)}
 		</div>
 	);

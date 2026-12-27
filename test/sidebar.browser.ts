@@ -1,50 +1,25 @@
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
-import { after, before, test } from "node:test";
+import { join } from "node:path";
+import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx, Workspace } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { DocumentKind, DocumentView } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
 import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
-	ids,
 	type OpenedPage,
 	openPage,
 	owner,
 	PHONE,
 	person,
-	TEST_MODEL_PROVIDER,
-	testModelProvider,
 } from "@earendil-works/pi-roam/v1/testing";
-
 import { Sample } from "./fixture/contract.ts";
+import { go, language, ME, makeSession, PANEL_READY, plugins, ROOT, select, shown, sourceOnly } from "./page.ts";
 
-// Test the folder source like production: contracts belong to the host, not the plugin's dev dependencies.
-let ROOT: string;
-const plugins = [TEST_MODEL_PROVIDER];
-// Tuning has no npm runtime dependencies. Stage only the plugin; a development manifest change
-// would require a full npm install and global Apply instead of a targeted Check again.
-const sourceOnly = (path: string) =>
-	![".git", "node_modules", "test", "package.json", "package-lock.json"].includes(basename(path));
-before(async () => {
-	ROOT = await mkdtemp(join(tmpdir(), "tuning-page-"));
-	await cp(join(import.meta.dirname, ".."), ROOT, {
-		recursive: true,
-		filter: sourceOnly,
-	});
-	plugins.push(ROOT);
-});
-after(async () => {
-	if (ROOT) await rm(ROOT, { recursive: true, force: true });
-});
 const PLUGINS = "/?app=pi.chrome.plugins";
-const ME = "/?app=pi.coding.app&modal=pi.chrome.me/tuning";
-const PANEL_READY = "[data-tuning-panel]";
 const SHORTCUTS = "[data-tuning-dock]";
 const MANAGE = "[data-tuning-manage]";
 const PLUGIN_LINK = '[data-tuning-link="pi.chrome.plugins"]';
@@ -55,31 +30,6 @@ const LIST = "[data-chrome-plugins]";
 const SETTINGS = "[data-coding-pi-settings]";
 const SETTING = "[data-tuning-setting]";
 const LINK = "[data-chrome-plugins-row]";
-const shown = (selector: string) => `document.querySelector('${selector}')?.getClientRects().length > 0`;
-
-async function makeSession(page: OpenedPage) {
-	const pi = await page.server.host.root(async (root) => (await root.get(Things, {})).pi({}, root), ctx);
-	const provider = await testModelProvider(page.server, { workspace: pi, by: page.as, script: ["Ready."] }, ctx);
-	const model = { provider, model: ids.model("faux-1"), thinking: "off" } as const;
-	return page.server.host.root(async (root) => {
-		const made = await makeWorkspace(
-			await root.get(Things, {}),
-			SessionWorkspace,
-			{ workspace: pi, name: "My session", input: { model }, by: { kind: "person", person: page.as.person } },
-			root,
-		);
-		return made.workspace;
-	}, ctx);
-}
-
-async function language(page: OpenedPage, value: string) {
-	const client = await page.server.client(page.as, ctx);
-	await client.root(
-		async (root) => (await root.get(MyPreferences, { key: "pi.chrome.language" })).set({ version: 1, value }, root),
-		ctx,
-	);
-}
-
 const HOME = "/?app=pi.home.app";
 const MAIN = '[data-frame] > main[data-command-scope="main"]';
 async function checkSidebar(page: OpenedPage) {
@@ -122,6 +72,7 @@ test(
 			await b.back();
 			await b.wait(shown("[data-home-view]"));
 			await b.click(MANAGE);
+			await go(page, "sidebar");
 			await b.click(SETTING);
 			await b.wait(`!document.querySelector('${SIDEBAR}')`);
 			assert.equal((await b.box(MAIN)).x, 0);
@@ -268,6 +219,9 @@ test("non-owner gets no sidebar on a direct Plugins URL", { skip: BROWSER_SKIP }
 		await page.browser.escape();
 		await page.open(ME);
 		await page.browser.wait(shown(PANEL_READY));
+		await go(page, "sidebar");
+		assert.ok(await page.browser.evaluate(`!document.querySelector('${SETTING}')`));
+		if (await page.browser.evaluate(`!!document.querySelector('[data-tuning-tab="dock"]')`)) await go(page, "dock");
 		assert.ok(
 			await page.browser.evaluate(
 				`!document.querySelector('${SETTING}, [data-tuning-commands], ${PLUGIN_LINK}, option[value="app:pi.chrome.plugins"]')`,
@@ -299,6 +253,9 @@ test("Plugins still works without Coding", { skip: BROWSER_SKIP }, async () => {
 		await b.wait(shown("[data-chrome-plugin-view]"));
 		await page.open(`${PLUGINS}&modal=pi.chrome.me/tuning`);
 		await b.wait(shown("[data-tuning-no-coding]"));
+		await go(page, "typography");
+		await b.wait(shown('[data-tuning-font="docs"]'));
+		assert.ok(await b.evaluate(`!document.querySelector('[data-tuning-font="chat"], [data-tuning-tab="sidebar"]')`));
 		await page.open(HOME);
 		await b.wait(shown("[data-home-view]"));
 		assert.equal((await b.box(MAIN)).x, 0);
@@ -358,6 +315,7 @@ test(
 			const glyph = `[data-coding-fold="${folder}"] [data-tuning-color="emerald"]`;
 			await language(page, "fr");
 			await page.open(ME);
+			await go(page, "sidebar");
 			await b.wait(shown(search));
 			assert.equal(await b.evaluate(buttonCount), 272);
 			await b.click('button[data-tuning-color="emerald"]');
@@ -446,6 +404,12 @@ test(
 			assert.equal(await b.evaluate(`document.querySelector('[data-tuning-project]').value`), folder);
 			await b.click('[data-tuning-panel] button[data-tuning-color="iris"]');
 			await b.click('[data-tuning-icon="🚀"]');
+			assert.ok(
+				await b.evaluate(
+					`new Set([...document.querySelectorAll('[data-tuning-panel] button[data-tuning-color]')].map(e=>getComputedStyle(e.firstElementChild).backgroundColor)).size===32`,
+				),
+			);
+			await go(page, "conversations");
 			await b.click('[data-width-option="compact"]');
 			assert.ok((await b.box(content)).width < normal);
 			assert.ok((await b.box("[data-composer]")).width < composer);
@@ -455,11 +419,6 @@ test(
 			const full = (await b.box(content)).width;
 			await b.click('[data-width-option="wide"]');
 			await b.wait(`!!document.querySelector('[data-tuning-width="wide"]')`);
-			assert.ok(
-				await b.evaluate(
-					`new Set([...document.querySelectorAll('[data-tuning-panel] button[data-tuning-color]')].map(e=>getComputedStyle(e.firstElementChild).backgroundColor)).size===32`,
-				),
-			);
 			assert.equal((await b.box(RAIL)).width, railWidth);
 			assert.ok((await b.box(content)).width < full);
 			assert.ok((await b.box("[data-composer]")).width > composer);
@@ -484,13 +443,6 @@ test(
 	},
 );
 
-async function select(page: OpenedPage, selector: string, value: string) {
-	const b = page.browser;
-	await b.wait(`!!document.querySelector('${selector} option[value="${value}"]')`);
-	await b.evaluate(
-		`(()=>{const e=document.querySelector('${selector}');e.value='${value}'; e.dispatchEvent(new Event('change',{bubbles:true}));})()`,
-	);
-}
 test("Dock adds, reorders, opens and removes a resource, including in Plugins", { skip: BROWSER_SKIP }, async () => {
 	const page = await openPage({ plugins, as: owner, viewport: DESKTOP }, ctx);
 	const b = page.browser;
@@ -582,11 +534,13 @@ test(
 			const folder = await makeProject(page, "Home");
 			const marked = `[data-coding-fold="${folder}"] [data-tuning-color="mint"]`;
 			await page.open(ME);
-			await b.wait(shown("[data-tuning-project]"));
 			await language(page, "en");
+			await go(page, "conversations");
 			await b.wait(`document.querySelector('${PANEL_READY}').textContent.includes('Conversation width')`);
+			await b.click('[data-width-option="compact"]');
+			await go(page, "sidebar");
+			await b.wait(shown("[data-tuning-project]"));
 			assert.match(await b.text(PANEL_READY), /Folder colors and icons/);
-			assert.match(await b.text(PANEL_READY), /Shortcut dock/);
 			await b.click('button[data-tuning-color="mint"]');
 			await b.wait(shown(marked));
 			await b.click("[data-tuning-folders]");
@@ -596,17 +550,21 @@ test(
 			await b.click("[data-tuning-clear]");
 			await b.wait(`!document.querySelector('${marked}')`);
 			await b.click('button[data-tuning-color="mint"]');
-			await b.click('[data-width-option="compact"]');
 			await b.click(SETTING);
+			await go(page, "dock");
+			assert.match(await b.text(PANEL_READY), /Shortcut dock/);
 			await b.click("[data-tuning-show-dock]");
 			await b.click("[data-tuning-commands]");
 			await b.click("[data-tuning-reset]");
 			await language(page, "fr");
 			await b.wait(`document.querySelector('[data-tuning-confirm]')?.textContent==='Réinitialiser'`);
-			assert.match(await b.text(PANEL_READY), /Couleurs et icônes des dossiers/);
-			assert.match(await b.text(PANEL_READY), /Largeur des conversations/);
+			assert.match(await b.text(PANEL_READY), /Barre latérale/);
 			assert.match(await b.text(PANEL_READY), /Dock de raccourcis/);
 			await b.click("[data-tuning-cancel]");
+			await go(page, "sidebar");
+			assert.match(await b.text(PANEL_READY), /Couleurs et icônes des dossiers/);
+			await go(page, "conversations");
+			assert.match(await b.text(PANEL_READY), /Largeur des conversations/);
 			await b.reload();
 			await b.wait(shown(marked));
 			await b.wait(shown('[data-width-option="compact"][aria-pressed="true"]'));
@@ -616,6 +574,7 @@ test(
 			await b.wait(shown(PLUGIN_LINK));
 			await b.reload();
 			await b.wait(shown('[data-width-option="normal"][aria-pressed="true"]'));
+			await go(page, "dock");
 			await b.wait(shown('[data-tuning-commands][aria-checked="true"]'));
 			await b.wait(shown(`[data-coding-fold="${folder}"] [data-tuning-color="plain"]`));
 			await b.click("[data-me-close]");
@@ -663,6 +622,7 @@ test(
 			await b.enter();
 			await b.wait(shown(PANEL_READY));
 			await language(page, "fr");
+			await go(page, "dock");
 			await b.wait(`document.querySelector('${PANEL_READY}').textContent.includes('Afficher mes plugins')`);
 			await b.click("[data-me-close]");
 			await commandMenu(page, "mes plugins");
@@ -672,7 +632,7 @@ test(
 			await commandMenu(page, "Tuning");
 			await b.wait(shown(rowFor("Tuning")));
 			await b.enter();
-			await b.wait(shown(PANEL_READY));
+			await go(page, "dock");
 			await b.click("[data-tuning-commands]");
 			await b.click("[data-me-close]");
 			await commandMenu(page, "");
@@ -937,7 +897,9 @@ if (previous)
 					await b.wait(shown("[data-home-view]"));
 					assert.equal((await b.box(MAIN)).x, 0);
 					await page.open(ME);
+					await go(page, "dock");
 					await b.wait(shown('[data-tuning-commands][aria-checked="true"]'));
+					await go(page, "sidebar");
 					await b.wait(shown("[data-tuning-category]"));
 					if (hasPanel) {
 						await b.wait(shown(`[data-coding-fold="${folder}"] [data-tuning-color="mint"]`));

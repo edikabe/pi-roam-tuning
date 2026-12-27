@@ -2,13 +2,33 @@
 
 [English](README.md)
 
-Personnalise Pi Roam sur cet appareil. Ouvre **ton nom → Vos préférences → Tuning**. Les changements sont immédiats. Choisis **Rétablir les réglages par défaut** et confirme pour réinitialiser uniquement Tuning.
+Personnalise Pi Roam sur cet appareil. Ouvre **ton nom → Vos préférences → Tuning**. Les changements sont immédiats. Utilise les onglets en haut du panneau ou le menu des rubriques sur petit écran.
 
-## Ce que tu peux régler
+## Apparence
 
+- **Thème** : garde Pi Roam ou choisis Graphite, Midnight, Nord ou OLED. Tous suivent le mode clair ou sombre de Pi. OLED utilise un fond noir en mode sombre.
+- **Couleur d’accent** : suis le thème ou choisis l’une des huit couleurs pour les liens, le focus et les contrôles sélectionnés. Les couleurs des dossiers restent indépendantes.
+- **Angles** : garde le style natif ou choisis des angles droits, adoucis ou arrondis pour les contrôles qui utilisent les styles communs de Pi. **Réduire les animations** raccourcit les transitions de mouvement sans masquer les indicateurs d’activité.
+
+## Typographie
+
+Prévisualise tes choix sur des exemples. Choisis la police des README, des notes de version et de l’aide des plugins. **Interface** est sélectionnée par défaut ; **Pi Roam** rétablit la typographie d’origine. Tu peux aussi choisir Système, Avec empattements ou Monospace. Le code garde sa police.
+
+Lorsque Coding est activé, règle séparément la police et la taille des messages des discussions et des libellés de la barre latérale. La zone de saisie, les autres documents et la taille de texte de Pi restent inchangés.
+
+## Discussions
+
+- **Colorer mes messages** : distingue tes messages des réponses grâce à la couleur d’accent.
+- **Largeur des conversations** (ordinateur) : choisis **Étroite**, **Par défaut**, **Large** ou **Pleine largeur**. La conversation et la zone de saisie s’adaptent à l’espace disponible dans leur panneau. **Par défaut** conserve la largeur native de Pi.
+
+## Barre latérale
+
+- **Mettre en évidence la discussion active** : ajoute un trait et un fond teinté à sa ligne.
 - **Garder la barre latérale dans toutes les applications** (propriétaires, ordinateur) : passe de l’accueil à Tasks, à l’activité des agents, à Plugins, aux ressources autonomes ou aux réglages en gardant la barre de Coding à gauche. Tu peux la redimensionner, la réduire manuellement et revenir à une discussion. Coding mémorise sa largeur et son état réduit ou déployé. Désactiver l’option rétablit la disposition de chaque application sans masquer la barre native de Coding. L’ancien interrupteur de Plugins conserve ton choix et reste accessible dans **Réglages de Global → Ce Pi**.
 - **Dossiers de projets** : ouvre **… → Personnaliser le dossier…** sur un projet ou sélectionne-le dans Tuning. Choisis parmi 31 couleurs, 32 icônes qui prennent la couleur du dossier et 240 emoji, ou garde le dossier par défaut. Parcours les 11 catégories ou cherche par nom en français ou en anglais, avec ou sans accents. Les flèches permettent de parcourir la grille ; Entrée ou Espace valide le choix. Tu peux réinitialiser un dossier ou désactiver la fonction sans perdre tes choix. Le nom du projet et l’affichage des autres utilisateurs restent inchangés.
-- **Largeur des conversations** (ordinateur) : choisis **Étroite**, **Par défaut**, **Large** ou **Pleine largeur**. La conversation et la zone de saisie s’adaptent à l’espace disponible dans leur panneau. **Par défaut** conserve la largeur native de Pi.
+
+## Raccourcis
+
 - **Menu de commandes** (propriétaires) : appuie sur **⌘K** ou **Ctrl+K**. Recherche un plugin par nom, titre d’origine ou identifiant (par exemple `edikabe.tasks`), ou saisis **Mes plugins** pour parcourir la liste. Le dock n’est pas nécessaire. Désactive **Afficher mes plugins dans le menu de commandes** pour retirer ces commandes.
 - **Dock de raccourcis** (ordinateur) : clique sur l’engrenage au-dessus des dossiers, sélectionne une source (Global ou un projet) et ajoute une application ou une ressource disposant d’une vue. Tu peux réordonner ou retirer jusqu’à huit raccourcis. Une ressource indisponible disparaît du dock mais reste retirable dans Tuning. Une liste vidée reste vide. Désactiver le dock conserve la liste.
 
@@ -16,13 +36,17 @@ Par défaut, le dock est activé uniquement pour les propriétaires, avec Tasks,
 
 Le menu suit les plugins personnels actifs, y compris les plugins installés, mais pas ceux fournis avec Pi. Tuning ouvre ses préférences. Les autres entrées ouvrent une application (avec les mêmes panneaux que le dock en discussion), une ressource visible dans l’espace actuel ou héritée d’un parent, ou un espace accessible pouvant en contenir d’autres. Si plusieurs destinations existent, le menu te laisse choisir. Sans destination, la fiche du plugin s’ouvre. Aucune ressource n’est créée.
 
+## Réinitialisation et mise à jour
+
+Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, les angles, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi les dossiers, les raccourcis, le menu de commandes, la largeur des discussions et les réglages de la barre latérale. Les deux actions demandent confirmation. La mise à jour depuis la 0.5.0 conserve tes réglages.
+
 **Mise à jour depuis la 0.4.0 :** pour éviter une erreur de l’ancienne version à sa fermeture, ferme les pages Pi Roam avant l’application de la mise à jour, puis rouvre-les. Si la page était ouverte, recharge-la après la mise à jour. La 0.5.0 corrige ce problème pour les prochains rechargements à chaud.
 
 ## Compatibilité et confidentialité
 
 Testé avec Pi Roam 1.12.0. Interface uniquement : pas de code serveur, de worker ni d’outils pour les agents. Le navigateur conserve les préférences versionnées par personne, y compris le choix de la barre latérale fait en 0.1.0. Les raccourcis mémorisent des identifiants, pas des noms, des URL ou des droits. Pi gère les accès et la navigation. Désactive **Tuning** dans Plugins pour retirer tous ses effets.
 
-Le panneau, les dossiers et le dock utilisent les points d’extension des préférences de Pi et de la barre de Coding. La largeur cible la disposition des conversations et de la zone de démarrage de Coding. Pi ne fournit pas de barre latérale autonome : le plugin affiche la barre à côté de la zone principale d’origine via un portail React. Coding garde sa propre barre et les applications qui gèrent leur propre cadre (comme la visite guidée) restent inchangées. Une route de message interne, sans session, évite de charger un second champ de saisie et n’apparaît jamais dans la barre d’adresse. Aucune modification du cœur ni interception des clics. Si Coding est désactivé ou si les repères attendus manquent, chaque application conserve sa disposition native. À retester après les mises à jour de Pi.
+L’apparence utilise les variables de style de Pi et des repères ciblés dans la page, sans télécharger de police ni modifier la préférence de thème native. Le panneau, les dossiers et le dock utilisent les points d’extension des préférences de Pi et de la barre de Coding. La largeur cible la disposition des conversations et de la zone de démarrage de Coding. Pi ne fournit pas de barre latérale autonome : le plugin affiche la barre à côté de la zone principale d’origine via un portail React. Coding garde sa propre barre et les applications qui gèrent leur propre cadre (comme la visite guidée) restent inchangées. Une route de message interne, sans session, évite de charger un second champ de saisie et n’apparaît jamais dans la barre d’adresse. Aucune modification du cœur ni interception des clics. Si Coding est désactivé ou si les repères attendus manquent, chaque application conserve sa disposition native. À retester après les mises à jour de Pi.
 
 ## Développement local
 

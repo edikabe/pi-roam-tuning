@@ -12,6 +12,7 @@ import {
 	WorkspaceId,
 } from "@earendil-works/pi-roam/v1";
 import { slotOf, useHost, useMe, usePageSlot } from "@earendil-works/pi-roam/v1/web";
+import { appearance } from "./appearance/options.ts";
 import { colors, symbols } from "./palette.ts";
 import { tuning } from "./plugin.ts";
 
@@ -62,6 +63,7 @@ export const shortcuts = tuning.pageSlot<Pin[] | null>("shortcuts", {
 export function useReset() {
 	const host = useHost();
 	return () => {
+		slotOf(host, appearance).remove();
 		slotOf(host, sidebar).remove();
 		slotOf(host, showCommands).remove();
 		slotOf(host, showColors).remove();
