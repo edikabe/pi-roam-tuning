@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkValue, createLanguage } from "@earendil-works/pi-roam/v1";
-import { accents, appearance, choice, corners, defaults, fonts, sizes, themes } from "../src/appearance/options.ts";
+import { accents, appearance, choice, corners, defaults, fonts, sizes } from "../src/appearance/options.ts";
+import { themes } from "../src/appearance/themes.ts";
 import { messages } from "../src/messages.ts";
 import { navigation, tabs } from "../src/navigation.ts";
 
@@ -85,4 +86,25 @@ test("The active section and its controls follow the current locale with English
 	current = lang("fr");
 	assert.equal(t("typography"), "Typographie");
 	assert.equal(t("docsTitle"), "Documentation des plugins");
+});
+
+test("Corner presets keep their stored IDs and explain their scope in both languages", () => {
+	assert.deepEqual(corners, ["native", "square", "soft", "round"]);
+	const lang = (locale: string) =>
+		createLanguage(locale, { catalogs: new Map(), own: new Map(), locales: [] }, () => {});
+	let current = lang("en");
+	const t = messages.reading(() => current);
+	assert.equal(t("corners"), "Corner rounding");
+	assert.deepEqual(
+		corners.map((key) => t(key)),
+		["Pi Roam", "Square", "Soft", "Rounded"],
+	);
+	assert.match(t("cornerHint"), /buttons.*input fields.*menus.*sidebar.*message bubbles.*Switches/);
+	current = lang("fr");
+	assert.equal(t("corners"), "Arrondi des coins");
+	assert.deepEqual(
+		corners.map((key) => t(key)),
+		["Pi Roam", "Droits", "Adoucis", "Arrondis"],
+	);
+	assert.match(t("cornerHint"), /boutons.*champs de saisie.*menus.*barre latérale.*bulles.*interrupteurs/);
 });

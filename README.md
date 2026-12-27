@@ -4,11 +4,24 @@
 
 Personalize Pi Roam on this device. Open **your name → Your preferences → Tuning**. Settings apply immediately. Use the tabs at the top or the section menu on a small screen.
 
+[![View the Tuning settings panel: Lavender theme, accent colors and corner rounding.](docs/screenshots/settings-en.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/settings-en.png)
+
 ## Appearance
 
-- **Theme**: keep Pi Roam or choose Graphite, Midnight, Nord or OLED. All follow Pi’s light/dark setting. OLED uses a black canvas in dark mode.
-- **Accent color**: follow the theme or pick one of eight colors for links, focus and selected controls. Folder colors stay independent.
-- **Corners**: keep the native style or use square, soft or rounded corners on controls that use Pi’s shared styles. **Reduce motion** shortens movement transitions without hiding activity indicators.
+**Theme**: browse four collections or choose **All themes** to compare all 20. Browsing doesn’t change your theme. Select a thumbnail to apply it. When you reopen the panel, it shows the collection containing your current theme.
+
+| Collection | Themes |
+| --- | --- |
+| Classics | Pi Roam, Graphite, Midnight, Nord, OLED |
+| Nature | Forest, Matcha, Lagoon, Ocean, Glacier |
+| Warm tones | Coffee, Honey, Dune, Terracotta, Cherry |
+| Creative | Sakura, Lavender, Synthwave, Neon, Terminal |
+
+All themes follow Pi’s light or dark mode. OLED uses a black canvas in dark mode.
+
+- **Accent color**: pick one of eight colors for links, focus and selected controls. Your choice stays active when you switch themes. Select **Use theme color** to match the thumbnails. Folder colors stay independent.
+- **Corner rounding**: the four thumbnails preview how buttons will look. Choose **Pi Roam** (original style), **Square**, **Soft** or **Rounded**. This affects buttons, input fields, menus, selected sidebar rows and your message bubbles. Switches and elements with their own styles keep their shape.
+- **Reduce motion** shortens movement transitions without hiding activity indicators.
 
 ## Typography
 

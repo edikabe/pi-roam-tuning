@@ -4,11 +4,24 @@
 
 Personnalise Pi Roam sur cet appareil. Ouvre **ton nom → Vos préférences → Tuning**. Les changements sont immédiats. Utilise les onglets en haut du panneau ou le menu des rubriques sur petit écran.
 
+[![Voir le panneau de réglages de Tuning : thème Lavande, couleurs d’accent et arrondi des coins.](docs/screenshots/settings-fr.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/settings-fr.png)
+
 ## Apparence
 
-- **Thème** : garde Pi Roam ou choisis Graphite, Midnight, Nord ou OLED. Tous suivent le mode clair ou sombre de Pi. OLED utilise un fond noir en mode sombre.
-- **Couleur d’accent** : suis le thème ou choisis l’une des huit couleurs pour les liens, le focus et les contrôles sélectionnés. Les couleurs des dossiers restent indépendantes.
-- **Angles** : garde le style natif ou choisis des angles droits, adoucis ou arrondis pour les contrôles qui utilisent les styles communs de Pi. **Réduire les animations** raccourcit les transitions de mouvement sans masquer les indicateurs d’activité.
+**Thème** : parcours les quatre collections ou choisis **Tous les thèmes** pour comparer les 20 miniatures. Tu gardes ton thème tant que tu ne sélectionnes pas une miniature. Quand tu rouvres le panneau, tu retrouves la collection de ton thème actuel.
+
+| Collection | Thèmes |
+| --- | --- |
+| Classiques | Pi Roam, Graphite, Midnight, Nord, OLED |
+| Nature | Forêt, Matcha, Lagon, Océan, Glacier |
+| Tons chauds | Café, Miel, Dune, Terracotta, Cerise |
+| Créatifs | Sakura, Lavande, Synthwave, Néon, Terminal |
+
+Tous les thèmes suivent le mode clair ou sombre de Pi. OLED utilise un fond noir en mode sombre.
+
+- **Couleur d’accent** : choisis l’une des huit couleurs pour les liens, le focus et les contrôles sélectionnés. Ta couleur reste active quand tu changes de thème. Sélectionne **Suivre le thème** pour retrouver la couleur des miniatures. Les couleurs des dossiers restent indépendantes.
+- **Arrondi des coins** : les quatre miniatures montrent le rendu des boutons. Choisis **Pi Roam** (style d’origine), **Droits**, **Adoucis** ou **Arrondis**. Le choix s’applique aux boutons, aux champs de saisie, aux menus, aux lignes sélectionnées dans la barre latérale et aux bulles de tes messages. Les interrupteurs et les éléments qui utilisent leurs propres styles gardent leur forme.
+- **Réduire les animations** raccourcit les transitions de mouvement sans masquer les indicateurs d’activité.
 
 ## Typographie
 
@@ -38,7 +51,7 @@ Le menu suit les plugins personnels actifs, y compris les plugins installés, ma
 
 ## Réinitialisation et mise à jour
 
-Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, les angles, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi les dossiers, les raccourcis, le menu de commandes, la largeur des discussions et les réglages de la barre latérale. Les deux actions demandent confirmation. La mise à jour depuis la 0.5.0 conserve tes réglages.
+Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi les dossiers, les raccourcis, le menu de commandes, la largeur des discussions et les réglages de la barre latérale. Les deux actions demandent confirmation. La mise à jour depuis la 0.5.0 conserve tes réglages.
 
 **Mise à jour depuis la 0.4.0 :** pour éviter une erreur de l’ancienne version à sa fermeture, ferme les pages Pi Roam avant l’application de la mise à jour, puis rouvre-les. Si la page était ouverte, recharge-la après la mise à jour. La 0.5.0 corrige ce problème pour les prochains rechargements à chaud.
 

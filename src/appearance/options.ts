@@ -1,8 +1,8 @@
 import { bool, obj, oneOf, type Static } from "@earendil-works/pi-roam/v1";
 import { tuning } from "../plugin.ts";
+import { themes } from "./themes.ts";
 
 // Only these identifiers reach the page marker. No user-supplied CSS or remote fonts.
-export const themes = ["native", "graphite", "midnight", "nord", "oled"] as const;
 export const accents = ["auto", "sky", "iris", "magenta", "rose", "orange", "emerald", "teal", "slate"] as const;
 export const corners = ["native", "square", "soft", "round"] as const;
 export const fonts = ["native", "ui", "system", "serif", "mono"] as const;

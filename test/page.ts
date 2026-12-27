@@ -54,6 +54,23 @@ async function language(page: OpenedPage, value: string) {
 	);
 }
 
+export async function shot(page: OpenedPage, name: string) {
+	if (process.env.TUNING_SHOTS) await page.browser.screenshot(join(process.env.TUNING_SHOTS, `${name}.png`));
+}
+export function css(page: OpenedPage, selector: string, prop: string) {
+	return page.browser.evaluate<string>(
+		`getComputedStyle(document.querySelector('${selector}')).getPropertyValue('${prop}').trim()`,
+	);
+}
+export async function scheme(page: OpenedPage, value: "light" | "dark") {
+	const client = await page.server.client(page.as, ctx);
+	await client.root(
+		async (root) => (await root.get(MyPreferences, { key: "pi.chrome.theme" })).set({ version: 1, value }, root),
+		ctx,
+	);
+	await page.browser.wait(`document.documentElement.dataset.colorScheme==='${value}'`);
+}
+
 async function select(page: OpenedPage, selector: string, value: string) {
 	const b = page.browser;
 	await b.wait(`!!document.querySelector('${selector} option[value="${value}"]')`);

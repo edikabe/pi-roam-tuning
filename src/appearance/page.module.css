@@ -1,34 +1,6 @@
-/* Keep the native light/dark choice. Only change surfaces and interactive colors, not feedback,
- * code highlighting, disabled text or the independent palette of project folders. */
-:root:has(.marker[data-tuning-appearance="graphite"]),
-.tile[data-skin="graphite"] {
-	--tune-canvas: light-dark(#f4f4f5, #202126);
-	--tune-surface: light-dark(#e9eaed, #17181c);
-	--tune-ink: light-dark(#394352, #c6cfde);
-	--tune-solid: #4b5565;
-}
-:root:has(.marker[data-tuning-appearance="midnight"]),
-.tile[data-skin="midnight"] {
-	--tune-canvas: light-dark(#f4f5ff, #101627);
-	--tune-surface: light-dark(#e5e9fb, #090e1b);
-	--tune-ink: light-dark(#5242b7, #b2a1ff);
-	--tune-solid: #6247bf;
-}
-:root:has(.marker[data-tuning-appearance="nord"]),
-.tile[data-skin="nord"] {
-	--tune-canvas: light-dark(#eceff4, #2e3440);
-	--tune-surface: light-dark(#dce3ed, #242a35);
-	--tune-ink: light-dark(#12566c, #94dce5);
-	--tune-solid: #21657b;
-}
-:root:has(.marker[data-tuning-appearance="oled"]),
-.tile[data-skin="oled"] {
-	--tune-canvas: light-dark(#ffffff, #000000);
-	--tune-surface: light-dark(#f1f1f1, #0a0a0a);
-	--tune-ink: light-dark(#153fbb, #86baff);
-	--tune-solid: #2052ba;
-}
 :root:has(.marker:not([data-tuning-appearance="native"])) {
+	--tune-ink: var(--tune-theme-ink);
+	--tune-solid: var(--tune-theme-solid);
 	--semantic-color-background-canvas: var(--tune-canvas);
 	--semantic-color-background-surface: var(--tune-surface);
 	--semantic-color-background-fill-secondary: color-mix(
@@ -110,17 +82,25 @@
 		var(--semantic-color-text-primary)
 	);
 }
-:root:has(.marker[data-corners="square"]) {
+/* Each thumbnail shows its own preset, independent of the current selection. */
+.cornerChoice[data-corner="native"] {
+	--semantic-dimension-radius-small: var(--primitive-dimension-radius-100);
+	--semantic-dimension-radius-medium: var(--primitive-dimension-radius-200);
+}
+:root:has(.marker[data-corners="square"]),
+.cornerChoice[data-corner="square"] {
 	--semantic-dimension-radius-small: 0px;
 	--semantic-dimension-radius-medium: 0px;
 	--semantic-dimension-radius-large: 0px;
 }
-:root:has(.marker[data-corners="soft"]) {
+:root:has(.marker[data-corners="soft"]),
+.cornerChoice[data-corner="soft"] {
 	--semantic-dimension-radius-small: 0.25rem;
 	--semantic-dimension-radius-medium: 0.5rem;
 	--semantic-dimension-radius-large: 0.75rem;
 }
-:root:has(.marker[data-corners="round"]) {
+:root:has(.marker[data-corners="round"]),
+.cornerChoice[data-corner="round"] {
 	--semantic-dimension-radius-small: 0.7rem;
 	--semantic-dimension-radius-medium: 1rem;
 	--semantic-dimension-radius-large: 1.4rem;

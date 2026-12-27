@@ -1,0 +1,147 @@
+.tile[data-skin="native"] {
+	--tune-canvas: light-dark(#fcfcfc, #1b1b1b);
+	--tune-surface: light-dark(#f6f6f6, #141414);
+	--tune-theme-ink: light-dark(#146487, #64c1e9);
+}
+
+/* Keep the native light/dark choice. Only change surfaces and interactive colors, not feedback,
+ * code highlighting, disabled text or the independent palette of project folders. */
+:root:has(.palette[data-tuning-appearance="graphite"]),
+.tile[data-skin="graphite"] {
+	--tune-canvas: light-dark(#f4f4f5, #202126);
+	--tune-surface: light-dark(#e9eaed, #17181c);
+	--tune-theme-ink: light-dark(#394352, #c6cfde);
+	--tune-theme-solid: #4b5565;
+}
+:root:has(.palette[data-tuning-appearance="midnight"]),
+.tile[data-skin="midnight"] {
+	--tune-canvas: light-dark(#f4f5ff, #101627);
+	--tune-surface: light-dark(#e5e9fb, #090e1b);
+	--tune-theme-ink: light-dark(#5242b7, #b2a1ff);
+	--tune-theme-solid: #6247bf;
+}
+:root:has(.palette[data-tuning-appearance="nord"]),
+.tile[data-skin="nord"] {
+	--tune-canvas: light-dark(#eceff4, #2e3440);
+	--tune-surface: light-dark(#dce3ed, #242a35);
+	--tune-theme-ink: light-dark(#12566c, #94dce5);
+	--tune-theme-solid: #21657b;
+}
+:root:has(.palette[data-tuning-appearance="oled"]),
+.tile[data-skin="oled"] {
+	--tune-canvas: light-dark(#ffffff, #000000);
+	--tune-surface: light-dark(#f1f1f1, #0a0a0a);
+	--tune-theme-ink: light-dark(#153fbb, #86baff);
+	--tune-theme-solid: #2052ba;
+}
+
+/* Nature */
+:root:has(.palette[data-tuning-appearance="forest"]),
+.tile[data-skin="forest"] {
+	--tune-canvas: light-dark(#eff8f2, #10251e);
+	--tune-surface: light-dark(#dcefe1, #0a1914);
+	--tune-theme-ink: light-dark(#0a5d34, #67df9a);
+	--tune-theme-solid: #156a3d;
+}
+:root:has(.palette[data-tuning-appearance="matcha"]),
+.tile[data-skin="matcha"] {
+	--tune-canvas: light-dark(#f6f9e9, #212718);
+	--tune-surface: light-dark(#e8efd2, #171c10);
+	--tune-theme-ink: light-dark(#466017, #badd72);
+	--tune-theme-solid: #52691b;
+}
+:root:has(.palette[data-tuning-appearance="lagoon"]),
+.tile[data-skin="lagoon"] {
+	--tune-canvas: light-dark(#eafbf9, #07272c);
+	--tune-surface: light-dark(#d2f3ee, #021c21);
+	--tune-theme-ink: light-dark(#006360, #3de4d3);
+	--tune-theme-solid: #006e6a;
+}
+:root:has(.palette[data-tuning-appearance="ocean"]),
+.tile[data-skin="ocean"] {
+	--tune-canvas: light-dark(#eff5ff, #081b36);
+	--tune-surface: light-dark(#dae9fd, #061329);
+	--tune-theme-ink: light-dark(#134caa, #67aeff);
+	--tune-theme-solid: #1e5cad;
+}
+:root:has(.palette[data-tuning-appearance="glacier"]),
+.tile[data-skin="glacier"] {
+	--tune-canvas: light-dark(#f3fbff, #1c2936);
+	--tune-surface: light-dark(#e0f2fb, #101e2b);
+	--tune-theme-ink: light-dark(#035d82, #9ceaff);
+	--tune-theme-solid: #086988;
+}
+
+/* Warm tones */
+:root:has(.palette[data-tuning-appearance="coffee"]),
+.tile[data-skin="coffee"] {
+	--tune-canvas: light-dark(#faf3ed, #291e1a);
+	--tune-surface: light-dark(#eee1d6, #1d1410);
+	--tune-theme-ink: light-dark(#734023, #e1b086);
+	--tune-theme-solid: #85462b;
+}
+:root:has(.palette[data-tuning-appearance="honey"]),
+.tile[data-skin="honey"] {
+	--tune-canvas: light-dark(#fff9e7, #28200e);
+	--tune-surface: light-dark(#fdf0ca, #1d1606);
+	--tune-theme-ink: light-dark(#804d00, #ffcd4e);
+	--tune-theme-solid: #935800;
+}
+:root:has(.palette[data-tuning-appearance="dune"]),
+.tile[data-skin="dune"] {
+	--tune-canvas: light-dark(#f8f4e9, #28251f);
+	--tune-surface: light-dark(#ece6d6, #1f1b15);
+	--tune-theme-ink: light-dark(#76512c, #eace9b);
+	--tune-theme-solid: #825b34;
+}
+:root:has(.palette[data-tuning-appearance="terracotta"]),
+.tile[data-skin="terracotta"] {
+	--tune-canvas: light-dark(#fff3ec, #301b16);
+	--tune-surface: light-dark(#ffdfce, #21110e);
+	--tune-theme-ink: light-dark(#9a3816, #ff996e);
+	--tune-theme-solid: #b1411e;
+}
+:root:has(.palette[data-tuning-appearance="cherry"]),
+.tile[data-skin="cherry"] {
+	--tune-canvas: light-dark(#fff3f4, #30121d);
+	--tune-surface: light-dark(#fbdfe3, #210a14);
+	--tune-theme-ink: light-dark(#9e103b, #ff769a);
+	--tune-theme-solid: #b51a42;
+}
+
+/* Creative */
+:root:has(.palette[data-tuning-appearance="sakura"]),
+.tile[data-skin="sakura"] {
+	--tune-canvas: light-dark(#fff5fc, #2d1829);
+	--tune-surface: light-dark(#fce0f1, #200e1c);
+	--tune-theme-ink: light-dark(#942961, #ffa7d6);
+	--tune-theme-solid: #a72b70;
+}
+:root:has(.palette[data-tuning-appearance="lavender"]),
+.tile[data-skin="lavender"] {
+	--tune-canvas: light-dark(#f7f4ff, #231b34);
+	--tune-surface: light-dark(#ece3ff, #191128);
+	--tune-theme-ink: light-dark(#6937a4, #c4a7ff);
+	--tune-theme-solid: #7141b0;
+}
+:root:has(.palette[data-tuning-appearance="synthwave"]),
+.tile[data-skin="synthwave"] {
+	--tune-canvas: light-dark(#f4f1ff, #160e35);
+	--tune-surface: light-dark(#e6ddff, #0d0722);
+	--tune-theme-ink: light-dark(#ab117d, #ff68db);
+	--tune-theme-solid: #b11487;
+}
+:root:has(.palette[data-tuning-appearance="neon"]),
+.tile[data-skin="neon"] {
+	--tune-canvas: light-dark(#f5faed, #16191e);
+	--tune-surface: light-dark(#e8f2da, #0b0e12);
+	--tune-theme-ink: light-dark(#465f00, #c4ff35);
+	--tune-theme-solid: #507000;
+}
+:root:has(.palette[data-tuning-appearance="terminal"]),
+.tile[data-skin="terminal"] {
+	--tune-canvas: light-dark(#edf9f1, #060f0b);
+	--tune-surface: light-dark(#ddf1e6, #020805);
+	--tune-theme-ink: light-dark(#00632d, #43ff78);
+	--tune-theme-solid: #007133;
+}

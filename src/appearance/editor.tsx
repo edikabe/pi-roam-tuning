@@ -8,49 +8,30 @@ import {
 	usePageSlot,
 	VisibilityIcon,
 } from "@earendil-works/pi-roam/v1/web";
+import { useId } from "react";
 import { messages } from "../messages.ts";
 import { paletteMessages } from "../palette.ts";
 import panel from "../panel.module.css";
 import styles from "./editor.module.css";
-import { accents, appearance, choice, corners, fonts, sizes, type TextArea, textAreas, themes } from "./options.ts";
+import { ThemeGallery } from "./gallery.tsx";
+import { accents, appearance, choice, corners, fonts, sizes, type TextArea, textAreas } from "./options.ts";
 import page from "./page.module.css";
 import { Preview } from "./preview.tsx";
 
 export function AppearanceEditor() {
 	const { t } = useMessages(messages);
 	const { t: color } = useMessages(paletteMessages);
+	const cornerHint = useId();
 	const [look, set] = usePageSlot(appearance);
 	return (
 		<>
-			<section>
-				<h3>{t("theme")}</h3>
-				<fieldset className={styles.themes} aria-label={t("theme")}>
-					{themes.map((theme) => (
-						<button
-							type="button"
-							className={page.tile}
-							key={theme}
-							data-skin={theme}
-							aria-pressed={look.theme === theme}
-							onClick={() => set((prev) => ({ ...prev, theme }))}
-						>
-							<span className={styles.scene} aria-hidden="true">
-								<i />
-								<i />
-								<i />
-							</span>
-							{t(theme)}
-						</button>
-					))}
-				</fieldset>
-				<p className={panel.hint}>{t("themeHint")}</p>
-			</section>
+			<ThemeGallery />
 			<section>
 				<h3>
 					{t("accent")}
 					<span className={panel.hint}>{look.accent === "auto" ? t("auto") : color(look.accent)}</span>
 				</h3>
-				<fieldset className={styles.accents} aria-label={t("accent")}>
+				<fieldset className={`${styles.choices} ${styles.accents}`} aria-label={t("accent")}>
 					{accents.map((accent) => {
 						const label = accent === "auto" ? t("auto") : color(accent);
 						return (
@@ -74,16 +55,26 @@ export function AppearanceEditor() {
 			</section>
 			<section>
 				<h3>{t("corners")}</h3>
-				<fieldset className={styles.corners} aria-label={t("corners")}>
+				<p id={cornerHint} data-tuning-corner-hint="" className={panel.hint}>
+					{t("cornerHint")}
+				</p>
+				<fieldset
+					className={`${styles.choices} ${styles.corners}`}
+					aria-label={t("corners")}
+					aria-describedby={cornerHint}
+				>
 					{corners.map((value) => (
 						<button
 							type="button"
+							className={page.cornerChoice}
 							data-corner={value}
 							key={value}
 							aria-pressed={look.corners === value}
 							onClick={() => set((prev) => ({ ...prev, corners: value }))}
 						>
-							<i aria-hidden="true" />
+							<span aria-hidden="true" className={styles.buttonSample}>
+								{t("sampleButton")}
+							</span>
 							{t(value)}
 						</button>
 					))}

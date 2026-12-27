@@ -3,30 +3,12 @@ import { cp } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
-import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
-import { BROWSER_SKIP, DESKTOP, type OpenedPage, openPage, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { go, language, ME, makeSession, PANEL_READY, plugins, ROOT, select, shown } from "./page.ts";
+import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
+import { css, go, language, ME, makeSession, PANEL_READY, plugins, ROOT, scheme, select, shot, shown } from "./page.ts";
 
 const marker = "[data-tuning-appearance]";
 const plugin = "/-/plugin/edikabe.tuning?app=pi.chrome.plugins";
 const readme = '[data-chrome-plugin-text="readme"]';
-async function shot(page: OpenedPage, name: string) {
-	if (process.env.TUNING_SHOTS) await page.browser.screenshot(join(process.env.TUNING_SHOTS, `${name}.png`));
-}
-function css(page: OpenedPage, selector: string, prop: string) {
-	return page.browser.evaluate<string>(
-		`getComputedStyle(document.querySelector('${selector}')).getPropertyValue('${prop}').trim()`,
-	);
-}
-async function scheme(page: OpenedPage, value: "light" | "dark") {
-	const client = await page.server.client(page.as, ctx);
-	await client.root(
-		async (root) => (await root.get(MyPreferences, { key: "pi.chrome.theme" })).set({ version: 1, value }, root),
-		ctx,
-	);
-	await page.browser.wait(`document.documentElement.dataset.colorScheme==='${value}'`);
-}
-
 test(
 	"Appearance: native theme, color, corners and motion follow the scheme and reset independently",
 	{ skip: BROWSER_SKIP },
@@ -94,6 +76,10 @@ test(
 			await page.open(plugin);
 			await b.wait(shown(`${readme} code`));
 			const code = await css(page, `${readme} code`, "font-family");
+			// GitHub embeds the local PNG. Pi's Markdown reader presents its alt text as a link instead.
+			const screenshot = `${readme} a[href$="/docs/screenshots/settings-en.png"]`;
+			assert.ok(await b.evaluate(shown(screenshot)));
+			assert.match(await b.text(screenshot), /Lavender/);
 			await shot(page, "readme");
 			assert.match(code, /mono/i);
 			for (const el of ["p", "h1", "li"])
@@ -225,6 +211,60 @@ test(
 			await b.wait(shown(`${readme} h1`));
 			assert.match(await css(page, `${readme} h1`, "font-family"), /Niphra Serif/);
 			assert.equal(await css(page, "html", "--semantic-color-background-canvas"), base);
+			assert.deepEqual(b.errors, []);
+			assert.deepEqual(page.server.errors, []);
+		} finally {
+			await page.close(ctx);
+		}
+	},
+);
+
+test(
+	"Corner presets preview the actual button shape, keep the hint accessible and leave switches alone",
+	{ skip: BROWSER_SKIP },
+	async () => {
+		const page = await openPage({ plugins, as: owner, viewport: DESKTOP }, ctx);
+		const b = page.browser;
+		const hint = "[data-tuning-corner-hint]";
+		const group = "fieldset:has([data-corner])";
+		const radii = `[...document.querySelectorAll('[data-corner] > span')].map(el=>getComputedStyle(el).borderTopLeftRadius)`;
+		try {
+			await language(page, "fr");
+			await page.open(ME);
+			await b.wait(shown(hint));
+			await b.wait(shown(`${group}[aria-label="Arrondi des coins"]`));
+			assert.ok(
+				await b.evaluate(
+					`document.getElementById(document.querySelector('${group}').getAttribute('aria-describedby'))===document.querySelector('${hint}')`,
+				),
+			);
+			assert.match(await b.text(hint), /boutons.*interrupteurs/);
+			assert.equal(await b.evaluate(`document.querySelectorAll('${group} input[type="range"]').length`), 0);
+			const samples = await b.evaluate<string[]>(radii);
+			assert.equal(samples.length, 4);
+			assert.equal(new Set(samples).size, 4);
+			assert.equal(samples[1], "0px");
+			const full = await css(page, "html", "--semantic-dimension-radius-full");
+			const preset = ["native", "square", "soft", "round"];
+			for (const name of ["square", "soft", "native", "round"]) {
+				const button = `[data-corner="${name}"]`;
+				await b.click(button);
+				await b.wait(shown(`${button}[aria-pressed="true"]`));
+				await b.wait(`!!document.querySelector('${marker}[data-corners="${name}"]')`);
+				assert.deepEqual(await b.evaluate<string[]>(radii), samples);
+				assert.equal(
+					await css(page, '[data-tuning-tab="appearance"]', "border-top-left-radius"),
+					samples[preset.indexOf(name)],
+				);
+				assert.equal(await css(page, "html", "--semantic-dimension-radius-full"), full);
+			}
+			await shot(page, "corners");
+			await language(page, "en");
+			await b.wait(shown(`${group}[aria-label="Corner rounding"]`));
+			assert.match(await b.text(hint), /buttons.*Switches/);
+			await page.open(plugin);
+			await b.wait(shown("[data-chrome-plugin-check-again]"));
+			assert.equal(await css(page, "[data-chrome-plugin-check-again]", "border-top-left-radius"), samples[3]);
 			assert.deepEqual(b.errors, []);
 			assert.deepEqual(page.server.errors, []);
 		} finally {

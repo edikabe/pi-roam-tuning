@@ -1,6 +1,7 @@
 import { usePageSlot } from "@earendil-works/pi-roam/v1/web";
 import { appearance } from "./options.ts";
 import styles from "./page.module.css";
+import palette from "./themes.module.css";
 
 // Owned by the page hold: unloading Tuning removes the marker and therefore every override.
 export function AppearanceMarker() {
@@ -8,7 +9,7 @@ export function AppearanceMarker() {
 	return (
 		<span
 			hidden
-			className={styles.marker}
+			className={`${styles.marker} ${palette.palette}`}
 			data-tuning-appearance={look.theme}
 			data-accent={look.accent}
 			data-corners={look.corners}

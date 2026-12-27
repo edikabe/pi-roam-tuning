@@ -3,11 +3,13 @@
 ## [0.6.0]
 
 - Five settings sections with a compact navigation menu on small screens. Existing project and dock links still open their editors.
-- Preview Graphite, Midnight, Nord and OLED in light and dark mode. Choose an accent and corner style, reduce motion, highlight the current session and tint your own messages.
+- Compare 20 themes across four collections in light and dark mode. Follow the theme’s accent or keep a custom color. See the Appearance panel in both READMEs.
+- Preview four corner styles, reduce motion, highlight the current session and tint your own messages.
 - Set independent fonts and sizes for conversation text and sidebar labels. Plugin documentation now uses the interface font by default; choose Pi Roam to restore native typography. Code keeps its own font.
 - Reset appearance separately. Existing folder, shortcut, width and sidebar settings are preserved.
 - Cinq rubriques de réglages et un menu compact sur petit écran. Les liens des dossiers et du dock ouvrent toujours leurs éditeurs.
-- Prévisualise Graphite, Midnight, Nord et OLED en mode clair et sombre. Choisis l’accent et les angles, réduis les animations, souligne la discussion active et colore tes messages.
+- Compare 20 thèmes répartis en quatre collections en mode clair ou sombre. Suis la couleur d’accent du thème ou garde la tienne. Les deux README présentent une capture du panneau Apparence.
+- Compare les quatre arrondis des coins, réduis les animations, souligne la discussion active et colore tes messages.
 - Règle séparément la police et la taille des discussions et des libellés de la barre latérale. La documentation des plugins reprend par défaut la police de l’interface ; choisis Pi Roam pour retrouver la typographie native. Le code garde sa police.
 - Réinitialisation indépendante de l’apparence. Les réglages existants des dossiers, des raccourcis, de la largeur et de la barre latérale sont conservés.
 
