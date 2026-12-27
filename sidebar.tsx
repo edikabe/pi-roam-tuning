@@ -1,3 +1,4 @@
+import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import {
 	Apps,
 	CommandScope,
@@ -10,13 +11,10 @@ import {
 	useNarrowViewport,
 	useRegistry,
 } from "@earendil-works/pi-roam/v1/web";
+import { PluginsApp } from "@earendil-works/pi-roam/v1/web/chrome";
 import { useDrawingApp, useRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { useLayoutEffect, useState } from "react";
 import styles from "./sidebar.module.css";
-
-// Optional: do not make disabling Coding depend on disabling Tuning first.
-export const CodingApp = "pi.coding.app";
-const PluginsApp = "pi.chrome.plugins";
 
 // A page hold has its own error boundary. Never take over PageView, the title bar or link handling.
 export function PluginsSidebar() {

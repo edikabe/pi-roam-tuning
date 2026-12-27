@@ -2,20 +2,25 @@
 
 [English](README.md)
 
-Garde la barre latérale de Coding à côté de **Plugins**. Consulte la liste et les fiches des plugins, puis clique sur une discussion à gauche. Tu peux redimensionner ou réduire la barre comme d’habitude. Coding conserve ses réglages de largeur, les dossiers repliés et le mode compact. La position de défilement peut se réinitialiser quand tu changes d’application.
+Personnalise Pi Roam sur cet appareil. Ouvre **ton nom → Vos préférences → Tuning**. Les changements sont immédiats. Choisis **Rétablir les réglages par défaut** et confirme pour réinitialiser uniquement Tuning.
 
-## Utilisation
+## Ce que tu peux régler
 
-Activé par défaut pour les propriétaires sur ordinateur. Pour le couper sur cet appareil, ouvre **Réglages de Global → Ce Pi → Garder la barre latérale dans Plugins**. Pour retirer toute la personnalisation, désactive **Tuning** dans Plugins. Rien ne change en affichage mobile (moins de 48 rem).
+- **Barre latérale dans Plugins** (propriétaires, ordinateur) : garde la barre de Coding en consultant la liste ou la fiche d’un plugin. Tu peux la redimensionner, la réduire et revenir à une discussion. Coding gère la largeur et les dossiers repliés. Le défilement peut revenir au début en changeant d’application. Le même interrupteur reste dans **Réglages de Global → Ce Pi**.
+- **Dossiers de projets** : ouvre **… → Personnaliser le dossier…** sur un projet ou sélectionne-le dans Tuning. Choisis une couleur, une icône ou les deux. Tu peux réinitialiser un dossier ou désactiver la fonction sans perdre tes choix. Le nom du projet et l’affichage des autres utilisateurs restent inchangés.
+- **Largeur des conversations** (ordinateur) : choisis **Étroite**, **Par défaut**, **Large** ou **Pleine largeur**. La conversation et la zone de saisie s’adaptent à l’espace disponible dans leur panneau. **Par défaut** conserve la largeur native de Pi.
+- **Dock de raccourcis** (ordinateur) : clique sur l’engrenage au-dessus des dossiers, sélectionne une source (Global ou un projet) et ajoute une application ou une ressource disposant d’une vue. Tu peux réordonner ou retirer jusqu’à huit raccourcis. Une ressource indisponible disparaît du dock mais reste retirable dans Tuning. Une liste vidée reste vide. Désactiver le dock conserve la liste.
 
-## Compatibilité
+Par défaut, le dock est activé uniquement pour les propriétaires, avec Tasks, l’activité des agents et Plugins si disponibles. Dans une discussion, Tasks et l’activité des agents s’ouvrent dans leurs panneaux latéraux s’ils sont disponibles ; ailleurs, les applications s’ouvrent en pleine page. Plugins est réservé aux propriétaires. Le dock, le réglage de largeur et la barre dans Plugins sont inactifs sous 48 rem.
 
-Testé avec Pi Roam 1.12.0. Interface uniquement : pas de code serveur, de worker ni d’outils pour les agents. Tuning mémorise un interrupteur par utilisateur sur cet appareil. Il ne modifie pas les fichiers de Pi Roam, n’intercepte pas les clics et ne remplace pas la page Plugins.
+## Compatibilité et confidentialité
 
-Pi Roam ne fournit pas de barre latérale autonome avec ses données. Le plugin affiche Coding à côté de Plugins via un portail React. Une route de message interne, sans session, laisse vide la zone principale de Coding sans charger de champ de saisie. Elle n’est jamais envoyée à la barre d’adresse. Seule la barre latérale est visible. L’intégration dépend de la structure de la page et du routage de Coding. Si Coding est absent ou si les repères attendus manquent, la page Plugins d’origine reste disponible. À retester après les mises à jour de Pi Roam.
+Testé avec Pi Roam 1.12.0. Interface uniquement : pas de code serveur, de worker ni d’outils pour les agents. Le navigateur conserve les préférences versionnées par personne, y compris le choix de la barre latérale fait en 0.1.0. Les raccourcis mémorisent des identifiants, pas des noms, des URL ou des droits. Pi gère les accès et la navigation. Désactive **Tuning** dans Plugins pour retirer tous ses effets.
+
+Le panneau, les dossiers et le dock utilisent les points d’extension des préférences de Pi et de la barre de Coding. La largeur cible la disposition des conversations et de la zone de démarrage de Coding. Pi ne fournit pas de barre latérale autonome : le plugin affiche Coding à côté de Plugins via un portail React. Une route de message interne, sans session, évite de charger un second champ de saisie et n’apparaît jamais dans la barre d’adresse. Aucune modification du cœur ni interception des clics. Si Coding est désactivé ou si les repères attendus manquent, Plugins conserve sa disposition native. À retester après les mises à jour de Pi.
 
 ## Développement local
 
-Dans ce dossier, lance `npm ci --ignore-scripts`, `npm run check`, `npm test` et `npm run test:page`. Les tests du navigateur utilisent un Pi temporaire et Chrome ou Chromium (`CHROMIUM_BIN` si nécessaire). Pour installer le dossier comme source locale, ouvre **Plugins → Ajouter un plugin**.
+Dans ce dossier, lance `npm ci --ignore-scripts`, `npm run check`, `npm test` et `npm run test:page`. Les tests du navigateur utilisent un Pi temporaire et Chrome ou Chromium (`CHROMIUM_BIN` si nécessaire). Pour tester les deux panneaux latéraux, tu peux définir `TUNING_COMPANIONS` sur un dossier contenant des copies de confiance des sources `tasks/` et `agents-activity/` sans dépendances de développement. Définis `TUNING_PREVIOUS` sur une copie de confiance de la 0.1.0 pour tester la mise à jour via **Vérifier à nouveau**. Pour installer le dossier local, ouvre **Plugins → Ajouter un plugin**.
 
 Edikabe · MIT

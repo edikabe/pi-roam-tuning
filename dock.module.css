@@ -1,0 +1,92 @@
+.dock {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.28rem;
+	margin: 0.15rem 0.5rem 0.3rem;
+}
+.dock a {
+	min-inline-size: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.2rem;
+	justify-content: center;
+	flex: 1 1 3.5rem;
+	max-inline-size: 6.5rem;
+	padding: 0.45rem 0.2rem;
+	border-radius: 0.6rem;
+	text-decoration: none;
+	color: var(--semantic-color-text-primary);
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+.dock a[data-tuning-manage] {
+	flex: 0 0 1.8rem;
+	color: var(--semantic-color-icon-secondary);
+	background: transparent;
+	min-height: 2rem;
+}
+.dock a:hover,
+.list button:enabled:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+.dock a:focus-visible {
+	outline: 2px solid var(--semantic-color-icon-information);
+	outline-offset: 1px;
+}
+.dock a > :where(span) {
+	display: block;
+	max-width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	font-size: 0.73rem;
+	line-height: 1.3;
+}
+.dock svg,
+.list svg {
+	inline-size: 1.2rem;
+	block-size: 1.2rem;
+	flex: none;
+}
+.list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.list li {
+	display: flex;
+	align-items: center;
+	gap: 0.3rem;
+	min-height: 2.2rem;
+}
+.list li > svg {
+	color: var(--semantic-color-icon-secondary);
+	margin-inline-end: 0.28rem;
+}
+.list span {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.list button {
+	display: grid;
+	place-items: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border: 0;
+	background: transparent;
+	color: var(--semantic-color-text-secondary);
+	border-radius: 0.5rem;
+	cursor: pointer;
+}
+.add {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.add select {
+	flex: 1 1 10rem;
+}

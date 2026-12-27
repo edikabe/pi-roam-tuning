@@ -1,8 +1,8 @@
 {
 	"name": "edikabe.tuning",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"title": "Tuning",
 	"icon": "dock_to_right",
-	"description": "Keep the Coding sidebar beside Plugins on desktop.",
+	"description": "Personalize the sidebar, project folders, conversation width and shortcuts on this device.",
 	"requires": ["pi.chrome"]
 }

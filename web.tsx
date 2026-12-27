@@ -1,42 +1,53 @@
-import { bool, defineFacet, Translations } from "@earendil-works/pi-roam/v1";
+import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
+import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import {
 	Apps,
-	DockToRightIcon,
 	PiSettings,
 	PluginTexts,
 	pageHold,
-	SwitchRow,
-	useMessages,
 	useNarrowViewport,
 	usePageSlot,
 	useRegistry,
 } from "@earendil-works/pi-roam/v1/web";
+import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
+import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
+import { DockSection } from "./dock.tsx";
+import { registerFolders } from "./folders.tsx";
 import { messages } from "./messages.ts";
-import { tuning } from "./plugin.ts";
-import { CodingApp, PluginsSidebar } from "./sidebar.tsx";
+import { Panel, SidebarSetting } from "./panel.tsx";
+import { section, tuning } from "./plugin.ts";
+import { sidebar } from "./settings.ts";
+import { PluginsSidebar } from "./sidebar.tsx";
+import { WidthMarker } from "./width.tsx";
 
-const enabled = tuning.pageSlot("plugins-sidebar", { initial: true, stored: { version: 1, schema: bool() } });
-
-function SidebarSetting() {
-	const { t } = useMessages(messages);
-	const [checked, set] = usePageSlot(enabled);
-	const apps = useRegistry(Apps);
-	const narrow = useNarrowViewport();
-	if (narrow || !apps?.byId.has(CodingApp)) return null;
+function TuningIcon() {
 	return (
-		<SwitchRow
-			Icon={DockToRightIcon}
-			data={{ "data-tuning-setting": "plugins-sidebar" }}
-			checked={checked}
-			onChange={set}
-			label={t("label")}
-			description={t("hint")}
-		/>
+		<svg
+			aria-hidden="true"
+			viewBox="0 0 24 24"
+			width="1em"
+			height="1em"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.7"
+			strokeLinecap="round"
+		>
+			<path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8" />
+			<circle cx="8.5" cy="6" r="2.3" />
+			<circle cx="15.5" cy="12" r="2.3" />
+			<circle cx="10.5" cy="18" r="2.3" />
+		</svg>
 	);
 }
 
+function GlobalShortcut() {
+	const apps = useRegistry(Apps);
+	const narrow = useNarrowViewport();
+	return narrow || !apps?.byId.has(CodingApp) ? null : <SidebarSetting global />;
+}
+
 function Tuning() {
-	const [on] = usePageSlot(enabled);
+	const [on] = usePageSlot(sidebar);
 	return on ? <PluginsSidebar /> : null;
 }
 
@@ -46,12 +57,19 @@ export default defineFacet((_host, self) => {
 		{
 			locale: "fr",
 			plugins: {
-				"edikabe.tuning": { description: "Garde la barre latérale de Coding à côté de Plugins sur ordinateur." },
+				"edikabe.tuning": {
+					description:
+						"Personnalise la barre latérale, les dossiers de projets, la largeur des conversations et les raccourcis sur cet appareil.",
+				},
 			},
 		},
 	]);
 	self.contribute(PiSettings, [
-		{ slot: "this-pi", order: 12, part: tuning.id("plugins-sidebar"), component: SidebarSetting },
+		{ slot: "this-pi", order: 12, part: tuning.id("plugins-sidebar"), component: GlobalShortcut },
 	]);
+	preferenceSection(self, { name: section, title: messages.message("title"), icon: TuningIcon, component: Panel });
+	registerFolders(self);
+	self.contribute(CodingRailSections, [{ slot: "body", part: tuning.id("dock"), order: 5, component: DockSection }]);
 	pageHold(self, Tuning);
+	pageHold(self, WidthMarker);
 });

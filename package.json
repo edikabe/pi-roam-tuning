@@ -1,9 +1,9 @@
 {
 	"name": "@edikabe/tuning",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"author": "Edikabe",
 	"private": true,
-	"description": "Keep the Coding sidebar beside Plugins on desktop.",
+	"description": "Personalize the sidebar, project folders, conversation width and shortcuts on this device.",
 	"keywords": [
 		"pi-roam-plugin"
 	],

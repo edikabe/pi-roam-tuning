@@ -1,0 +1,271 @@
+:where(.choice, .minor, .reset button, .widths button) {
+	appearance: none;
+	background: transparent;
+	border: 0;
+	color: inherit;
+	padding: 0;
+}
+.panel {
+	--tuning-line: var(--semantic-color-border-secondary);
+	--tuning-muted: var(--semantic-color-text-secondary);
+	--tuning-hover: var(--semantic-color-background-fill-ghost-neutral-hover);
+	--tuning-accent: var(--semantic-color-icon-information);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.35rem;
+	padding: 1rem 0.4rem;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+}
+.panel h3 {
+	margin: 0 0 0.45rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.96rem;
+	font-weight: 600;
+}
+.panel :where(h3) svg {
+	width: 1.2rem;
+	height: 1.2rem;
+	color: var(--tuning-muted);
+}
+.hint {
+	color: var(--tuning-muted);
+	font: var(--semantic-typography-ui-secondary);
+	margin: 0;
+}
+.reset {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	align-items: center;
+	border-block-start: 1px solid var(--tuning-line);
+	padding-block-start: 0.8rem;
+}
+.reset button,
+.minor {
+	display: inline-flex;
+	gap: 0.35rem;
+	align-items: center;
+	padding: 0.45rem 0.6rem;
+	color: var(--tuning-muted);
+	cursor: pointer;
+	font: var(--semantic-typography-ui-secondary);
+	border-radius: 0.5rem;
+}
+.reset button:hover,
+.minor:hover {
+	background: var(--tuning-hover);
+	color: var(--semantic-color-text-primary);
+}
+.panel button:focus-visible,
+.panel select:focus-visible {
+	outline: 2px solid var(--tuning-accent);
+	outline-offset: 2px;
+}
+.panel select {
+	font: inherit;
+	border: 1px solid var(--tuning-line);
+	border-radius: 0.55rem;
+	background: var(--semantic-color-background-canvas);
+	color: inherit;
+	min-width: 0;
+	width: 100%;
+	padding: 0.46rem 0.6rem;
+	cursor: pointer;
+	text-overflow: ellipsis;
+}
+.panel button:disabled,
+.panel select:disabled {
+	opacity: 0.42;
+	cursor: default;
+}
+.editor {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.65rem;
+	padding: 0.75rem;
+	border: 1px solid var(--tuning-line);
+	border-radius: 0.8rem;
+	margin-block-start: 0.45rem;
+}
+.preview {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+}
+.preview select {
+	flex: 1;
+}
+.picker {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.28rem;
+	min-width: 0;
+	border: 0;
+	padding: 0;
+	margin: 0;
+}
+.picker legend {
+	float: inline-start;
+	margin-inline-end: 0.45rem;
+	min-inline-size: 4rem;
+	padding: 0;
+	color: var(--tuning-muted);
+	font: var(--semantic-typography-ui-secondary);
+}
+.choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	cursor: pointer;
+	border-radius: 0.55rem;
+	font-size: 1.04rem;
+}
+.choice:hover,
+.choice[aria-pressed="true"] {
+	background: var(--tuning-hover);
+}
+.choice[aria-pressed="true"] {
+	box-shadow: inset 0 0 0 1.5px var(--tuning-tint, var(--tuning-accent));
+}
+.minor {
+	justify-self: start;
+}
+.swatch {
+	display: grid;
+	place-items: center;
+	width: 1.2rem;
+	height: 1.2rem;
+	border-radius: 50%;
+	background: var(--tuning-tint, var(--tuning-muted));
+	color: var(--semantic-color-background-canvas);
+}
+.swatch svg {
+	width: 1rem;
+	height: 1rem;
+}
+/* The same palette drives the picker and the actual rail. */
+:is(.choice, .glyph)[data-tuning-color="sky"] {
+	--tuning-tint: light-dark(#216cc7, #68adff);
+}
+:is(.choice, .glyph)[data-tuning-color="mint"] {
+	--tuning-tint: light-dark(#11774a, #64d6a1);
+}
+:is(.choice, .glyph)[data-tuning-color="sand"] {
+	--tuning-tint: light-dark(#a56506, #f2bd61);
+}
+:is(.choice, .glyph)[data-tuning-color="coral"] {
+	--tuning-tint: light-dark(#c54c36, #ff8976);
+}
+:is(.choice, .glyph)[data-tuning-color="rose"] {
+	--tuning-tint: light-dark(#c13878, #ff91c0);
+}
+:is(.choice, .glyph)[data-tuning-color="iris"] {
+	--tuning-tint: light-dark(#7841c6, #b59cff);
+}
+:is(.choice, .glyph)[data-tuning-color="teal"] {
+	--tuning-tint: light-dark(#007682, #41d0d5);
+}
+.glyph {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+	color: var(--tuning-tint, inherit);
+}
+.glyph > svg {
+	width: 100%;
+	height: 100%;
+}
+.glyph > svg + svg,
+[aria-expanded="true"] .glyph > svg:first-child {
+	display: none;
+}
+[aria-expanded="true"] .glyph > svg + svg {
+	display: block;
+}
+.symbol {
+	line-height: 1;
+	font-size: 0.95rem;
+}
+.glyph:not([data-tuning-color="plain"]) .symbol {
+	border-radius: 0.35rem;
+	background: color-mix(in srgb, var(--tuning-tint) 24%, transparent);
+	padding: 0.15rem;
+	box-shadow: inset 0 -2px var(--tuning-tint);
+}
+/* The transcript and its composer use the same Elanor measure. Never change the root theme or neighboring panes. */
+body:has(.marker[data-tuning-width="compact"])
+:is([data-coding-session] [data-pane-body][data-pane="transcript"], [data-coding-start]) {
+	--semantic-dimension-size-max-width-content-medium: 36rem;
+}
+body:has(.marker[data-tuning-width="wide"])
+	:is([data-coding-session] [data-pane-body][data-pane="transcript"], [data-coding-start]) {
+	--semantic-dimension-size-max-width-content-medium: 64rem;
+}
+body:has(.marker[data-tuning-width="full"])
+	:is([data-coding-session] [data-pane-body][data-pane="transcript"], [data-coding-start]) {
+	--semantic-dimension-size-max-width-content-medium: 100%;
+}
+.widths {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-inline-size: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(7.2rem, 100%), 1fr));
+	gap: 0.45rem;
+}
+.widths button {
+	display: grid;
+	justify-items: center;
+	gap: 0.45rem;
+	align-content: center;
+	min-height: 4.7rem;
+	border-radius: 0.65rem;
+	border: 1px solid var(--tuning-line);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+	color: var(--tuning-muted);
+	padding: 0.5rem 0.3rem;
+}
+.widths button:hover {
+	background: var(--tuning-hover);
+}
+.widths button[aria-pressed="true"] {
+	border-color: var(--tuning-accent);
+	background: color-mix(in srgb, var(--tuning-accent) 10%, transparent);
+	color: var(--semantic-color-text-primary);
+}
+.sample {
+	display: grid;
+	gap: 3px;
+	width: 45%;
+}
+[data-width-option="normal"] .sample {
+	width: 60%;
+}
+[data-width-option="wide"] .sample {
+	width: 76%;
+}
+[data-width-option="full"] .sample {
+	width: 93%;
+}
+.sample i {
+	height: 3px;
+	border-radius: 4px;
+	background: currentColor;
+	opacity: 0.65;
+}
+.sample i:last-child {
+	width: 63%;
+}
+[aria-pressed="true"] .sample {
+	color: var(--tuning-accent);
+}

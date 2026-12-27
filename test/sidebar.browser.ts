@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
-import { fileURLToPath } from "node:url";
-import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
+import { cp, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
+import { after, before, test } from "node:test";
+import { BACKGROUND_CONTEXT as ctx, Workspace } from "@earendil-works/pi-roam/v1";
+import { Project } from "@earendil-works/pi-roam/v1/coding";
+import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
 import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
-import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
+import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
@@ -18,11 +22,29 @@ import {
 	testModelProvider,
 } from "@earendil-works/pi-roam/v1/testing";
 
-const ROOT = fileURLToPath(new URL("../", import.meta.url));
-const plugins = [ROOT, TEST_MODEL_PROVIDER];
+// Test the folder source like production: contracts belong to the host, not the plugin's dev dependencies.
+let ROOT: string;
+const plugins = [TEST_MODEL_PROVIDER];
+const sourceOnly = (path: string) => ![".git", "node_modules", "test"].includes(basename(path));
+before(async () => {
+	ROOT = await mkdtemp(join(tmpdir(), "tuning-page-"));
+	await cp(join(import.meta.dirname, ".."), ROOT, {
+		recursive: true,
+		filter: sourceOnly,
+	});
+	plugins.push(ROOT);
+});
+after(async () => {
+	if (ROOT) await rm(ROOT, { recursive: true, force: true });
+});
 const PLUGINS = "/?app=pi.chrome.plugins";
+const ME = "/?app=pi.coding.app&modal=pi.chrome.me/tuning";
+const PANEL_READY = "[data-tuning-panel]";
+const SHORTCUTS = "[data-tuning-dock]";
+const MANAGE = "[data-tuning-manage]";
+const PLUGIN_LINK = '[data-tuning-link="pi.chrome.plugins"]';
 const RAIL = "[data-coding-sidebar]";
-const DOCK = "[data-tuning-sidebar]";
+const SIDEBAR = "[data-tuning-sidebar]";
 const PANEL = "[data-chrome-plugins-app]";
 const LIST = "[data-chrome-plugins]";
 const SETTINGS = "[data-coding-pi-settings]";
@@ -70,7 +92,7 @@ test(
 			await b.wait(shown(LINK));
 			await b.click(LINK);
 			await b.wait(shown(LIST));
-			await b.wait(shown(`${DOCK} [data-coding-row="${session}"]`));
+			await b.wait(shown(`${SIDEBAR} [data-coding-row="${session}"]`));
 			const side = await b.box(RAIL);
 			assert.equal(side.width, before.width);
 			assert.equal(side.x, 0);
@@ -95,16 +117,16 @@ test(
 			await b.click(`[data-coding-row="${session}"]`);
 			await b.wait(shown(`[data-coding-session="${session}"]`));
 			assert.equal((await b.box(RAIL)).width, before.width);
-			assert.ok(await b.evaluate(`!document.querySelector('${DOCK},${PANEL}')`));
+			assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR},${PANEL}')`));
 			await b.back();
-			await b.wait(shown(`${DOCK} ${RAIL}`));
+			await b.wait(shown(`${SIDEBAR} ${RAIL}`));
 			await b.click("[data-coding-inbox-entry]");
 			await b.wait(shown("[data-coding-inbox]"));
 			await b.back();
-			await b.wait(shown(`${DOCK} ${RAIL}`));
+			await b.wait(shown(`${SIDEBAR} ${RAIL}`));
 			await b.click("[data-coding-new]");
 			await b.wait(shown("[data-coding-start]"));
-			assert.ok(await b.evaluate(`!document.querySelector('${DOCK}')`));
+			assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
 			assert.deepEqual(b.errors, []);
 			assert.deepEqual(page.server.errors, []);
 		} finally {
@@ -121,13 +143,13 @@ test(
 		const b = page.browser;
 		try {
 			await page.open(PLUGINS);
-			await b.wait(shown(`${DOCK} ${RAIL}`));
+			await b.wait(shown(`${SIDEBAR} ${RAIL}`));
 			await b.size(PHONE);
-			await b.wait(`!document.querySelector('${DOCK}')`);
+			await b.wait(`!document.querySelector('${SIDEBAR}')`);
 			await b.wait(shown(LIST));
 			assert.equal((await b.box(PANEL)).x, 0);
 			await b.size(DESKTOP);
-			await b.wait(shown(`${DOCK} ${RAIL}`));
+			await b.wait(shown(`${SIDEBAR} ${RAIL}`));
 			await b.click(SETTINGS);
 			await b.wait(shown(SETTING));
 			await language(page, "en");
@@ -139,16 +161,16 @@ test(
 			await b.click(SETTING);
 			await b.click(LINK);
 			await b.wait(shown(LIST));
-			assert.ok(await b.evaluate(`!document.querySelector('${DOCK}')`));
+			assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
 			await b.reload();
 			await b.wait(shown(LIST));
-			assert.ok(await b.evaluate(`!document.querySelector('${DOCK}')`));
+			assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
 			assert.equal((await b.box(PANEL)).x, 0);
 			await b.back();
 			await b.wait(shown(SETTING));
 			await b.click(SETTING);
 			await b.click(LINK);
-			await b.wait(shown(`${DOCK} ${RAIL}`));
+			await b.wait(shown(`${SIDEBAR} ${RAIL}`));
 			assert.deepEqual(b.errors, []);
 			assert.deepEqual(page.server.errors, []);
 		} finally {
@@ -165,7 +187,14 @@ test("non-owner gets no sidebar on a direct Plugins URL", { skip: BROWSER_SKIP }
 	try {
 		await page.open(PLUGINS);
 		await page.browser.wait(`document.querySelector('[data-frame="app"] main')?.innerText.trim().length > 0`);
-		assert.ok(await page.browser.evaluate(`!document.querySelector('${DOCK},${PANEL},${RAIL}')`));
+		assert.ok(await page.browser.evaluate(`!document.querySelector('${SIDEBAR},${PANEL},${RAIL}')`));
+		await page.open(ME);
+		await page.browser.wait(shown(PANEL_READY));
+		assert.ok(
+			await page.browser.evaluate(
+				`!document.querySelector('${SETTING}, ${PLUGIN_LINK}, option[value="app:pi.chrome.plugins"]')`,
+			),
+		);
 		assert.deepEqual(page.browser.errors, []);
 	} finally {
 		await page.close(ctx);
@@ -173,15 +202,25 @@ test("non-owner gets no sidebar on a direct Plugins URL", { skip: BROWSER_SKIP }
 });
 
 test("Plugins still works without Coding", { skip: BROWSER_SKIP }, async () => {
-	const page = await openPage({ plugins: [ROOT], leaveOut: ["coding"], as: owner, viewport: DESKTOP }, ctx);
+	const page = await openPage(
+		{ plugins: [ROOT], as: owner, viewport: DESKTOP, ownServer: "Toggle Coding on this test server only" },
+		ctx,
+	);
 	const b = page.browser;
 	try {
+		await page.open("/-/plugin/pi.coding?app=pi.chrome.plugins");
+		await b.wait(shown(`${SIDEBAR} ${RAIL}`));
+		await b.click('[data-chrome-plugin-switch="coding"]');
+		await b.click("[data-chrome-plugins-also] [data-things-confirm-go]");
+		await b.wait(`!document.querySelector('${SIDEBAR}')`);
 		await page.open(PLUGINS);
 		await b.wait(shown(LIST));
-		assert.ok(await b.evaluate(`!document.querySelector('${DOCK}')`));
+		assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
 		assert.equal((await b.box(PANEL)).x, 0);
 		await b.click('a[href*="/plugin/edikabe.tuning"]');
 		await b.wait(shown("[data-chrome-plugin-view]"));
+		await page.open(`${PLUGINS}&modal=pi.chrome.me/tuning`);
+		await b.wait(shown("[data-tuning-no-coding]"));
 		assert.deepEqual(b.errors, []);
 		assert.deepEqual(page.server.errors, []);
 	} finally {
@@ -198,7 +237,7 @@ test("unexpected Plugins markup keeps the native page full width", { skip: BROWS
 		await b.evaluate(`document.querySelector('${PANEL}').removeAttribute('data-chrome-plugins-app')`);
 		await b.size(DESKTOP);
 		await b.wait("matchMedia('(width >= 48rem)').matches");
-		assert.ok(await b.evaluate(`!document.querySelector('${DOCK}')`));
+		assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
 		assert.equal(await b.evaluate(`document.querySelector('${LIST}').parentElement.getBoundingClientRect().x`), 0);
 		await b.click('a[href*="/plugin/edikabe.tuning"]');
 		await b.wait(shown("[data-chrome-plugin-view]"));
@@ -207,3 +246,308 @@ test("unexpected Plugins markup keeps the native page full width", { skip: BROWS
 		await page.close(ctx);
 	}
 });
+
+async function makeProject(page: OpenedPage, name: string) {
+	return page.server.host.root(async (root) => {
+		const things = await root.get(Things, {});
+		const workspace = await things.pi({}, root);
+		return (
+			await makeWorkspace(
+				things,
+				Project,
+				{ workspace, name, input: { folder: tmpdir() }, by: { kind: "person", person: page.as.person } },
+				root,
+			)
+		).workspace;
+	}, ctx);
+}
+test(
+	"Tuning personalizes one folder and the chat without renaming or changing app routes",
+	{ skip: BROWSER_SKIP },
+	async () => {
+		const page = await openPage({ plugins, as: owner, viewport: { ...DESKTOP, width: 1660 } }, ctx);
+		const b = page.browser;
+		try {
+			const folder = await makeProject(page, "Studio");
+			const session = await makeSession(page);
+			const path = `/at/w/${session}?app=pi.coding.app`;
+			await page.open(path);
+			await b.wait(shown(`[data-coding-row="${folder}"]`));
+			await b.wait(shown("[data-composer]"));
+			const content = "[data-transcript-scroller] > [data-selectable]";
+			await b.wait(shown(content));
+			const normal = (await b.box(content)).width;
+			const composer = (await b.box("[data-composer]")).width;
+			const railWidth = (await b.box(RAIL)).width;
+			const row = `[data-coding-item]:has([data-coding-row="${folder}"])`;
+			const box = await b.box(`[data-coding-row="${folder}"]`);
+			await b.call("Input.dispatchMouseEvent", { type: "mouseMoved", x: box.x + 24, y: box.y + 10 });
+			await b.click(`${row} [data-coding-more]`);
+			await b.click('[data-coding-action="edikabe.tuning.customize-folder"]');
+			await b.wait(shown(PANEL_READY));
+			await b.wait(shown("[data-tuning-project]"));
+			assert.equal(await b.evaluate(`document.querySelector('[data-tuning-project]').value`), folder);
+			await b.click('[data-tuning-panel] button[data-tuning-color="iris"]');
+			await b.click('[data-tuning-icon="🚀"]');
+			await b.click('[data-width-option="compact"]');
+			assert.ok((await b.box(content)).width < normal);
+			assert.ok((await b.box("[data-composer]")).width < composer);
+			await b.click('[data-width-option="normal"]');
+			assert.equal((await b.box(content)).width, normal);
+			await b.click('[data-width-option="full"]');
+			const full = (await b.box(content)).width;
+			await b.click('[data-width-option="wide"]');
+			await b.wait(`!!document.querySelector('[data-tuning-width="wide"]')`);
+			assert.ok(
+				await b.evaluate(
+					`new Set([...document.querySelectorAll('[data-tuning-panel] button[data-tuning-color]')].map(e=>getComputedStyle(e.firstElementChild).backgroundColor)).size===8`,
+				),
+			);
+			assert.equal((await b.box(RAIL)).width, railWidth);
+			assert.ok((await b.box(content)).width < full);
+			assert.ok((await b.box("[data-composer]")).width > composer);
+			if (process.env.TUNING_PANEL) await b.screenshot(process.env.TUNING_PANEL);
+			assert.ok((await b.box(content)).width > normal);
+			await b.click("[data-me-close]");
+			await b.wait(`!document.querySelector('${PANEL_READY}')`);
+			assert.ok((await b.text(`[data-coding-row="${folder}"]`)).includes("Studio"));
+			await b.reload();
+			await b.wait(shown(`[data-coding-fold="${folder}"] [data-tuning-color="iris"]`));
+			assert.ok((await b.text(`[data-coding-fold="${folder}"]`)).includes("🚀"));
+			await b.wait(shown(content));
+			assert.ok((await b.box(content)).width > normal);
+			await b.size(PHONE);
+			await b.wait(`!document.querySelector('[data-tuning-width], [data-tuning-dock]')`);
+			await b.wait(shown("[data-composer]"));
+			assert.deepEqual(b.errors, []);
+			assert.deepEqual(page.server.errors, []);
+		} finally {
+			await page.close(ctx);
+		}
+	},
+);
+
+async function select(page: OpenedPage, selector: string, value: string) {
+	const b = page.browser;
+	await b.wait(`!!document.querySelector('${selector} option[value="${value}"]')`);
+	await b.evaluate(
+		`(()=>{const e=document.querySelector('${selector}');e.value='${value}'; e.dispatchEvent(new Event('change',{bubbles:true}));})()`,
+	);
+}
+test("Dock adds, reorders, opens and removes a resource, including in Plugins", { skip: BROWSER_SKIP }, async () => {
+	const page = await openPage({ plugins, as: owner, viewport: DESKTOP }, ctx);
+	const b = page.browser;
+	try {
+		const folder = await makeProject(page, "Studio");
+		const doc = await page.server.host.root(async (root) => {
+			const things = await root.get(Things, {});
+			return (
+				await makeThing(
+					things,
+					DocumentKind,
+					{
+						workspace: folder,
+						name: "Roadmap",
+						input: { markdown: "First item" },
+						by: { kind: "person", person: page.as.person },
+					},
+					root,
+				)
+			).thing;
+		}, ctx);
+		const pin = `[data-tuning-pin="${doc}"]`;
+		const link = `[data-tuning-link="${doc}"]`;
+		await page.open("/?app=pi.coding.app");
+		await b.wait(shown(PLUGIN_LINK));
+		await b.click(MANAGE);
+		await b.wait(shown(PANEL_READY));
+		await select(page, "[data-tuning-source]", folder);
+		await select(page, "[data-tuning-add]", `thing:${doc}`);
+		await b.wait(shown(link));
+		assert.match(await b.text(link), /Roadmap/);
+		await b.click(`${pin} [data-tuning-up]`);
+		await b.wait(`document.querySelector('${SHORTCUTS} a')?.dataset.tuningLink==='${doc}'`);
+		await b.click("[data-me-close]");
+		await b.click(PLUGIN_LINK);
+		await b.wait(shown(LIST));
+		await b.reload();
+		await b.wait(shown(`${SIDEBAR} ${link}`));
+		assert.equal(await b.evaluate(`document.querySelector('${SHORTCUTS} a')?.dataset.tuningLink`), doc);
+		await b.click(link);
+		await b.wait(shown("[data-markdown-documents-view]"));
+		await b.click(MANAGE);
+		// Removing access must drop the link and its old name without dropping the editable pin.
+		const client = await page.server.client(page.as, ctx);
+		await client.root(async (root) => {
+			const place = await root.get(Workspace, { workspace: folder });
+			assert.ok(place.removeThing);
+			await place.removeThing({ thing: doc }, root);
+		}, ctx);
+		await b.wait(`!document.querySelector('${link}')`);
+		await b.wait(`document.querySelector('${pin}')?.textContent.includes('indisponible')`);
+		assert.doesNotMatch(await b.text(pin), /Roadmap/);
+		await b.click(`${pin} [data-tuning-remove]`);
+		await b.wait(`!document.querySelector('${link}')`);
+		await b.click('[data-tuning-pin="pi.chrome.plugins"] [data-tuning-remove]');
+		await b.reload();
+		await b.wait(shown("[data-tuning-add]"));
+		assert.equal(await b.evaluate(`document.querySelectorAll('${SHORTCUTS} [data-tuning-link]').length`), 0);
+		await select(page, "[data-tuning-add]", "app:pi.chrome.plugins");
+		await b.wait(shown(PLUGIN_LINK));
+		await b.click("[data-tuning-show-dock]");
+		await b.wait(`!document.querySelector('${SHORTCUTS}')`);
+		await b.reload();
+		await b.wait(shown(PANEL_READY));
+		assert.ok(await b.evaluate(`!document.querySelector('${SHORTCUTS}')`));
+		await b.click("[data-tuning-show-dock]");
+		await b.wait(shown(PLUGIN_LINK));
+		assert.deepEqual(b.errors, []);
+		assert.deepEqual(page.server.errors, []);
+	} finally {
+		await page.close(ctx);
+	}
+});
+
+test(
+	"Personal preferences switch languages live and reset only after confirmation",
+	{ skip: BROWSER_SKIP },
+	async () => {
+		const page = await openPage({ plugins, as: owner, viewport: DESKTOP }, ctx);
+		const b = page.browser;
+		try {
+			const folder = await makeProject(page, "Home");
+			const marked = `[data-coding-fold="${folder}"] [data-tuning-color="mint"]`;
+			await page.open(ME);
+			await b.wait(shown("[data-tuning-project]"));
+			await language(page, "en");
+			await b.wait(`document.querySelector('${PANEL_READY}').textContent.includes('Conversation width')`);
+			assert.match(await b.text(PANEL_READY), /Folder colors and icons/);
+			assert.match(await b.text(PANEL_READY), /Shortcut dock/);
+			await b.click('button[data-tuning-color="mint"]');
+			await b.wait(shown(marked));
+			await b.click("[data-tuning-folders]");
+			await b.wait(`!document.querySelector('${marked}')`);
+			await b.click("[data-tuning-folders]");
+			await b.wait(shown(marked));
+			await b.click("[data-tuning-clear]");
+			await b.wait(`!document.querySelector('${marked}')`);
+			await b.click('button[data-tuning-color="mint"]');
+			await b.click('[data-width-option="compact"]');
+			await b.click(SETTING);
+			await b.click("[data-tuning-show-dock]");
+			await b.click("[data-tuning-reset]");
+			await language(page, "fr");
+			await b.wait(`document.querySelector('[data-tuning-confirm]')?.textContent==='Réinitialiser'`);
+			assert.match(await b.text(PANEL_READY), /Couleurs et icônes des dossiers/);
+			assert.match(await b.text(PANEL_READY), /Largeur des conversations/);
+			assert.match(await b.text(PANEL_READY), /Dock de raccourcis/);
+			await b.click("[data-tuning-cancel]");
+			await b.reload();
+			await b.wait(shown(marked));
+			await b.wait(shown('[data-width-option="compact"][aria-pressed="true"]'));
+			assert.ok(await b.evaluate(`!document.querySelector('${SHORTCUTS}')`));
+			await b.click("[data-tuning-reset]");
+			await b.click("[data-tuning-confirm]");
+			await b.wait(shown(PLUGIN_LINK));
+			await b.reload();
+			await b.wait(shown('[data-width-option="normal"][aria-pressed="true"]'));
+			await b.wait(shown(`[data-coding-fold="${folder}"] [data-tuning-color="plain"]`));
+			await b.click("[data-me-close]");
+			await b.click(PLUGIN_LINK);
+			await b.wait(shown(`${SIDEBAR} ${RAIL}`));
+			assert.deepEqual(b.errors, []);
+			assert.deepEqual(page.server.errors, []);
+		} finally {
+			await page.close(ctx);
+		}
+	},
+);
+
+// Optional integration with local checkouts of the companion plugins, staged without dev dependencies.
+const companions = process.env.TUNING_COMPANIONS;
+if (companions)
+	test(
+		"Tasks and Agent activity use their session panes and fall back to their full apps",
+		{ skip: BROWSER_SKIP },
+		async () => {
+			const page = await openPage(
+				{
+					plugins: [...plugins, join(companions, "tasks"), join(companions, "agents-activity")],
+					as: owner,
+					viewport: { ...DESKTOP, width: 1660 },
+				},
+				ctx,
+			);
+			const b = page.browser;
+			try {
+				const session = await makeSession(page);
+				await page.open(`/at/w/${session}?app=pi.coding.app`);
+				const tasks = '[data-tuning-link="edikabe.tasks.app"]';
+				const agents = '[data-tuning-link="edikabe.agents-activity.app"]';
+				await b.wait(shown(tasks));
+				assert.match(
+					await b.evaluate<string>(`document.querySelector('${tasks}').href`),
+					/~side\/edikabe.tasks.pane/,
+				);
+				await b.click(tasks);
+				await b.wait(shown('[data-tasks-pane] [data-tasks="ready"]'));
+				await b.click(agents);
+				await b.wait(shown('[data-agents="pane"]'));
+				await b.click(PLUGIN_LINK);
+				await b.wait(shown(`${SIDEBAR} ${tasks}`));
+				if (process.env.TUNING_SHOT) await b.screenshot(process.env.TUNING_SHOT);
+				await b.click(tasks);
+				await b.wait(shown('[data-tasks-app] [data-tasks="ready"]'));
+				assert.deepEqual(b.errors, []);
+				assert.deepEqual(page.server.errors, []);
+			} finally {
+				await page.close(ctx);
+			}
+		},
+	);
+
+// Exercise Pi's per-plugin reload on a copy, never on a developer's checkout.
+const previous = process.env.TUNING_PREVIOUS;
+if (previous)
+	test("Check again updates 0.1.0 in place and preserves its sidebar opt-out", { skip: BROWSER_SKIP }, async () => {
+		const dir = await mkdtemp(join(tmpdir(), "tuning-upgrade-"));
+		try {
+			await cp(previous, dir, {
+				recursive: true,
+				filter: sourceOnly,
+			});
+			const page = await openPage(
+				{ plugins: [dir], as: owner, viewport: DESKTOP, ownServer: "Test a plugin upgrade only on this server" },
+				ctx,
+			);
+			const b = page.browser;
+			try {
+				await page.open(PLUGINS);
+				await b.wait(shown(`${SIDEBAR} ${RAIL}`));
+				await b.click(SETTINGS);
+				await b.wait(shown(SETTING));
+				await b.click(SETTING);
+				await b.wait(shown(`${SETTING}[aria-checked="false"]`));
+				await b.click(LINK);
+				await b.click('a[href*="/plugin/edikabe.tuning"]');
+				await b.wait(shown("[data-chrome-plugin-check-again]"));
+				assert.match(await b.text("[data-chrome-plugin-facts]"), /0\.1\.0/);
+				assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
+				await cp(ROOT, dir, { recursive: true });
+				await b.click("[data-chrome-plugin-check-again]");
+				await b.wait(`document.querySelector('[data-chrome-plugin-facts]')?.textContent.includes('0.2.0')`);
+				await page.open(ME);
+				await b.wait(shown(PANEL_READY));
+				await b.click("[data-me-close]");
+				await b.click(PLUGIN_LINK);
+				await b.wait(shown(LIST));
+				assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
+				assert.deepEqual(b.errors, []);
+				assert.deepEqual(page.server.errors, []);
+			} finally {
+				await page.close(ctx);
+			}
+		} finally {
+			await rm(dir, { recursive: true, force: true });
+		}
+	});
