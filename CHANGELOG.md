@@ -1,5 +1,14 @@
 # Tuning
 
+## [0.7.0]
+
+- Tuning Assistant: ask for a suggestion in chat, compare changes, try a selection without saving, then apply, dismiss or undo locally. Only the proposal is shared.
+- Choose allowed categories in **Tuning → Assistant**. Shortcuts, command menu and resets are off by default. Existing preferences are preserved.
+- Four tools for themes, colors, icons and proposals, with Pi’s own switches. Requires `pi.harness` and `pi.transcript` in addition to `pi.chrome`. No server-side preference profile.
+- Tuning Assistant : demande une proposition dans une discussion, compare les changements et essaie ta sélection sans l’enregistrer. Applique, refuse ou annule localement. Seule la proposition est partagée.
+- Choisis les catégories autorisées dans **Tuning → Assistant**. Les raccourcis, le menu de commandes et les réinitialisations sont désactivés par défaut pour les propositions. Tes préférences existantes sont conservées.
+- Quatre outils pour les thèmes, les couleurs, les icônes et les propositions, avec les interrupteurs natifs de Pi. Nécessite `pi.harness` et `pi.transcript` en plus de `pi.chrome`. Aucun profil de préférences côté serveur.
+
 ## [0.6.0]
 
 - Five settings sections with a compact navigation menu on small screens. Existing project and dock links still open their editors.

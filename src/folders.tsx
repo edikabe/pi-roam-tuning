@@ -13,10 +13,11 @@ import { MeModalRoute } from "@earendil-works/pi-roam/v1/web/chrome";
 import { CodingRailActions, CodingRailRows, type RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import { openModalRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { type KeyboardEvent, useState } from "react";
+import { useShown } from "./assistant/overlay.ts";
 import { messages } from "./messages.ts";
 import { categories, colors, lineIcons, matchingSymbols, paletteMessages, symbols, tint } from "./palette.ts";
 import styles from "./panel.module.css";
-import type { Place } from "./panel.tsx";
+import type { Place } from "./places.ts";
 import { section, tuning } from "./plugin.ts";
 import { type FolderStyle, folders, showColors, updateFolder } from "./settings.ts";
 
@@ -36,13 +37,13 @@ export function registerFolders(self: FacetSelf) {
 }
 
 function ProjectIcon({ row }: { row: RailRow }) {
-	const [enabled] = usePageSlot(showColors);
-	const [all] = usePageSlot(folders);
+	const enabled = useShown("showColors", usePageSlot(showColors)[0]);
+	const all = useShown("folders", usePageSlot(folders)[0]);
 	return <Glyph style={enabled ? all.find((s) => s.workspace === row.workspace) : undefined} />;
 }
 
 // The native disclosure still owns its chevron, hover, keyboard and expanded state.
-function Glyph({ style }: { style?: FolderStyle }) {
+export function Glyph({ style }: { style?: FolderStyle }) {
 	const color = style?.color ?? "plain";
 	return (
 		<span aria-hidden="true" className={styles.glyph} data-tuning-color={color} style={tint(color)}>

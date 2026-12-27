@@ -35,6 +35,7 @@ import {
 } from "@earendil-works/pi-roam/v1/web/kit";
 import { type ComponentType, useEffect, useLayoutEffect, useMemo } from "react";
 import { useAppShortcuts } from "./apps.ts";
+import { useShown } from "./assistant/overlay.ts";
 import { messages } from "./messages.ts";
 import { section, tuning } from "./plugin.ts";
 import { showCommands } from "./settings.ts";
@@ -47,7 +48,7 @@ const empty: Plugin[] = [];
 // Only the owner can hold the installed list. Keep resource names and plugin paths out of command declarations.
 function usePlugins() {
 	const me = useMe();
-	const [on] = usePageSlot(showCommands);
+	const on = useShown("showCommands", usePageSlot(showCommands)[0]);
 	const menu = useRegistry(CommandMenu);
 	const enabled = on && menu && me?.kind === "person" && me.owner;
 	const plugins = useHeld(ControlPlugins, enabled ? {} : undefined, ["plugins"]);

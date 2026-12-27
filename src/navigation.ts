@@ -1,5 +1,5 @@
 // A preference sub-route survives a reload. Keep the 0.5 dock and project links valid.
-export const tabs = ["appearance", "typography", "conversations", "sidebar", "dock"] as const;
+export const tabs = ["appearance", "typography", "conversations", "sidebar", "dock", "assistant"] as const;
 export type Tab = (typeof tabs)[number];
 export function navigation(piece: readonly string[], coding: boolean, owner: boolean, rootVisible: boolean) {
 	const available = tabs.filter((tab) => {

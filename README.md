@@ -49,15 +49,31 @@ The dock starts on for owners only, with Tasks, Agent activity and Plugins when 
 
 The command menu follows active plugins in **Yours**, including installed plugins but not built-ins. Tuning opens its preferences. Other entries open a listed app (with the same session panes as the dock), a visible resource in the current workspace or inherited from above, or an accessible workspace container. If there are multiple destinations, choose one in the menu. If there are none, the plugin’s details open instead. No resources are created.
 
+## Tuning Assistant
+
+Try asking in a conversation: **“Suggest the Lagoon theme, a wider conversation and a violet network icon for my Homelab folder.”** The agent can look up themes, folder colors and icons, then post a suggestion. It cannot apply it.
+
+[![Preview of a suggestion with Lagoon, a wider conversation and a violet network icon selected. Corner rounding is unchecked.](docs/screenshots/assistant-en.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/assistant-en.png)
+
+1. Compare your current settings with the proposed ones. Uncheck any changes you don’t want. Each folder has its own row; a shortcut list is replaced as a whole.
+2. **Preview** tries the checked changes without saving. Change the selection live, **End preview** or **Dismiss**. Only one preview can run on a page. It ends when the card leaves the page.
+3. **Apply** saves only the checked changes for you in this browser. **Undo** is available on that card until it closes or an affected settings record changes. Reloading recomputes the comparison, not the decision.
+
+In **Tuning → Assistant**, appearance and typography, folders, conversations and sidebar suggestions start enabled. Shortcuts, the command menu and resets require opt-in. A suggested reset lists individual changes, respects those limits and never changes Assistant permissions. Only accessible targets and controls are offered. The usual owner and desktop restrictions still apply.
+
+**Shared conversations:** everyone with access can see the proposal, including any IDs supplied in the tool call. Use a private conversation for sensitive suggestions. Each reader’s browser computes its own comparison. Tuning never sends current preferences, checkboxes, previews or decisions to the agent or other readers.
+
+The workspace’s agent tool settings control `list_themes`, `list_colors`, `list_icons` and `propose` separately from your local permissions. One proposal can include up to ten project folders or eight shortcuts, within 1,024 JSON characters. Split larger requests. The tool’s response reports only whether the proposal was valid, not what you chose.
+
 ## Reset and upgrade
 
-In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder choices, shortcuts, command menu, conversation width and sidebar preferences. Both actions require confirmation. Upgrading from 0.5.0 preserves your existing preferences.
+In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder choices, shortcuts, command menu, conversation width, sidebar preferences and local Assistant permissions. Both actions require confirmation. Upgrading from 0.5.0 or 0.6.0 preserves your existing preferences.
 
 **Upgrading from 0.4.0:** to avoid an error when the old version shuts down, close Pi Roam pages before applying, then reopen them. If a page was open, refresh it after the update. Version 0.5.0 fixes this for future hot reloads.
 
 ## Compatibility and privacy
 
-Tested with Pi Roam 1.12.0. Web only: no server, worker or agent tools. The browser keeps versioned preferences per person, including the original 0.1.0 sidebar choice. Shortcuts store IDs rather than names, URLs or permissions. Pi resolves access and navigation. Disable **Tuning** in Plugins to remove all effects.
+Tested with Pi Roam 1.12.0. Requires Chrome, Harness and Transcript (`pi.chrome`, `pi.harness`, `pi.transcript`). The server manages Pi’s standard tool switches. The worker serves the catalogs and proposals, not a settings profile. The browser keeps versioned preferences per person, including the original 0.1.0 sidebar choice. Shortcuts store IDs rather than names, URLs or permissions. Pi resolves access and navigation. Disable **Tuning** in Plugins to remove all effects.
 
 Appearance follows Pi’s design tokens and scoped page markers, without downloading fonts or changing the native theme preference. The panel, folder controls and dock use Pi’s preferences and Coding rail extension points. The width setting targets Coding’s transcript and start layout. Pi doesn’t expose a self-contained sidebar: a page hold renders the rail next to the original main area via a React portal. Coding keeps its own sidebar, and apps that control their own chrome (such as the guided tour) stay untouched. A local, sessionless message route avoids mounting a second composer and never enters the address bar. No core edits or click interception. If Coding is off or expected layout markers are missing, the extra sidebar stays out of the way. Appearance and documentation settings do not require Coding. Retest after Pi updates.
 

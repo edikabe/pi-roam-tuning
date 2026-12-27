@@ -4,9 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx, Workspace } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { DocumentKind, DocumentView } from "@earendil-works/pi-roam/v1/markdown-documents";
-import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
+import { DocumentView } from "@earendil-works/pi-roam/v1/markdown-documents";
+import { makeThing, Things } from "@earendil-works/pi-roam/v1/server";
 import {
 	BROWSER_SKIP,
 	DESKTOP,
@@ -17,7 +16,20 @@ import {
 	person,
 } from "@earendil-works/pi-roam/v1/testing";
 import { Sample } from "./fixture/contract.ts";
-import { go, language, ME, makeSession, PANEL_READY, plugins, ROOT, select, shown, sourceOnly } from "./page.ts";
+import {
+	go,
+	language,
+	ME,
+	makeDocument,
+	makeProject,
+	makeSession,
+	PANEL_READY,
+	plugins,
+	ROOT,
+	select,
+	shown,
+	sourceOnly,
+} from "./page.ts";
 
 const PLUGINS = "/?app=pi.chrome.plugins";
 const SHORTCUTS = "[data-tuning-dock]";
@@ -221,6 +233,11 @@ test("non-owner gets no sidebar on a direct Plugins URL", { skip: BROWSER_SKIP }
 		await page.browser.wait(shown(PANEL_READY));
 		await go(page, "sidebar");
 		assert.ok(await page.browser.evaluate(`!document.querySelector('${SETTING}')`));
+		await go(page, "assistant");
+		assert.doesNotMatch(
+			await page.browser.text('[data-tuning-section="assistant"]'),
+			/command menu|menu de commandes/i,
+		);
 		if (await page.browser.evaluate(`!!document.querySelector('[data-tuning-tab="dock"]')`)) await go(page, "dock");
 		assert.ok(
 			await page.browser.evaluate(
@@ -256,6 +273,12 @@ test("Plugins still works without Coding", { skip: BROWSER_SKIP }, async () => {
 		await go(page, "typography");
 		await b.wait(shown('[data-tuning-font="docs"]'));
 		assert.ok(await b.evaluate(`!document.querySelector('[data-tuning-font="chat"], [data-tuning-tab="sidebar"]')`));
+		await go(page, "assistant");
+		await b.wait(shown('[data-tuning-allow="style"]'));
+		assert.equal(
+			await b.evaluate(`!!document.querySelector('[data-tuning-allow="projects"],[data-tuning-allow="layout"]')`),
+			false,
+		);
 		await page.open(HOME);
 		await b.wait(shown("[data-home-view]"));
 		assert.equal((await b.box(MAIN)).x, 0);
@@ -286,20 +309,6 @@ test("unexpected Plugins markup keeps the native page full width", { skip: BROWS
 	}
 });
 
-async function makeProject(page: OpenedPage, name: string) {
-	return page.server.host.root(async (root) => {
-		const things = await root.get(Things, {});
-		const workspace = await things.pi({}, root);
-		return (
-			await makeWorkspace(
-				things,
-				Project,
-				{ workspace, name, input: { folder: tmpdir() }, by: { kind: "person", person: page.as.person } },
-				root,
-			)
-		).workspace;
-	}, ctx);
-}
 test(
 	"Palette: bilingual search, keyboard navigation, tinted rail icons and mobile layout",
 	{ skip: BROWSER_SKIP },
@@ -448,22 +457,7 @@ test("Dock adds, reorders, opens and removes a resource, including in Plugins", 
 	const b = page.browser;
 	try {
 		const folder = await makeProject(page, "Studio");
-		const doc = await page.server.host.root(async (root) => {
-			const things = await root.get(Things, {});
-			return (
-				await makeThing(
-					things,
-					DocumentKind,
-					{
-						workspace: folder,
-						name: "Roadmap",
-						input: { markdown: "First item" },
-						by: { kind: "person", person: page.as.person },
-					},
-					root,
-				)
-			).thing;
-		}, ctx);
+		const doc = await makeDocument(page, folder);
 		await page.open(`/at/w/${folder}/t/${doc}?view=${DocumentView}`);
 		await b.wait(shown('[data-frame="target"] [data-markdown-documents-view]'));
 		await checkSidebar(page);
@@ -867,6 +861,12 @@ if (previous)
 					const hasPanel = before !== "0.1.0";
 					if (hasPanel) {
 						await page.open(ME);
+						if (before === "0.6.0") {
+							await b.wait(shown('[data-skin="midnight"]'));
+							await b.click('[data-skin="midnight"]');
+							await b.click('[data-corner="soft"]');
+							await go(page, "sidebar");
+						}
 						await b.wait(shown("[data-tuning-project]"));
 						await b.click('button[data-tuning-color="mint"]');
 						await b.click('[data-tuning-icon="🛠️"]');
@@ -897,6 +897,12 @@ if (previous)
 					await b.wait(shown("[data-home-view]"));
 					assert.equal((await b.box(MAIN)).x, 0);
 					await page.open(ME);
+					if (before === "0.6.0") {
+						await b.wait(shown('[data-skin="midnight"][aria-pressed="true"]'));
+						assert.ok(await b.evaluate(shown('[data-corner="soft"][aria-pressed="true"]')));
+						await go(page, "assistant");
+						await b.wait(shown('[data-tuning-allow="restore"][aria-checked="false"]'));
+					}
 					await go(page, "dock");
 					await b.wait(shown('[data-tuning-commands][aria-checked="true"]'));
 					await go(page, "sidebar");

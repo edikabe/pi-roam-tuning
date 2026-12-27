@@ -35,6 +35,12 @@
 	font: var(--semantic-typography-ui-secondary);
 	margin: 0;
 }
+.permissions > p:first-of-type {
+	margin-bottom: 0.75rem;
+}
+.permissions > p:last-child {
+	margin-top: 0.75rem;
+}
 .reset {
 	display: flex;
 	flex-wrap: wrap;

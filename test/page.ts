@@ -2,9 +2,11 @@ import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { after, before } from "node:test";
-import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as ctx, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { Project } from "@earendil-works/pi-roam/v1/coding";
+import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
 import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
-import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
+import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { ids, type OpenedPage, TEST_MODEL_PROVIDER, testModelProvider } from "@earendil-works/pi-roam/v1/testing";
 import type { Tab } from "../src/navigation.ts";
@@ -31,9 +33,42 @@ const ME = "/?app=pi.coding.app&modal=pi.chrome.me/tuning";
 const PANEL_READY = "[data-tuning-panel]";
 const shown = (selector: string) => `document.querySelector('${selector}')?.getClientRects().length > 0`;
 
-async function makeSession(page: OpenedPage) {
+export async function makeProject(page: OpenedPage, name: string) {
+	return page.server.host.root(async (root) => {
+		const things = await root.get(Things, {});
+		const workspace = await things.pi({}, root);
+		return (
+			await makeWorkspace(
+				things,
+				Project,
+				{ workspace, name, input: { folder: tmpdir() }, by: { kind: "person", person: page.as.person } },
+				root,
+			)
+		).workspace;
+	}, ctx);
+}
+
+export function makeDocument(page: OpenedPage, folder: WorkspaceId) {
+	return page.server.host.root(async (root) => {
+		const things = await root.get(Things, {});
+		return (
+			await makeThing(
+				things,
+				DocumentKind,
+				{
+					workspace: folder,
+					name: "Roadmap",
+					input: { markdown: "First item" },
+					by: { kind: "person", person: page.as.person },
+				},
+				root,
+			)
+		).thing;
+	}, ctx);
+}
+async function makeSession(page: OpenedPage, script: string[] = ["Ready."]) {
 	const pi = await page.server.host.root(async (root) => (await root.get(Things, {})).pi({}, root), ctx);
-	const provider = await testModelProvider(page.server, { workspace: pi, by: page.as, script: ["Ready."] }, ctx);
+	const provider = await testModelProvider(page.server, { workspace: pi, by: page.as, script }, ctx);
 	const model = { provider, model: ids.model("faux-1"), thinking: "off" } as const;
 	return page.server.host.root(async (root) => {
 		const made = await makeWorkspace(

@@ -1,5 +1,5 @@
-import { PI_WORKSPACE, type RolePlaceRow, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { CodingApp, Project } from "@earendil-works/pi-roam/v1/coding";
+import { PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import {
 	Apps,
 	DockToRightIcon,
@@ -9,26 +9,24 @@ import {
 	SwitchRow,
 	useMe,
 	useMessages,
-	useNames,
 	usePageSlot,
 	useRegistry,
-	useRolePlaces,
 	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
 import type { PreferenceSectionProps } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useState } from "react";
 import { AppearanceEditor, Highlight, TypographyEditor } from "./appearance/editor.tsx";
 import { appearance, choice, defaults } from "./appearance/options.ts";
+import { AssistantSettings } from "./assistant/controls.tsx";
 import { DockEditor } from "./dock.tsx";
 import { FolderEditor } from "./folders.tsx";
 import { messages } from "./messages.ts";
 import { navigation } from "./navigation.ts";
 import styles from "./panel.module.css";
+import { usePlaces } from "./places.ts";
 import { showCommands, sidebar, useReset } from "./settings.ts";
-
 import { WidthEditor } from "./width.tsx";
 
-export type Place = { id: WorkspaceId; title: string };
 export function SidebarSetting({ global = false }: { global?: boolean }) {
 	const { t } = useMessages(messages);
 	const [checked, set] = usePageSlot(sidebar);
@@ -131,6 +129,9 @@ function Preferences({
 			</div>
 			<div data-tuning-section={active} className={styles.section} key={active}>
 				{active === "appearance" ? <AppearanceEditor /> : null}
+				{active === "assistant" ? (
+					<AssistantSettings coding={coding} owner={owner} rootVisible={root !== undefined} />
+				) : null}
 				{active === "typography" ? <TypographyEditor coding={coding} /> : null}
 				{active === "conversations" ? (
 					<>
@@ -163,34 +164,14 @@ function Preferences({
 
 function PlacesEditor({ root, selected, dock }: { root: WorkspaceId; selected?: string; dock: boolean }) {
 	const { locale } = useMessages(messages);
-	const names = useNames();
-	const places = useRolePlaces(root, { containers: true });
-	function place(row: RolePlaceRow): Place {
-		return {
-			id: row.workspace,
-			title:
-				row.path.length > 1
-					? row.path
-							.slice(1)
-							.map((p) => p.name)
-							.join(" › ")
-					: names.place(row.kind, row.name),
-		};
-	}
-	const projects =
-		places.kind === "ready"
-			? places.rows
-					.filter((r) => r.kind === Project.name)
-					.map(place)
-					.sort((a, b) => a.title.localeCompare(b.title, locale))
-			: [];
-	const global = places.kind === "ready" ? places.rows.find((r) => r.workspace === root) : undefined;
-	const sources = global ? [place(global), ...projects] : projects;
+	const { projects, global, status } = usePlaces(root);
+	projects.sort((a, b) => a.title.localeCompare(b.title, locale));
+	const sources = global ? [global, ...projects] : projects;
 	return dock ? (
 		<DockEditor sources={sources} />
 	) : (
 		<section>
-			<FolderEditor projects={projects} selected={selected} status={places.kind} />
+			<FolderEditor projects={projects} selected={selected} status={status} />
 		</section>
 	);
 }

@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createLanguage } from "@earendil-works/pi-roam/v1";
+import { words } from "../src/assistant/messages.ts";
 import { messages } from "../src/messages.ts";
 import { paletteMessages } from "../src/palette.ts";
 
-for (const source of [messages, paletteMessages])
+for (const source of [messages, paletteMessages, words])
 	test(`${source.namespace}: English and French have matching keys and signatures`, () => {
 		const catalogs = source.translations;
 		assert.deepEqual(

@@ -1,19 +1,12 @@
-import {
-	arr,
-	bool,
-	lit,
-	nullable,
-	obj,
-	oneOf,
-	type Static,
-	ThingId,
-	union,
-	ViewId,
-	WorkspaceId,
-} from "@earendil-works/pi-roam/v1";
+import { arr, bool, nullable, oneOf } from "@earendil-works/pi-roam/v1";
+import { type FolderStyle, folderStyle, limit, link, type Pin, widths } from "./preferences.ts";
+
+export { type FolderStyle, limit, type Pin, updateFolder, widths } from "./preferences.ts";
+
 import { slotOf, useHost, useMe, usePageSlot } from "@earendil-works/pi-roam/v1/web";
 import { appearance } from "./appearance/options.ts";
-import { colors, symbols } from "./palette.ts";
+import { preview, useShown } from "./assistant/overlay.ts";
+import { policy } from "./assistant/policy.ts";
 import { tuning } from "./plugin.ts";
 
 function toggle(name: string) {
@@ -24,37 +17,28 @@ export const sidebar = toggle("plugins-sidebar");
 export const showCommands = toggle("plugin-commands");
 export const showColors = toggle("folder-colors");
 // Do not introduce a new bar for other people unless they opt in themselves.
-const showDock = tuning.pageSlot<boolean | null>("show-dock", {
+export const showDock = tuning.pageSlot<boolean | null>("show-dock", {
 	initial: null,
 	stored: { version: 1, schema: nullable(bool()) },
 });
-export function useDockToggle() {
+export function useDockToggle(live = false) {
 	const me = useMe();
-	const [choice, set] = usePageSlot(showDock);
+	const [stored, set] = usePageSlot(showDock);
+	const shown = useShown("showDock", stored);
+	const choice = live ? shown : stored;
 	return [choice ?? (me?.kind === "person" && me.owner), set] as const;
 }
 
-export const widths = ["compact", "normal", "wide", "full"] as const;
 export const width = tuning.pageSlot<(typeof widths)[number]>("chat-width", {
 	initial: "normal",
 	stored: { version: 1, schema: oneOf(...widths) },
 });
 
 // More accepted values, same version-1 records and all original keys.
-const folderStyle = obj({ workspace: WorkspaceId, color: oneOf(...colors), symbol: oneOf(...symbols) });
-export type FolderStyle = Static<typeof folderStyle>;
 export const folders = tuning.pageSlot<FolderStyle[]>("folders", {
 	initial: [],
 	stored: { version: 1, schema: arr(folderStyle) },
 });
-export function updateFolder(all: FolderStyle[], style: FolderStyle) {
-	const others = all.filter((s) => s.workspace !== style.workspace);
-	return style.color === "plain" && !style.symbol ? others : [...others, style];
-}
-
-export const limit = 8;
-const link = union([obj({ type: lit("app"), id: ViewId }), obj({ type: lit("thing"), id: ThingId })]);
-export type Pin = Static<typeof link>;
 // null follows the installed defaults; [] explicitly means no shortcuts.
 export const shortcuts = tuning.pageSlot<Pin[] | null>("shortcuts", {
 	initial: null,
@@ -63,6 +47,8 @@ export const shortcuts = tuning.pageSlot<Pin[] | null>("shortcuts", {
 export function useReset() {
 	const host = useHost();
 	return () => {
+		slotOf(host, preview).remove();
+		slotOf(host, policy).remove();
 		slotOf(host, appearance).remove();
 		slotOf(host, sidebar).remove();
 		slotOf(host, showCommands).remove();

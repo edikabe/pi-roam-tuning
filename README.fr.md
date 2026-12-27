@@ -49,15 +49,31 @@ Par défaut, le dock est activé uniquement pour les propriétaires, avec Tasks,
 
 Le menu suit les plugins personnels actifs, y compris les plugins installés, mais pas ceux fournis avec Pi. Tuning ouvre ses préférences. Les autres entrées ouvrent une application (avec les mêmes panneaux que le dock en discussion), une ressource visible dans l’espace actuel ou héritée d’un parent, ou un espace accessible pouvant en contenir d’autres. Si plusieurs destinations existent, le menu te laisse choisir. Sans destination, la fiche du plugin s’ouvre. Aucune ressource n’est créée.
 
+## Tuning Assistant
+
+Essaie dans une discussion : **« Propose-moi le thème Lagon, une discussion plus large et une icône réseau violette pour mon dossier Homelab. »** L’agent peut chercher des thèmes, des couleurs et des icônes de dossiers, puis afficher une proposition. Il ne peut pas l’appliquer.
+
+[![Aperçu d’une proposition avec Lagon, une discussion plus large et une icône réseau violette. L’arrondi des coins est décoché.](docs/screenshots/assistant-fr.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/assistant-fr.png)
+
+1. Compare tes réglages actuels avec la proposition. Décoche les changements qui ne te conviennent pas. Chaque dossier a sa ligne ; la liste des raccourcis se remplace en bloc.
+2. **Prévisualiser** essaie les changements cochés sans les enregistrer. Modifie la sélection en direct, choisis **Quitter l’aperçu** ou **Refuser**. Un seul aperçu peut être actif par page. Il s’arrête quand la carte quitte la page.
+3. **Appliquer** enregistre uniquement ta sélection, pour toi, dans ce navigateur. **Annuler** reste disponible sur la carte jusqu’à sa fermeture ou la modification d’un des groupes de réglages concernés. Un rechargement recalcule la comparaison sans reprendre ta décision.
+
+Dans **Tuning → Assistant**, les propositions d’apparence, de typographie, de dossiers, de discussions et de barre latérale sont autorisées par défaut. Les raccourcis, le menu de commandes et les réinitialisations demandent une activation préalable. Une réinitialisation proposée détaille chaque changement, respecte ces limites et ne modifie jamais les autorisations de l’Assistant. La carte ne propose que les cibles et les réglages accessibles. Les restrictions liées au propriétaire et à la taille de l’écran restent valables.
+
+**Discussion partagée :** tous ses lecteurs peuvent voir la proposition, y compris les identifiants fournis à l’outil. Pour une proposition sensible, utilise une discussion privée. Le navigateur de chaque lecteur calcule sa propre comparaison. Tuning ne transmet ni tes préférences actuelles, ni tes cases cochées, ni tes aperçus, ni tes décisions à l’agent ou aux autres lecteurs.
+
+Les réglages d’outils des agents de l’espace contrôlent `list_themes`, `list_colors`, `list_icons` et `propose` indépendamment de tes autorisations locales. Une proposition peut contenir jusqu’à dix dossiers de projets ou huit raccourcis, dans la limite de 1 024 caractères JSON. Fractionne les demandes plus longues. La réponse de l’outil indique uniquement si la proposition est valide, pas ce que tu as choisi.
+
 ## Réinitialisation et mise à jour
 
-Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi les dossiers, les raccourcis, le menu de commandes, la largeur des discussions et les réglages de la barre latérale. Les deux actions demandent confirmation. La mise à jour depuis la 0.5.0 conserve tes réglages.
+Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi les dossiers, les raccourcis, le menu de commandes, la largeur des discussions, les réglages de la barre latérale et les autorisations locales de l’Assistant. Les deux actions demandent confirmation. La mise à jour depuis la 0.5.0 ou la 0.6.0 conserve tes réglages.
 
 **Mise à jour depuis la 0.4.0 :** pour éviter une erreur de l’ancienne version à sa fermeture, ferme les pages Pi Roam avant l’application de la mise à jour, puis rouvre-les. Si la page était ouverte, recharge-la après la mise à jour. La 0.5.0 corrige ce problème pour les prochains rechargements à chaud.
 
 ## Compatibilité et confidentialité
 
-Testé avec Pi Roam 1.12.0. Interface uniquement : pas de code serveur, de worker ni d’outils pour les agents. Le navigateur conserve les préférences versionnées par personne, y compris le choix de la barre latérale fait en 0.1.0. Les raccourcis mémorisent des identifiants, pas des noms, des URL ou des droits. Pi gère les accès et la navigation. Désactive **Tuning** dans Plugins pour retirer tous ses effets.
+Testé avec Pi Roam 1.12.0. Nécessite Chrome, Harness et Transcript (`pi.chrome`, `pi.harness`, `pi.transcript`). Le serveur gère les interrupteurs d’outils natifs de Pi. Le worker fournit les catalogues et les propositions, sans gérer de profil de réglages. Le navigateur conserve les préférences versionnées par personne, y compris le choix de la barre latérale fait en 0.1.0. Les raccourcis mémorisent des identifiants, pas des noms, des URL ou des droits. Pi gère les accès et la navigation. Désactive **Tuning** dans Plugins pour retirer tous ses effets.
 
 L’apparence utilise les variables de style de Pi et des repères ciblés dans la page, sans télécharger de police ni modifier la préférence de thème native. Le panneau, les dossiers et le dock utilisent les points d’extension des préférences de Pi et de la barre de Coding. La largeur cible la disposition des conversations et de la zone de démarrage de Coding. Pi ne fournit pas de barre latérale autonome : le plugin affiche la barre à côté de la zone principale d’origine via un portail React. Coding garde sa propre barre et les applications qui gèrent leur propre cadre (comme la visite guidée) restent inchangées. Une route de message interne, sans session, évite de charger un second champ de saisie et n’apparaît jamais dans la barre d’adresse. Aucune modification du cœur ni interception des clics. Si Coding est désactivé ou si les repères attendus manquent, chaque application conserve sa disposition native. À retester après les mises à jour de Pi.
 

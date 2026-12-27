@@ -1,9 +1,9 @@
 {
 	"name": "@edikabe/tuning",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"author": "Edikabe",
 	"private": true,
-	"description": "Customize themes, fonts, conversations, the sidebar, folders and shortcuts on this device.",
+	"description": "Customize themes, fonts, folders and shortcuts on this device. Preview suggestions in chat before applying them.",
 	"keywords": [
 		"pi-roam-plugin"
 	],

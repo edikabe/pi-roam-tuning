@@ -14,6 +14,9 @@ import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
 import { Commands } from "@earendil-works/pi-roam/v1/web/kit";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { AppearanceMarker } from "./appearance/marker.tsx";
+import { words } from "./assistant/messages.ts";
+import { useShown } from "./assistant/overlay.ts";
+import { registerAssistant } from "./assistant/register.tsx";
 import { PluginCommands } from "./commands.tsx";
 import { DockSection } from "./dock.tsx";
 import { registerFolders } from "./folders.tsx";
@@ -52,19 +55,20 @@ function GlobalShortcut() {
 }
 
 function Tuning() {
-	const [on] = usePageSlot(sidebar);
+	const on = useShown("sidebar", usePageSlot(sidebar)[0]);
 	return on ? <AppSidebar /> : null;
 }
 
 export default defineFacet((host, self) => {
-	self.contribute(Translations, [...messages.translations, ...paletteMessages.translations]);
+	self.contribute(Translations, [...messages.translations, ...paletteMessages.translations, ...words.translations]);
+	registerAssistant(self);
 	self.contribute(PluginTexts, [
 		{
 			locale: "fr",
 			plugins: {
 				"edikabe.tuning": {
 					description:
-						"Personnalise les thèmes, les polices, les discussions, la barre latérale, les dossiers et les raccourcis sur cet appareil.",
+						"Personnalise les thèmes, les polices, les dossiers et les raccourcis sur cet appareil. Prévisualise les propositions dans la discussion avant de les appliquer.",
 				},
 			},
 		},

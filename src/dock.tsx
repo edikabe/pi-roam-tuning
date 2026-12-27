@@ -22,10 +22,11 @@ import { MeModalRoute } from "@earendil-works/pi-roam/v1/web/chrome";
 import { ThingPages, useModalRouteHref } from "@earendil-works/pi-roam/v1/web/kit";
 import { type ComponentType, useState } from "react";
 import { suggested, useAppShortcuts } from "./apps.ts";
+import { useShown } from "./assistant/overlay.ts";
 import styles from "./dock.module.css";
 import { messages } from "./messages.ts";
 import panel from "./panel.module.css";
-import type { Place } from "./panel.tsx";
+import type { Place } from "./places.ts";
 import { section } from "./plugin.ts";
 import { limit, type Pin, shortcuts, useDockToggle } from "./settings.ts";
 
@@ -33,13 +34,15 @@ const keyOf = (pin: Pin) => `${pin.type}:${pin.id}`;
 type Entry = { pin: Pin; title: string; Icon: ComponentType; href: string };
 
 // Stored values are IDs, never URLs, titles, permissions or plugin components. Resolve them live.
-function useDock() {
+function useDock(live = false) {
 	const available = useAppShortcuts();
 	const pages = useRegistry(ThingPages);
 	const links = useLinks();
 	const names = useNames();
 	const icon = useKindIcon();
-	const [saved, save] = usePageSlot(shortcuts);
+	const [stored, save] = usePageSlot(shortcuts);
+	const shown = useShown("shortcuts", stored);
+	const saved = live ? shown : stored;
 	const pins = saved ?? suggested.flatMap((id) => available.filter((a) => a.pin.id === id).map((a) => a.pin));
 	const targets = useTargetNames({ things: pins.flatMap((p) => (p.type === "thing" ? [p.id] : [])) });
 	function resolve(pin: Pin): Entry | undefined {
@@ -60,13 +63,13 @@ function useDock() {
 }
 
 export function DockSection() {
-	const [on] = useDockToggle();
+	const [on] = useDockToggle(true);
 	const narrow = useNarrowViewport();
 	return on && !narrow ? <Dock /> : null;
 }
 function Dock() {
 	const { t } = useMessages(messages);
-	const { entries } = useDock();
+	const { entries } = useDock(true);
 	const modal = useModalRouteHref();
 	return (
 		<nav className={styles.dock} data-tuning-dock="" aria-label={t("dock")}>

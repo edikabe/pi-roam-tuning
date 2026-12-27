@@ -20,7 +20,7 @@ test(
 			await page.open(ME);
 			await scheme(page, "dark");
 			await b.wait(shown('[data-tuning-tab="appearance"][aria-current="page"]'));
-			assert.equal(await b.evaluate(`document.querySelectorAll('[data-tuning-tab]').length`), 5);
+			assert.equal(await b.evaluate(`document.querySelectorAll('[data-tuning-tab]').length`), 6);
 			const canvas = '[data-skin="native"] span';
 			const native = await css(page, "html", "--semantic-color-background-canvas");
 			await b.click('[data-skin="midnight"]');
@@ -96,7 +96,7 @@ test(
 			await shot(page, "phone");
 			await go(page, "appearance");
 			await shot(page, "phone-appearance");
-			for (const tab of ["appearance", "conversations", "sidebar", "dock", "typography"] as const) {
+			for (const tab of ["appearance", "conversations", "sidebar", "dock", "assistant", "typography"] as const) {
 				await go(page, tab);
 				assert.ok(
 					await b.evaluate(

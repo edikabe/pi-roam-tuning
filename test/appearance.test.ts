@@ -70,7 +70,11 @@ test("Preference routing: home, every category, old project links and the dock g
 });
 test("Hidden pages are inaccessible via a stale address, without hiding documentation or permitted shortcuts", () => {
 	const limited = navigation(["sidebar", "workspace-2"], false, false, false);
-	assert.deepEqual(limited, { active: "appearance", available: ["appearance", "typography"], project: undefined });
+	assert.deepEqual(limited, {
+		active: "appearance",
+		available: ["appearance", "typography", "assistant"],
+		project: undefined,
+	});
 	assert.equal(navigation(["dock"], false, true, false).active, "dock");
 	assert.equal(navigation(["dock"], true, false, true).active, "dock");
 	assert.equal(navigation(["dock"], true, false, false).active, "appearance");
