@@ -1,0 +1,35 @@
+/* Only change the scroller while BOTH native views have the expected shape. */
+.dock {
+	display: none;
+}
+
+@media (width >= 48rem) {
+	[data-frame="app"]
+		> main:has(> .dock [data-coding-app="desktop"] > [data-coding-sidebar] ~ main):has(
+			> * > [data-chrome-plugins-app]
+		) {
+		flex-direction: row;
+		align-items: flex-start;
+		& > * > [data-chrome-plugins-app] {
+			flex: 1;
+			min-inline-size: 0;
+		}
+		& > .dock {
+			display: flex;
+			position: sticky;
+			inset-block-start: 0;
+			block-size: 100%;
+			flex: none;
+			order: -1;
+		}
+	}
+}
+
+.dock [data-coding-app="desktop"] > main {
+	display: none;
+}
+
+/* Coding normally spans the viewport; its 50% cap must not halve the rail itself. */
+.dock [data-coding-sidebar]:not([data-collapsed]) {
+	max-inline-size: 50vw;
+}

@@ -1,0 +1,8 @@
+{
+	"name": "edikabe.tuning",
+	"version": "0.1.0",
+	"title": "Tuning",
+	"icon": "dock_to_right",
+	"description": "Keep the Coding sidebar beside Plugins on desktop.",
+	"requires": ["pi.chrome"]
+}
