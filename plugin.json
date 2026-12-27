@@ -1,8 +1,8 @@
 {
 	"name": "edikabe.tuning",
-	"version": "0.7.0",
+	"version": "0.8.0",
 	"title": "Tuning",
 	"icon": "dock_to_right",
-	"description": "Customize themes, fonts, folders and shortcuts on this device. Preview suggestions in chat before applying them.",
-	"requires": ["pi.chrome", "pi.harness", "pi.transcript"]
+	"description": "Customize Pi Roam, preview suggestions in chat and sync personal settings across devices.",
+	"requires": ["pi.chrome", "pi.harness", "pi.preferences", "pi.transcript"]
 }

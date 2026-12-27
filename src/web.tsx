@@ -7,7 +7,6 @@ import {
 	PluginTexts,
 	pageHold,
 	useNarrowViewport,
-	usePageSlot,
 	useRegistry,
 } from "@earendil-works/pi-roam/v1/web";
 import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
@@ -24,8 +23,10 @@ import { messages } from "./messages.ts";
 import { paletteMessages } from "./palette.ts";
 import { Panel, SidebarSetting } from "./panel.tsx";
 import { section, tuning } from "./plugin.ts";
-import { sidebar } from "./settings.ts";
+import { RailLayout } from "./rail/layout.tsx";
 import { AppSidebar } from "./sidebar.tsx";
+import { ProfileConnection, useSetting } from "./sync/connection.ts";
+import { syncMessages } from "./sync/messages.ts";
 import { WidthMarker } from "./width.tsx";
 
 function TuningIcon() {
@@ -55,12 +56,17 @@ function GlobalShortcut() {
 }
 
 function Tuning() {
-	const on = useShown("sidebar", usePageSlot(sidebar)[0]);
+	const on = useShown("sidebar", useSetting("sidebar")[0]);
 	return on ? <AppSidebar /> : null;
 }
 
 export default defineFacet((host, self) => {
-	self.contribute(Translations, [...messages.translations, ...paletteMessages.translations, ...words.translations]);
+	self.contribute(Translations, [
+		...messages.translations,
+		...paletteMessages.translations,
+		...words.translations,
+		...syncMessages.translations,
+	]);
 	registerAssistant(self);
 	self.contribute(PluginTexts, [
 		{
@@ -68,7 +74,7 @@ export default defineFacet((host, self) => {
 			plugins: {
 				"edikabe.tuning": {
 					description:
-						"Personnalise les thèmes, les polices, les dossiers et les raccourcis sur cet appareil. Prévisualise les propositions dans la discussion avant de les appliquer.",
+						"Personnalise Pi Roam, prévisualise les propositions dans la discussion et synchronise tes réglages entre appareils.",
 				},
 			},
 		},
@@ -78,11 +84,15 @@ export default defineFacet((host, self) => {
 	]);
 	preferenceSection(self, { name: section, title: messages.message("title"), icon: TuningIcon, component: Panel });
 	registerFolders(self);
-	self.contribute(CodingRailSections, [{ slot: "body", part: tuning.id("dock"), order: 5, component: DockSection }]);
+	self.contribute(CodingRailSections, [
+		{ slot: "header", part: tuning.id("layout"), order: 95, component: RailLayout },
+		{ slot: "body", part: tuning.id("dock"), order: 5, component: DockSection },
+	]);
 	// Group the holds under one provider so Pi can key them by plugin and position.
 	contribute(host, tuning.id("page"), (live) => {
 		const declarations = live.writable<readonly Command[]>([]);
 		live.contribute(Commands, declarations);
+		pageHold(live, ProfileConnection);
 		pageHold(live, Tuning);
 		pageHold(live, WidthMarker);
 		pageHold(live, AppearanceMarker);

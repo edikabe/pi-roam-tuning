@@ -33,6 +33,8 @@ export const proposal = obj({
 	sidebar: opt(bool()),
 	showCommands: opt(bool()),
 	showColors: opt(bool()),
+	showChevrons: opt(bool()),
+	alignSessions: opt(bool()),
 	showDock: opt(nullable(bool())),
 	shortcuts: opt(nullable(arr(link, { max: limit }))),
 	folders: opt(arr(project, { min: 1, max: 10 })),

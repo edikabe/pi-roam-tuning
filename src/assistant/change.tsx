@@ -5,6 +5,7 @@ import { Glyph } from "../folders.tsx";
 import { messages } from "../messages.ts";
 import { paletteMessages } from "../palette.ts";
 import { type FolderStyle, type Pin, widths } from "../preferences.ts";
+import type { TargetType } from "../targets.ts";
 import styles from "./card.module.css";
 import { words } from "./messages.ts";
 import { type Change, pinKey } from "./plan.ts";
@@ -27,7 +28,7 @@ export function ChangeLine({
 	function label() {
 		switch (row.key) {
 			case "folder":
-				return row.title;
+				return row.target.type === "space" ? t("spaceLabel", row.target.title) : row.target.title;
 			case "docsFont":
 				return `${t("docsTitle")} · ${t("font")}`;
 			case "chatFont":
@@ -41,19 +42,19 @@ export function ChangeLine({
 			case "sidebar":
 				return t("label");
 			case "showColors":
-				return t("folders");
+				return t("placeStyles");
 			case "showDock":
 				return t("dock");
 			default:
 				return t(row.key);
 		}
 	}
-	function project(style: FolderStyle) {
+	function place(style: FolderStyle, type: TargetType) {
 		return (
 			<span className={styles.folder}>
-				<Glyph style={style} />
+				<Glyph type={type} style={style} />
 				<span>
-					{style.symbol ? palette(style.symbol) : t("project")} ·{" "}
+					{style.symbol ? palette(style.symbol) : t(type)} ·{" "}
 					{style.color === "plain" ? t("plain") : palette(style.color)}
 				</span>
 			</span>
@@ -67,7 +68,7 @@ export function ChangeLine({
 				: items.map((p) => pins.get(pinKey(p)) ?? say("unavailable")).join(" · ");
 	}
 	function value(side: "before" | "after") {
-		if (row.key === "folder") return project(row[side]);
+		if (row.key === "folder") return place(row[side], row.target.type);
 		if (row.key === "shortcuts") return links(row[side]);
 		const v = row[side];
 		if (typeof v === "boolean") return say(v ? "on" : "off");

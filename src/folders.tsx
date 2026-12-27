@@ -1,13 +1,13 @@
 import type { FacetSelf, WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { Project } from "@earendil-works/pi-roam/v1/coding";
 import {
 	CheckIcon,
 	FolderIcon,
 	FolderOpenIcon,
+	LayersIcon,
 	RowList,
 	SwitchRow,
+	useKindIcon,
 	useMessages,
-	usePageSlot,
 } from "@earendil-works/pi-roam/v1/web";
 import { MeModalRoute } from "@earendil-works/pi-roam/v1/web/chrome";
 import { CodingRailActions, CodingRailRows, type RailRow } from "@earendil-works/pi-roam/v1/web/coding";
@@ -17,38 +17,75 @@ import { useShown } from "./assistant/overlay.ts";
 import { messages } from "./messages.ts";
 import { categories, colors, lineIcons, matchingSymbols, paletteMessages, symbols, tint } from "./palette.ts";
 import styles from "./panel.module.css";
-import type { Place } from "./places.ts";
 import { section, tuning } from "./plugin.ts";
-import { type FolderStyle, folders, showColors, updateFolder } from "./settings.ts";
+import { type FolderStyle, hasFolderStyle, updateFolder } from "./preferences.ts";
+import { useSetting } from "./sync/connection.ts";
+import { editableType, type StyleTarget, spaceKind, type TargetType, targetsByKind } from "./targets.ts";
 
 export function registerFolders(self: FacetSelf) {
-	self.contribute(CodingRailRows, [{ kind: Project.name, icon: ProjectIcon }]);
-	self.contribute(CodingRailActions, [
-		{
-			id: tuning.id("customize-folder"),
-			title: messages.message("editFolder"),
+	self.contribute(
+		CodingRailRows,
+		Array.from(targetsByKind.keys(), (kind) => ({ kind, icon: PlaceIcon })),
+	);
+	self.contribute(
+		CodingRailActions,
+		Array.from(targetsByKind.values(), (type) => ({
+			id: tuning.id(type === "space" ? "customize-space" : "customize-folder"),
+			title: messages.message(type === "space" ? "editSpace" : "editFolder"),
 			order: 74,
-			icon: FolderIcon,
-			appliesTo: (row) =>
-				row.kind === "workspace" && row.workspaceKind === Project.name && row.presence.kind === "present",
-			run: async (row) => openModalRoute(MeModalRoute, [section, "sidebar", row.workspace]),
-		},
-	]);
+			icon: type === "space" ? SpaceIcon : FolderIcon,
+			appliesTo: (row: RailRow) => editableType(row) === type,
+			run: async (row: RailRow) => openModalRoute(MeModalRoute, [section, "sidebar", row.workspace]),
+		})),
+	);
+}
+function PlaceIcon({ row }: { row: RailRow }) {
+	const enabled = useShown("showColors", useSetting("showColors")[0]);
+	const all = useShown("folders", useSetting("folders")[0]);
+	const type = editableType(row);
+	if (!type) return row.kind === "workspace" && row.workspaceKind === spaceKind ? <SpaceIcon /> : <Glyph />;
+	return (
+		<Glyph
+			type={type}
+			enabled={enabled}
+			style={enabled ? all.find((s) => s.workspace === row.workspace) : undefined}
+		/>
+	);
 }
 
-function ProjectIcon({ row }: { row: RailRow }) {
-	const enabled = useShown("showColors", usePageSlot(showColors)[0]);
-	const all = useShown("folders", usePageSlot(folders)[0]);
-	return <Glyph style={enabled ? all.find((s) => s.workspace === row.workspace) : undefined} />;
+// Use Spaces' own workspace icon for unstyled spaces, color-only choices and resets.
+function SpaceIcon() {
+	const iconOf = useKindIcon();
+	const Icon = spaceKind ? iconOf(spaceKind) : LayersIcon;
+	return <Icon />;
 }
 
 // The native disclosure still owns its chevron, hover, keyboard and expanded state.
-export function Glyph({ style }: { style?: FolderStyle }) {
+export function Glyph({
+	style,
+	type = "project",
+	enabled = true,
+}: {
+	style?: FolderStyle;
+	type?: TargetType;
+	enabled?: boolean;
+}) {
 	const color = style?.color ?? "plain";
 	return (
-		<span aria-hidden="true" className={styles.glyph} data-tuning-color={color} style={tint(color)}>
+		<span
+			aria-hidden="true"
+			className={styles.glyph}
+			data-tuning-space={enabled && type === "space" ? "" : undefined}
+			data-tuning-custom={hasFolderStyle(style) ? "" : undefined}
+			data-tuning-color={color}
+			style={tint(color)}
+		>
 			{style?.symbol ? (
 				<SymbolIcon symbol={style.symbol} />
+			) : type === "space" ? (
+				<span className={styles.lineIcon}>
+					<SpaceIcon />
+				</span>
 			) : (
 				<>
 					<FolderIcon />
@@ -59,18 +96,27 @@ export function Glyph({ style }: { style?: FolderStyle }) {
 	);
 }
 
-export function FolderEditor({ projects, selected, status }: { projects: Place[]; selected?: string; status: string }) {
+export function FolderEditor({
+	targets,
+	selected,
+	status,
+}: {
+	targets: StyleTarget[];
+	selected?: string;
+	status: string;
+}) {
 	const { t } = useMessages(messages);
-	const [enabled, setEnabled] = usePageSlot(showColors);
+	const [enabled, setEnabled] = useSetting("showColors");
 	const [choice, choose] = useState(selected);
-	const current = projects.find((p) => p.id === choice) ?? projects[0];
+	const current = targets.find((p) => p.id === choice) ?? targets[0];
+	const spaces = targets.some((p) => p.type === "space");
 	return (
 		<>
 			<RowList>
 				<SwitchRow
 					data={{ "data-tuning-folders": "" }}
 					Icon={FolderIcon}
-					label={t("folders")}
+					label={t(spaces ? "placeStyles" : "folders")}
 					checked={enabled}
 					onChange={setEnabled}
 				/>
@@ -79,21 +125,21 @@ export function FolderEditor({ projects, selected, status }: { projects: Place[]
 				current ? (
 					<div className={styles.editor}>
 						<div className={styles.preview}>
-							<ProjectPreview id={current.id} />
+							<PlacePreview target={current} />
 							<select
 								data-tuning-project=""
-								aria-label={t("project")}
+								aria-label={t(spaces ? "target" : "project")}
 								value={current.id}
 								onChange={(event) => choose(event.target.value)}
 							>
-								{projects.map((p) => (
+								{targets.map((p) => (
 									<option key={p.id} value={p.id}>
-										{p.title}
+										{p.type === "space" ? t("spaceLabel", p.title) : p.title}
 									</option>
 								))}
 							</select>
 						</div>
-						<Palette workspace={current.id} key={current.id} />
+						<Palette type={current.type} workspace={current.id} key={current.id} />
 					</div>
 				) : (
 					<p className={styles.hint}>
@@ -105,9 +151,9 @@ export function FolderEditor({ projects, selected, status }: { projects: Place[]
 	);
 }
 
-function ProjectPreview({ id }: { id: WorkspaceId }) {
-	const [all] = usePageSlot(folders);
-	return <Glyph style={all.find((s) => s.workspace === id)} />;
+function PlacePreview({ target }: { target: StyleTarget }) {
+	const [all] = useSetting("folders");
+	return <Glyph type={target.type} style={all.find((s) => s.workspace === target.id)} />;
 }
 
 function SymbolIcon({ symbol }: { symbol: string }) {
@@ -156,10 +202,10 @@ function moveFocus(event: KeyboardEvent<HTMLButtonElement>) {
 	buttons[Math.max(0, Math.min(next, buttons.length - 1))]?.focus();
 }
 
-function Palette({ workspace }: { workspace: WorkspaceId }) {
+function Palette({ workspace, type }: { workspace: WorkspaceId; type: TargetType }) {
 	const { t, locale } = useMessages(messages);
 	const { t: label } = useMessages(paletteMessages);
-	const [all, set] = usePageSlot(folders);
+	const [all, set] = useSetting("folders");
 	const [group, setGroup] = useState("all");
 	const [query, setQuery] = useState("");
 	const current = all.find((s) => s.workspace === workspace);
@@ -213,7 +259,7 @@ function Palette({ workspace }: { workspace: WorkspaceId }) {
 						data-tuning-icon=""
 						onClick={() => save({ color, symbol: "" })}
 					>
-						<FolderIcon />
+						{type === "space" ? <SpaceIcon /> : <FolderIcon />}
 					</button>
 					<select
 						data-tuning-category=""
@@ -277,7 +323,7 @@ function Palette({ workspace }: { workspace: WorkspaceId }) {
 					className={styles.minor}
 					onClick={() => save({ color: "plain", symbol: "" })}
 				>
-					{t("clear")}
+					{t(type === "space" ? "clearSpace" : "clear")}
 				</button>
 			) : null}
 		</>

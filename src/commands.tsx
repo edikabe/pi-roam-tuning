@@ -16,7 +16,6 @@ import {
 	useMe,
 	useMessages,
 	useNames,
-	usePageSlot,
 	usePageView,
 	useRegistry,
 	useRolePlaces,
@@ -38,7 +37,7 @@ import { useAppShortcuts } from "./apps.ts";
 import { useShown } from "./assistant/overlay.ts";
 import { messages } from "./messages.ts";
 import { section, tuning } from "./plugin.ts";
-import { showCommands } from "./settings.ts";
+import { useSetting } from "./sync/connection.ts";
 
 const browse: Command = { id: tuning.id("my-plugins"), title: messages.message("myPlugins"), icon: ShapesIcon };
 const label = (name: string) => messages.message("pluginLabel", name);
@@ -48,7 +47,7 @@ const empty: Plugin[] = [];
 // Only the owner can hold the installed list. Keep resource names and plugin paths out of command declarations.
 function usePlugins() {
 	const me = useMe();
-	const on = useShown("showCommands", usePageSlot(showCommands)[0]);
+	const on = useShown("showCommands", useSetting("showCommands")[0]);
 	const menu = useRegistry(CommandMenu);
 	const enabled = on && menu && me?.kind === "person" && me.owner;
 	const plugins = useHeld(ControlPlugins, enabled ? {} : undefined, ["plugins"]);

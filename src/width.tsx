@@ -1,19 +1,20 @@
-import { useMessages, useNarrowViewport, usePageSlot, ViewColumn2Icon } from "@earendil-works/pi-roam/v1/web";
+import { useMessages, useNarrowViewport, ViewColumn2Icon } from "@earendil-works/pi-roam/v1/web";
 import { useShown } from "./assistant/overlay.ts";
 import { messages } from "./messages.ts";
 import styles from "./panel.module.css";
-import { width, widths } from "./settings.ts";
+import { widths } from "./settings.ts";
+import { useSetting } from "./sync/connection.ts";
 
 // A marker belongs solely to this page hold. Its removal also removes the width override.
 export function WidthMarker() {
-	const mode = useShown("width", usePageSlot(width)[0]);
+	const mode = useShown("width", useSetting("width")[0]);
 	const narrow = useNarrowViewport();
 	return narrow || mode === "normal" ? null : <span hidden className={styles.marker} data-tuning-width={mode} />;
 }
 
 export function WidthEditor() {
 	const { t } = useMessages(messages);
-	const [mode, set] = usePageSlot(width);
+	const [mode, set] = useSetting("width");
 	return (
 		<section>
 			<h3>

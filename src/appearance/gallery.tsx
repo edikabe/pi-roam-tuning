@@ -1,16 +1,16 @@
-import { CheckIcon, useMessages, usePageSlot } from "@earendil-works/pi-roam/v1/web";
+import { CheckIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { useId, useState } from "react";
 import { messages } from "../messages.ts";
 import panel from "../panel.module.css";
+import { useSetting } from "../sync/connection.ts";
 import editor from "./editor.module.css";
 import styles from "./gallery.module.css";
-import { appearance } from "./options.ts";
 import palette from "./themes.module.css";
 import { gallery, themeCollection } from "./themes.ts";
 
 export function ThemeGallery() {
 	const { t, locale } = useMessages(messages);
-	const [look, set] = usePageSlot(appearance);
+	const [look, set] = useSetting("appearance");
 	const [filter, browse] = useState<string>();
 	const group = themeCollection(look.theme, filter);
 	const hint = useId();

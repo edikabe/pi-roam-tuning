@@ -1,23 +1,16 @@
 import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { defaults, type Look } from "../appearance/values.ts";
 import { symbols } from "../palette-data.ts";
-import { type FolderStyle, type Pin, updateFolder, type widths } from "../preferences.ts";
+import { type FolderStyle, type Pin, updateFolder } from "../preferences.ts";
+import type { Settings } from "../sync/profile.ts";
+import type { NamedTarget } from "../targets.ts";
 import type { Capabilities, Policy } from "./policy.ts";
 import type { Proposal } from "./proposal.ts";
 
-export type Settings = {
-	appearance: Look;
-	folders: FolderStyle[];
-	width: (typeof widths)[number];
-	sidebar: boolean;
-	showCommands: boolean;
-	showColors: boolean;
-	showDock: boolean | null;
-	shortcuts: Pin[] | null;
-};
+export type { Settings } from "../sync/profile.ts";
 export type Access = Capabilities & {
 	policy: Policy;
-	projects: ReadonlyMap<WorkspaceId, string>;
+	targets: ReadonlyMap<WorkspaceId, NamedTarget>;
 	pins: ReadonlyMap<string, string>;
 };
 export const pinKey = (p: Pin) => `${p.type}:${p.id}`;
@@ -28,7 +21,7 @@ export type Change = { id: string; put: (draft: Settings) => void } & (
 			before: Look[keyof Look] | Settings[Simple];
 			after: Look[keyof Look] | Settings[Simple];
 	  }
-	| { key: "folder"; title: string; before: FolderStyle; after: FolderStyle }
+	| { key: "folder"; target: NamedTarget; before: FolderStyle; after: FolderStyle }
 	| { key: "shortcuts"; before: Pin[] | null; after: Pin[] | null }
 );
 
@@ -37,9 +30,9 @@ function sameShortcuts(next: Pin[] | null, saved: Pin[] | null) {
 	return next.length === saved.length && next.every((pin, i) => pinKey(pin) === pinKey(saved[i]));
 }
 const lookKeys = Object.keys(defaults) as (keyof Look)[];
-// Build the diff on the reader's page. A reset is expanded, not a bypass for opt-outs or invisible projects.
+// Build the diff on the reader's page. A reset is expanded, not a bypass for opt-outs or invisible places.
 export function plan(request: Proposal, base: Settings, access: Access) {
-	const { owner, coding, policy, projects, pins } = access;
+	const { owner, coding, policy, targets, pins } = access;
 	const rail = coding && access.rootVisible;
 	const rows: Change[] = [];
 	let blocked = false;
@@ -97,13 +90,15 @@ export function plan(request: Proposal, base: Settings, access: Access) {
 	}
 	setting("width", input.width, coding && policy.layout);
 	setting("sidebar", input.sidebar, coding && owner && policy.layout);
+	setting("showChevrons", all ? null : input.showChevrons, coding && policy.layout);
+	setting("alignSessions", all ? null : input.alignSessions, coding && policy.layout);
 	setting("showCommands", input.showCommands, owner && policy.links);
 	setting("showDock", input.showDock, rail && policy.links);
 	setting("showColors", input.showColors, rail && policy.projects);
 	for (const item of input.folders ?? []) {
 		const workspace = item.workspace;
-		const title = projects.get(workspace);
-		if (!allow(rail && policy.projects && title !== undefined) || title === undefined) continue;
+		const target = targets.get(workspace);
+		if (!allow(rail && policy.projects && target !== undefined) || target === undefined) continue;
 		const before: FolderStyle = base.folders.find((f) => f.workspace === workspace) ?? {
 			workspace,
 			color: "plain",
@@ -119,7 +114,7 @@ export function plan(request: Proposal, base: Settings, access: Access) {
 		rows.push({
 			key: "folder",
 			id: `folder:${workspace}`,
-			title,
+			target,
 			before,
 			after,
 			put(draft) {

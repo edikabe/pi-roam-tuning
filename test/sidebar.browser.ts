@@ -329,6 +329,8 @@ test(
 			assert.equal(await b.evaluate(buttonCount), 272);
 			await b.click('button[data-tuning-color="emerald"]');
 			await b.wait(shown(glyph));
+			// The layout switches above the palette can put the search field below the fold.
+			await b.evaluate(`document.querySelector('${search}').scrollIntoView({block:'center',behavior:'instant'})`);
 			await b.settled(search);
 			if (process.env.TUNING_GRID) await b.screenshot(process.env.TUNING_GRID);
 			await select(page, category, "tinted");
@@ -861,7 +863,7 @@ if (previous)
 					const hasPanel = before !== "0.1.0";
 					if (hasPanel) {
 						await page.open(ME);
-						if (before === "0.6.0") {
+						if (before === "0.6.0" || before === "0.7.0") {
 							await b.wait(shown('[data-skin="midnight"]'));
 							await b.click('[data-skin="midnight"]');
 							await b.click('[data-corner="soft"]');
@@ -897,7 +899,7 @@ if (previous)
 					await b.wait(shown("[data-home-view]"));
 					assert.equal((await b.box(MAIN)).x, 0);
 					await page.open(ME);
-					if (before === "0.6.0") {
+					if (before === "0.6.0" || before === "0.7.0") {
 						await b.wait(shown('[data-skin="midnight"][aria-pressed="true"]'));
 						assert.ok(await b.evaluate(shown('[data-corner="soft"][aria-pressed="true"]')));
 						await go(page, "assistant");
@@ -912,6 +914,19 @@ if (previous)
 						await b.wait(shown('[data-tuning-icon="🛠️"][aria-pressed="true"]'));
 					}
 					await b.wait(shown(`${SETTING}[aria-checked="false"]`));
+					// The previous browser keeps its choices until the person confirms the migration.
+					await go(page, "sync");
+					await b.wait(shown('[data-tuning-status="off"]'));
+					await b.click('[data-sync-action="start"]');
+					await b.click("[data-sync-confirm]");
+					await b.wait(shown('[data-tuning-status="on"]'));
+					await b.reload();
+					await b.wait(shown('[data-tuning-status="on"]'));
+					await go(page, "sidebar");
+					await b.wait(shown(`${SETTING}[aria-checked="false"]`));
+					if (hasPanel) await b.wait(shown('[data-tuning-icon="🛠️"][aria-pressed="true"]'));
+					if (before === "0.6.0" || before === "0.7.0")
+						await b.wait(`!!document.querySelector('[data-tuning-appearance="midnight"][data-corners="soft"]')`);
 					await b.click("[data-me-close]");
 					await b.settled(PLUGIN_LINK);
 					await commandMenu(page, "Tuning");

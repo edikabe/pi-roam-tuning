@@ -1,0 +1,71 @@
+# Tuning roadmap
+
+[Latest release on GitHub](https://github.com/edikabe/pi-roam-tuning/releases/latest) · [Changelog](CHANGELOG.md)
+
+**Next milestone:** v0.9.0 — Sidebar. The first proposed feature is a favorites list for folders and resources. Future versions are targets, not commitments.
+
+Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
+
+## v0.8.0 — Private settings sync
+
+Validated on Mac and iPad. The settings profile is optional; upgrading does not start sync.
+
+- [x] Start sync explicitly from the browser that has the settings to keep. Never upload defaults when opening another device.
+- [x] Keep appearance, typography, folder and space styles, conversations, sidebar and shortcuts in sync across browsers signed in to the same Pi account.
+- [x] Preserve the previous local settings and keep Assistant permissions, previews and decisions on each device.
+- [x] Keep icons and chevrons visible together on touchscreens. Align projects and spaces in portrait and landscape.
+- [x] Support optional `edikabe.spaces` spaces and subspaces in the palette, row menu and Assistant. Preserve native icons on reset and keep choices private.
+- [x] Keep project and space chevrons visible with a pointer. Sync the chevron and title settings independently without rewriting existing v1 profiles.
+- [x] Align pinned and regular session titles with or without emoji on desktop, tablet and phone. Preserve nesting and touch controls in all three resource display modes.
+- [x] Test upgrades, two browsers, account isolation, resets, undo and save failures.
+
+## v0.9.0 — Sidebar
+
+- [ ] Pin favorite folders and resources alongside Pi Roam’s pinned conversations.
+- [ ] Show the five most recently viewed conversations across folders.
+- [ ] Offer a compact layout with less space between rows.
+- [ ] Collapse all open folders in one action.
+- [ ] Show the number of conversations in each folder.
+- [ ] Restore the sidebar scroll position when switching apps.
+- [ ] Show quick actions on hover or keyboard focus to rename, move, pin or archive a conversation.
+
+## v0.10.0 — Conversation navigation
+
+- [ ] Add clickable breadcrumbs from Global to the current conversation.
+- [ ] Show message timestamps on demand or all the time.
+- [ ] Jump to the previous or next question in a conversation.
+- [ ] Build a table of contents from the questions in the current conversation.
+- [ ] Add a Zen mode that collapses tool calls and technical details without hiding them permanently.
+
+## v0.11.0 — Productivity
+
+- [ ] Show active agents in the top bar and open their conversations directly.
+- [ ] Switch back and forth between the two most recently viewed conversations.
+- [ ] Add search, filters, favorites and grouping by author to the plugin manager.
+
+## v1.0.0 — Stability and portability
+
+- [ ] Check compatibility across supported Pi Roam versions and verify native fallbacks.
+- [ ] Measure and improve performance in large workspaces and long conversations.
+- [ ] Audit keyboard navigation, screen reader labels and contrast on desktop and mobile.
+- [ ] Explore importing and exporting personal preferences.
+- [ ] Explore named profiles for switching between sets of preferences.
+
+## Backlog — Unscheduled
+
+- [ ] Explore optional dotfiles for versioned defaults. Define how local overrides take precedence and which settings must stay private before choosing a storage format.
+
+## Completed milestones
+
+See [GitHub Releases](https://github.com/edikabe/pi-roam-tuning/releases) for publication status and the [README](README.md) for current settings.
+
+| Version | Highlights |
+| --- | --- |
+| v0.8.0 | Opt in to private settings sync, customize spaces and align sidebar titles across desktop and touchscreens. |
+| v0.7.0 | Tuning Assistant: review suggestions in chat, preview selected changes and apply or undo them locally. |
+| v0.6.0 | Compare 20 themes, customize typography and corners, and highlight conversations and messages. |
+| v0.5.0 | Choose from 31 folder colors and search 32 tintable icons and 240 emoji in English or French. |
+| v0.4.0 | Launch personal plugins from the native command menu. |
+| v0.3.0 | Keep the sidebar across desktop apps while preserving its width and collapsed state. |
+| v0.2.0 | Configure folder styles, conversation width and a shortcut dock in personal preferences. |
+| v0.1.0 | Keep the Coding sidebar visible in Plugins on desktop. |

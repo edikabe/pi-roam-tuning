@@ -1,0 +1,7 @@
+{
+	"name": "edikabe.spaces",
+	"version": "0.0.0",
+	"title": "Spaces fixture",
+	"description": "Workspace icon test fixture.",
+	"requires": ["pi.coding"]
+}

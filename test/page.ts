@@ -2,13 +2,23 @@ import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { after, before } from "node:test";
-import { BACKGROUND_CONTEXT as ctx, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as ctx, SIGN_IN_STORAGE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
 import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
 import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
+import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { ids, type OpenedPage, TEST_MODEL_PROVIDER, testModelProvider } from "@earendil-works/pi-roam/v1/testing";
+import {
+	type Browser,
+	callAnswer,
+	ids,
+	type OpenedPage,
+	type PagePerson,
+	TEST_MODEL_PROVIDER,
+	testModelProvider,
+	type Viewport,
+} from "@earendil-works/pi-roam/v1/testing";
 import type { Tab } from "../src/navigation.ts";
 
 // Test the folder source like production: contracts belong to the host, not the plugin's dev dependencies.
@@ -107,7 +117,9 @@ export async function scheme(page: OpenedPage, value: "light" | "dark") {
 }
 
 async function select(page: OpenedPage, selector: string, value: string) {
-	const b = page.browser;
+	return selectIn(page.browser, selector, value);
+}
+export async function selectIn(b: Browser, selector: string, value: string) {
 	await b.wait(`!!document.querySelector('${selector} option[value="${value}"]')`);
 	await b.evaluate(
 		`(()=>{const e=document.querySelector('${selector}');e.value='${value}'; e.dispatchEvent(new Event('change',{bubbles:true}));})()`,
@@ -122,3 +134,60 @@ export async function go(page: OpenedPage, tab: Tab) {
 	await b.wait(shown(`[data-tuning-section="${tab}"]`));
 }
 export { ROOT, plugins, sourceOnly, ME, PANEL_READY, shown, makeSession, language, select };
+
+// A second person or device on this isolated test server, with independent browser storage.
+export async function signIn(page: OpenedPage, guest: Browser, reader: PagePerson, viewport: Viewport) {
+	const issued = await page.server.host.root(
+		async (root) =>
+			(await root.get(SignIns, {})).issue(
+				{
+					person: reader.person,
+					name: reader.name,
+					provider: "test",
+					subject: reader.person,
+					label: "Second browser",
+					kind: "browser",
+				},
+				root,
+			),
+		ctx,
+	);
+	await guest.size(viewport);
+	await guest.open(`${page.origin}/_pi-roam/signed-in`);
+	await guest.evaluate(`localStorage.setItem(${JSON.stringify(SIGN_IN_STORAGE)},${JSON.stringify(issued.token)})`);
+}
+
+export async function offer(page: OpenedPage, code: string) {
+	const b = page.browser;
+	const id = await makeSession(page, [callAnswer("codemode", { code }), "Ready."]);
+	const path = `/at/w/${id}?app=pi.coding.app`;
+	await page.open(path);
+	await b.wait(shown("[data-message]"));
+	await b.type("[data-message]", "Tuning");
+	await b.click("[data-composer-send]:not(:disabled)");
+	await b.wait(
+		`Array.from(document.querySelectorAll('[data-transcript-markdown] p')).some(p=>p.textContent==='Ready.')`,
+	);
+	await b.wait(shown("[data-tuning-review]"));
+	return { path, id };
+}
+
+// The drawer may still be moving between two geometry reads, even when its rows are clickable.
+export async function openDrawer(b: Browser) {
+	await b.wait(shown("[data-coding-rail-open]"));
+	await b.click("[data-coding-rail-open]");
+	await b.wait(`document.querySelector('[data-coding-drawer]')?.getBoundingClientRect().x >= -0.01`);
+	await b.evaluate(
+		`Promise.all(document.querySelector('[data-coding-drawer]').getAnimations().map(a=>a.finished)).then(()=>true)`,
+	);
+}
+
+// A label's box includes its icon gutter. Measure an actual glyph in the native title instead.
+export function railTextX(b: Browser, id: string, part: string) {
+	return b.evaluate<number>(`(()=>{
+  const n=document.querySelector('[data-coding-row="${id}"] [data-coding-row-name]').firstChild;
+  const start=n.data.indexOf(${JSON.stringify(part)});
+  const range=new Range(); range.setStart(n,start); range.setEnd(n,start+1);
+  return range.getBoundingClientRect().x;
+ })()`);
+}

@@ -1,0 +1,35 @@
+.sync {
+	display: grid;
+	gap: 0.9rem;
+	font: var(--semantic-typography-ui-primary);
+}
+.sync p {
+	margin: 0;
+}
+.sync > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.sync button {
+	border: 1px solid var(--tuning-line);
+	color: inherit;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-canvas);
+	cursor: pointer;
+	padding: 0.6rem 0.85rem;
+	font: inherit;
+}
+.sync button:enabled:hover {
+	border-color: currentColor;
+}
+.sync .primary {
+	color: white;
+	background: var(--semantic-color-background-fill-primary);
+	font-weight: 600;
+}
+
+.sync button:disabled {
+	cursor: not-allowed;
+	opacity: 0.65;
+}

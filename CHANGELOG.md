@@ -1,5 +1,18 @@
 # Tuning
 
+## [0.8.0]
+
+- **Tuning → Sync**: start on the browser you customized. Once confirmed, an optional personal profile follows your account across devices via `pi.preferences`. Existing browser settings stay separate. Opening another browser never seeds a profile.
+- Preview stays on the page. Approved changes, undo and resets follow your profile. Assistant permissions remain browser-specific. Added save status and confirmation before stopping sync everywhere.
+- Keep emoji, icons and folder colors visible on tablets and phones without hover. Align project labels with other rows by moving the expand arrows into the margin. No need to sync again.
+- **Customize space…**: style spaces and subspaces from the optional `edikabe.spaces` plugin with the same palette and Assistant previews as folders. The original icon stays visible on touchscreens. Only your account sees your changes.
+- Keep chevrons beside project and space icons on desktop. Align pinned and regular conversation titles on desktop, tablet and phone, even without emoji. Two independent personal switches, also available in Assistant previews. Existing v1 profiles need no new sync. A row’s context menu opens its palette first.
+- **Tuning → Synchro** : commence depuis le navigateur que tu as personnalisé. Après confirmation, un profil personnel facultatif suit ton compte sur tous tes appareils via `pi.preferences`. Les anciens réglages du navigateur restent séparés. Ouvrir un autre navigateur ne crée jamais de profil.
+- L’aperçu reste sur la page. Les changements approuvés, les annulations et les réinitialisations suivent ton profil. Les autorisations de l’Assistant restent propres au navigateur. Ajout de l’état de l’enregistrement et d’une confirmation avant l’arrêt de la synchronisation partout.
+- Sur tablette et téléphone sans survol, les emoji, icônes et couleurs des dossiers restent visibles. Les chevrons passent dans la marge pour aligner les noms des projets avec les autres lignes. Inutile de relancer la synchronisation.
+- **Personnaliser l’espace…** : les espaces et sous-espaces du plugin facultatif `edikabe.spaces` bénéficient de la même palette et des mêmes aperçus de l’Assistant que les dossiers. L’icône d’origine reste visible sur écran tactile. Seul ton compte voit tes changements.
+- Sur ordinateur, les chevrons restent à côté des icônes des projets et des espaces. Les titres des discussions, épinglées ou non, s’alignent sur ordinateur, tablette et téléphone, même sans emoji. Deux options personnelles indépendantes, également disponibles dans les aperçus de l’Assistant. Les profils v1 restent compatibles. Le menu d’une ligne ouvre sa palette en premier.
+
 ## [0.7.0]
 
 - Tuning Assistant: ask for a suggestion in chat, compare changes, try a selection without saving, then apply, dismiss or undo locally. Only the proposal is shared.

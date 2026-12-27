@@ -1,12 +1,11 @@
-import { usePageSlot } from "@earendil-works/pi-roam/v1/web";
 import { useShown } from "../assistant/overlay.ts";
-import { appearance } from "./options.ts";
+import { useSetting } from "../sync/connection.ts";
 import styles from "./page.module.css";
 import palette from "./themes.module.css";
 
 // Owned by the page hold: unloading Tuning removes the marker and therefore every override.
 export function AppearanceMarker() {
-	const look = useShown("appearance", usePageSlot(appearance)[0]);
+	const look = useShown("appearance", useSetting("appearance")[0]);
 	return (
 		<span
 			hidden

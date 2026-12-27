@@ -1,11 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BACKGROUND_CONTEXT as ctx, SIGN_IN_STORAGE } from "@earendil-works/pi-roam/v1";
-import { SignIns } from "@earendil-works/pi-roam/v1/server/sign-in";
+import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import {
 	BROWSER_SKIP,
 	Browser,
-	callAnswer,
 	DESKTOP,
 	type OpenedPage,
 	openPage,
@@ -13,7 +11,7 @@ import {
 	PHONE,
 	person,
 } from "@earendil-works/pi-roam/v1/testing";
-import { go, language, ME, makeDocument, makeProject, makeSession, plugins, scheme, shot, shown } from "./page.ts";
+import { go, language, ME, makeDocument, makeProject, offer, plugins, scheme, shot, shown, signIn } from "./page.ts";
 
 const card = "[data-tuning-review]";
 const preview = "[data-tuning-try]";
@@ -23,20 +21,6 @@ const reject = "[data-tuning-reject]";
 const marker = (theme: string, corners = "native") =>
 	`!!document.querySelector('[data-tuning-appearance="${theme}"][data-corners="${corners}"]')`;
 const saved = `Object.entries(localStorage).filter(([key])=>key.includes(':edikabe.tuning.')).sort()`;
-async function offer(page: OpenedPage, code: string) {
-	const b = page.browser;
-	const id = await makeSession(page, [callAnswer("codemode", { code }), "Ready."]);
-	const path = `/at/w/${id}?app=pi.coding.app`;
-	await page.open(path);
-	await b.wait(shown("[data-message]"));
-	await b.type("[data-message]", "Tuning");
-	await b.click("[data-composer-send]:not(:disabled)");
-	await b.wait(
-		`Array.from(document.querySelectorAll('[data-transcript-markdown] p')).some(p=>p.textContent==='Ready.')`,
-	);
-	await b.wait(shown(card));
-	return { path, id };
-}
 test(
 	"Assistant: a real tool card previews only checked changes without storage, applies and undoes locally",
 	{ skip: BROWSER_SKIP },
@@ -308,11 +292,16 @@ test(
 			await page.open(ME);
 			await b.click('[data-skin="midnight"]');
 			await b.wait(marker("midnight"));
+			await go(page, "sync");
+			await b.click('[data-sync-action="start"]');
+			await b.click("[data-sync-confirm]");
+			await b.wait(shown('[data-tuning-status="on"]'));
 			const { id, path } = await offer(
 				page,
 				`const result=await tools.edikabe__tuning__tools__propose({theme:'neon',corners:'round',sidebar:false,folders:[{workspace:'${folder}',symbol:'⭐'}]});if(JSON.stringify(result)==='{"status":"proposed"}') return await tools.edikabe__tuning__tools__propose({accent:'rose'});`,
 			);
 			await b.wait(`document.querySelectorAll('${card}').length===2`);
+			await b.wait(shown("[data-tuning-sync-notice]"));
 			assert.match(await b.text(card), /Midnight/);
 			assert.match(await b.text(card), /Private folder/);
 			await b.click('[data-tuning-change="corners"]');
@@ -321,29 +310,11 @@ test(
 			await b.wait(shown(undo));
 			// A second test-only sign-in with access to just the conversation, in a fresh browser context.
 			const reader = await person(page.server, { name: "Reader", in: [id], role: "viewer" }, ctx);
-			const issued = await page.server.host.root(
-				async (root) =>
-					(await root.get(SignIns, {})).issue(
-						{
-							person: reader.person,
-							name: reader.name,
-							provider: "test",
-							subject: reader.person,
-							label: "Second browser",
-							kind: "browser",
-						},
-						root,
-					),
-				ctx,
-			);
-			await guest.size(DESKTOP);
-			await guest.open(`${page.origin}/_pi-roam/signed-in`);
-			await guest.evaluate(
-				`localStorage.setItem(${JSON.stringify(SIGN_IN_STORAGE)},${JSON.stringify(issued.token)})`,
-			);
+			await signIn(page, guest, reader, DESKTOP);
 			await guest.open(`${page.origin}${path}`);
-			await guest.wait(shown(apply));
+			await guest.wait(shown(`${apply}:enabled`));
 			await guest.wait(marker("native"));
+			assert.equal(await guest.evaluate(shown("[data-tuning-sync-notice]")), false);
 			assert.doesNotMatch(await guest.text(card), /Midnight|Private folder/);
 			assert.ok(await guest.evaluate(`document.querySelector('[data-tuning-change="corners"]').checked`));
 			assert.equal(await guest.evaluate(shown('[data-tuning-change="sidebar"]')), false);
@@ -358,6 +329,70 @@ test(
 			assert.deepEqual(page.server.errors, []);
 		} finally {
 			await guest.close();
+			await page.close(ctx);
+		}
+	},
+);
+
+test(
+	"Sync: previews stay on the reviewing page; apply and undo follow the person without overwriting later edits",
+	{ skip: BROWSER_SKIP },
+	async () => {
+		const page = await openPage({ plugins, as: owner, viewport: DESKTOP }, ctx);
+		const b = page.browser;
+		const pad = await Browser.start();
+		try {
+			await language(page, "en");
+			await page.open(ME);
+			await b.wait(shown('[data-tuning-status="off"]'));
+			await b.click('[data-skin="midnight"]');
+			await go(page, "sync");
+			await b.click('[data-sync-action="start"]');
+			await b.click("[data-sync-confirm]");
+			await b.wait(shown('[data-tuning-status="on"]'));
+			await signIn(page, pad, page.as, { width: 820, height: 1180, phone: true });
+			await pad.open(`${page.origin}${ME}`);
+			await pad.wait(shown('[data-tuning-status="on"]'));
+			await pad.wait(marker("midnight"));
+			await offer(
+				page,
+				`return await tools.edikabe__tuning__tools__propose({theme:'nord',corners:'soft',width:'wide'})`,
+			);
+			await b.wait(shown("[data-tuning-sync-notice]"));
+			await b.wait(shown(apply));
+			await b.click('[data-tuning-change="corners"]');
+			await activate(page, preview);
+			await b.wait(marker("nord"));
+			await pad.reload();
+			await pad.wait(shown('[data-tuning-status="on"]'));
+			await pad.wait(marker("midnight"));
+			// A change elsewhere cancels the comparison, not the other browser's update.
+			await pad.click('[data-corner="round"]');
+			await b.wait(marker("midnight", "round"));
+			await b.wait(shown(`${preview}[aria-pressed="false"]`));
+			await activate(page, apply);
+			await b.wait(shown(undo));
+			await pad.wait(marker("nord", "round"));
+			await pad.wait(`!!document.querySelector('[data-tuning-width="wide"]')`);
+			await activate(page, undo);
+			await pad.wait(marker("midnight", "round"));
+			await pad.wait(`!document.querySelector('[data-tuning-width]')`);
+			await b.reload();
+			await b.wait(shown("[data-tuning-sync-notice]"));
+			await b.wait(shown(`${apply}:enabled`));
+			await activate(page, apply);
+			await b.wait(shown(undo));
+			await pad.wait(marker("nord", "soft"));
+			await pad.click('[data-skin="graphite"]');
+			await b.wait(marker("graphite", "soft"));
+			await activate(page, undo);
+			await b.wait(`document.body.textContent.includes('Undo is no longer available')`);
+			assert.ok(await pad.evaluate(marker("graphite", "soft")));
+			assert.deepEqual(b.errors, []);
+			assert.deepEqual(pad.errors, []);
+			assert.deepEqual(page.server.errors, []);
+		} finally {
+			await pad.close();
 			await page.close(ctx);
 		}
 	},

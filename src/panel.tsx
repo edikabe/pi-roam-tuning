@@ -9,14 +9,13 @@ import {
 	SwitchRow,
 	useMe,
 	useMessages,
-	usePageSlot,
 	useRegistry,
 	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
 import type { PreferenceSectionProps } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useState } from "react";
 import { AppearanceEditor, Highlight, TypographyEditor } from "./appearance/editor.tsx";
-import { appearance, choice, defaults } from "./appearance/options.ts";
+import { choice, defaults } from "./appearance/options.ts";
 import { AssistantSettings } from "./assistant/controls.tsx";
 import { DockEditor } from "./dock.tsx";
 import { FolderEditor } from "./folders.tsx";
@@ -24,12 +23,16 @@ import { messages } from "./messages.ts";
 import { navigation } from "./navigation.ts";
 import styles from "./panel.module.css";
 import { usePlaces } from "./places.ts";
-import { showCommands, sidebar, useReset } from "./settings.ts";
+import { RailOptions } from "./rail/options.tsx";
+import { useReset } from "./settings.ts";
+import { useAccount, useSetting } from "./sync/connection.ts";
+import { SyncEditor, SyncStatus } from "./sync/editor.tsx";
+import { syncMessages } from "./sync/messages.ts";
 import { WidthEditor } from "./width.tsx";
 
 export function SidebarSetting({ global = false }: { global?: boolean }) {
 	const { t } = useMessages(messages);
-	const [checked, set] = usePageSlot(sidebar);
+	const [checked, set] = useSetting("sidebar");
 	return (
 		<SwitchRow
 			Icon={DockToRightIcon}
@@ -45,7 +48,7 @@ export function SidebarSetting({ global = false }: { global?: boolean }) {
 function CommandSetting() {
 	const { t } = useMessages(messages);
 	const me = useMe();
-	const [on, set] = usePageSlot(showCommands);
+	const [on, set] = useSetting("showCommands");
 	if (me?.kind !== "person" || !me.owner) return null;
 	return (
 		<section>
@@ -86,7 +89,10 @@ function Preferences({
 	const { t } = useMessages(messages);
 	const me = useMe();
 	const owner = me?.kind === "person" && me.owner;
+	const { profile, status, saving } = useAccount();
 	const { available, active, project } = navigation(piece, coding, owner, root !== undefined);
+	// A row's direct link should show its palette immediately, including in the phone sheet.
+	const palette = root ? <PlacesEditor root={root} selected={project} key={project} dock={false} /> : null;
 	function change(raw: string) {
 		const next = choice(available, raw);
 		if (next && next !== active) onPiece(next === "appearance" ? [] : [next], "replace");
@@ -120,14 +126,20 @@ function Preferences({
 						</option>
 					))}
 				</select>
-				<p className={styles.hint}>{t("device")}</p>
+				<SyncStatus />
 				{!coding ? (
 					<p className={styles.hint} data-tuning-no-coding="">
 						{t("noCoding")}
 					</p>
 				) : null}
 			</div>
-			<div data-tuning-section={active} className={styles.section} key={active}>
+			<div
+				data-tuning-section={active}
+				className={styles.section}
+				key={active}
+				inert={status !== "ready" && active !== "sync" && active !== "assistant"}
+			>
+				{active === "sync" ? <SyncEditor /> : null}
 				{active === "appearance" ? <AppearanceEditor /> : null}
 				{active === "assistant" ? (
 					<AssistantSettings coding={coding} owner={owner} rootVisible={root !== undefined} />
@@ -141,13 +153,15 @@ function Preferences({
 				) : null}
 				{active === "sidebar" ? (
 					<>
+						{project ? palette : null}
 						{owner ? (
 							<RowList>
 								<SidebarSetting />
 							</RowList>
 						) : null}
 						<Highlight area="sidebar" />
-						{root ? <PlacesEditor root={root} selected={project} key={project} dock={false} /> : null}
+						<RailOptions />
+						{!project ? palette : null}
 					</>
 				) : null}
 				{active === "dock" ? (
@@ -157,44 +171,62 @@ function Preferences({
 					</>
 				) : null}
 			</div>
-			<Restore key={`reset-${active}`} showLook={active === "appearance" || active === "typography"} />
+			{active !== "sync" ? (
+				<Restore
+					key={`reset-${active}-${!!profile}`}
+					disabled={status !== "ready" || saving}
+					showLook={active === "appearance" || active === "typography"}
+				/>
+			) : null}
 		</div>
 	);
 }
 
 function PlacesEditor({ root, selected, dock }: { root: WorkspaceId; selected?: string; dock: boolean }) {
 	const { locale } = useMessages(messages);
-	const { projects, global, status } = usePlaces(root);
-	projects.sort((a, b) => a.title.localeCompare(b.title, locale));
-	const sources = global ? [global, ...projects] : projects;
-	return dock ? (
-		<DockEditor sources={sources} />
-	) : (
+	const { targets, global, status } = usePlaces(root);
+	targets.sort((a, b) => a.title.localeCompare(b.title, locale));
+	if (dock) {
+		// The optional Spaces integration only extends personal styles, not resource sources.
+		const projects = targets.filter((p) => p.type === "project");
+		return <DockEditor sources={global ? [global, ...projects] : projects} />;
+	}
+	return (
 		<section>
-			<FolderEditor projects={projects} selected={selected} status={status} />
+			<FolderEditor targets={targets} selected={selected} status={status} />
 		</section>
 	);
 }
 
-function Restore({ showLook }: { showLook: boolean }) {
+function Restore({ showLook, disabled }: { showLook: boolean; disabled: boolean }) {
+	const { profile } = useAccount();
+	const { t: sync } = useMessages(syncMessages);
 	const { t } = useMessages(messages);
 	const reset = useReset();
-	const [, setLook] = usePageSlot(appearance);
-	const [ask, setAsk] = useState<"look" | "all" | null>(null);
+	const [, setLook] = useSetting("appearance");
+	// A reset must be confirmed against the profile the person saw, not a later remote edit.
+	const [asked, confirm] = useState<{ action: "look" | "all"; profile: typeof profile }>();
+	const ask = asked?.profile === profile ? asked.action : undefined;
+	const setAsk = (action: "look" | "all" | null) => confirm(action ? { action, profile } : undefined);
 	return (
 		<div className={styles.reset}>
 			{ask ? (
 				<>
-					<span>{t(ask === "look" ? "resetLookAsk" : "resetAsk")}</span>
+					<span>
+						{profile
+							? sync(ask === "look" ? "resetLook" : "resetAll")
+							: t(ask === "look" ? "resetLookAsk" : "resetAsk")}
+					</span>
 					<button type="button" data-tuning-cancel="" onClick={() => setAsk(null)}>
 						{t("cancel")}
 					</button>
 					<button
 						type="button"
 						data-tuning-confirm=""
+						disabled={disabled}
 						onClick={() => {
 							if (ask === "look") setLook(defaults);
-							else reset();
+							else void reset();
 							setAsk(null);
 						}}
 					>

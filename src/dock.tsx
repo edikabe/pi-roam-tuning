@@ -13,7 +13,6 @@ import {
 	useMessages,
 	useNames,
 	useNarrowViewport,
-	usePageSlot,
 	useRegistry,
 	useTargetNames,
 	useThings,
@@ -28,7 +27,8 @@ import { messages } from "./messages.ts";
 import panel from "./panel.module.css";
 import type { Place } from "./places.ts";
 import { section } from "./plugin.ts";
-import { limit, type Pin, shortcuts, useDockToggle } from "./settings.ts";
+import { limit, type Pin, useRailToggle } from "./settings.ts";
+import { useSetting } from "./sync/connection.ts";
 
 const keyOf = (pin: Pin) => `${pin.type}:${pin.id}`;
 type Entry = { pin: Pin; title: string; Icon: ComponentType; href: string };
@@ -40,7 +40,7 @@ function useDock(live = false) {
 	const links = useLinks();
 	const names = useNames();
 	const icon = useKindIcon();
-	const [stored, save] = usePageSlot(shortcuts);
+	const [stored, save] = useSetting("shortcuts");
 	const shown = useShown("shortcuts", stored);
 	const saved = live ? shown : stored;
 	const pins = saved ?? suggested.flatMap((id) => available.filter((a) => a.pin.id === id).map((a) => a.pin));
@@ -63,7 +63,7 @@ function useDock(live = false) {
 }
 
 export function DockSection() {
-	const [on] = useDockToggle(true);
+	const [on] = useRailToggle("showDock", true);
 	const narrow = useNarrowViewport();
 	return on && !narrow ? <Dock /> : null;
 }
@@ -102,7 +102,7 @@ function Dock() {
 
 export function DockEditor({ sources }: { sources: Place[] }) {
 	const { t } = useMessages(messages);
-	const [on, set] = useDockToggle();
+	const [on, set] = useRailToggle("showDock");
 	return (
 		<section>
 			<RowList>

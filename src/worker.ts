@@ -18,7 +18,7 @@ const themesTool = defineTool({
 });
 const colorsTool = defineTool({
 	name: tool("list_colors"),
-	description: "Folder color IDs with English and French labels. Optional query. Use plain to clear a tint.",
+	description: "Folder and space color IDs with English and French labels. Optional query. Use plain to clear a tint.",
 	parameters: obj({ query }),
 	structuredOutputSchema: obj({ colors: entries }),
 	replay: "safe",
@@ -27,7 +27,7 @@ const colorsTool = defineTool({
 const iconsTool = defineTool({
 	name: tool("list_icons"),
 	description:
-		"Find folder icon IDs by English/French keywords, emoji or group. Use tinted for line icons, an empty symbol to clear. Emoji keep their colors.",
+		"Find folder and space icon IDs by English/French keywords, emoji or group. Use tinted for line icons, an empty symbol to clear. Emoji keep their colors.",
 	parameters: obj({ query, group: opt(oneOf(...categories)) }),
 	structuredOutputSchema: obj({ icons: entries }),
 	replay: "safe",
@@ -36,7 +36,7 @@ const iconsTool = defineTool({
 const proposeTool = defineTool({
 	name: tool("propose"),
 	description:
-		"Show a Tuning suggestion in this chat; never reads or applies preferences. Use only requested fields. folders: up to ten visible project workspace IDs with color and/or symbol from the catalog. shortcuts replaces the dock with up to eight accessible app or thing IDs; [] clears, null restores suggestions. reset must be alone. Maximum 1024 JSON characters. Split larger proposals.",
+		"Show a Tuning suggestion in this chat; never reads or applies preferences. Use only requested fields. folders: up to ten visible workspace IDs (Coding projects or edikabe.spaces.space) with color and/or symbol from the catalog. shortcuts replaces the dock with up to eight accessible app or thing IDs; [] clears, null restores suggestions. reset must be alone. Maximum 1024 JSON characters. Split larger proposals.",
 	parameters: proposal,
 	structuredOutputSchema: obj({
 		status: oneOf("proposed", "empty", "exclusive", "symbol", "target", "duplicate", "large"),
@@ -47,9 +47,9 @@ const proposeTool = defineTool({
 export default defineFacet((_host, self) => {
 	switchedTools(self, kind, [themesTool, colorsTool, iconsTool, proposeTool]);
 	switchesTools(self, kind, {
-		description: "Tuning: suggest personal themes, typography, sidebar, project icons and shortcuts.",
+		description: "Tuning: suggest personal themes, typography, sidebar, folder and space icons, and shortcuts.",
 		instructions:
-			"Suggestions are visible to everyone in the conversation. Use only permitted project and resource IDs. Ask the person to review the card; never claim it was applied. No tool can read or write personal settings. Use a single proposal where possible. If status is not proposed, correct the input.",
+			"Suggestions are visible to everyone in the conversation. Use only permitted project, space and resource IDs. Ask the person to review the card; never claim it was applied. No tool can read or write personal settings. Use a single proposal where possible. If status is not proposed, correct the input.",
 		names: verbs,
 		seed: "Tuning",
 	});

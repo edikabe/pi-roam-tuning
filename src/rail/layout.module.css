@@ -1,0 +1,31 @@
+[data-coding-rail]:has(.marker[data-tuning-align-sessions]) {
+	/* Only All things adds a disclosure to a session. Keep its click target and
+  * start the link in the icon column, just as in the other two modes. */
+	&
+		button[data-coding-fold][aria-expanded]:has(> span[aria-hidden]:only-child):has(
+			+ a[data-coding-row] [data-tuning-session-label]
+		) {
+		inset-inline-start: -1.125rem;
+		inline-size: 1.25rem;
+		& > span {
+			inline-size: 1rem;
+			block-size: 1rem;
+		}
+		& + a[data-coding-row] {
+			margin-inline-start: calc(-1 * var(--rail-step));
+			/* Pi caps a link at the text cell. Include the recovered icon column too. */
+			max-inline-size: calc(100% + var(--rail-step));
+		}
+	}
+	/* Reserve one native step even for plain titles. Float the first grapheme
+  * back into that gutter so its font's advance never sets the text column. */
+	& [data-coding-row-name][data-tuning-session-label] {
+		padding-inline-start: var(--rail-step);
+		&[data-tuning-session-label="emoji"]::first-letter {
+			float: inline-start;
+			font-size: 1rem;
+			line-height: var(--semantic-dimension-size-icon);
+			margin-inline-start: calc(-1 * var(--rail-step));
+		}
+	}
+}

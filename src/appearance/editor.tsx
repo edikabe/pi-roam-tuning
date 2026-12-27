@@ -5,16 +5,16 @@ import {
 	RowList,
 	SwitchRow,
 	useMessages,
-	usePageSlot,
 	VisibilityIcon,
 } from "@earendil-works/pi-roam/v1/web";
 import { useId } from "react";
 import { messages } from "../messages.ts";
 import { paletteMessages } from "../palette.ts";
 import panel from "../panel.module.css";
+import { useSetting } from "../sync/connection.ts";
 import styles from "./editor.module.css";
 import { ThemeGallery } from "./gallery.tsx";
-import { accents, appearance, choice, corners, fonts, sizes, type TextArea, textAreas } from "./options.ts";
+import { accents, choice, corners, fonts, sizes, type TextArea, textAreas } from "./options.ts";
 import page from "./page.module.css";
 import { Preview } from "./preview.tsx";
 
@@ -22,7 +22,7 @@ export function AppearanceEditor() {
 	const { t } = useMessages(messages);
 	const { t: color } = useMessages(paletteMessages);
 	const cornerHint = useId();
-	const [look, set] = usePageSlot(appearance);
+	const [look, set] = useSetting("appearance");
 	return (
 		<>
 			<ThemeGallery />
@@ -96,7 +96,7 @@ export function AppearanceEditor() {
 
 function TypeEditor({ area }: { area: TextArea }) {
 	const { t } = useMessages(messages);
-	const [look, set] = usePageSlot(appearance);
+	const [look, set] = useSetting("appearance");
 	const fontKey = `${area}Font` as const;
 	const sizeKey = area === "chat" ? "chatSize" : "railSize";
 	const name = t(area === "docs" ? "docsTitle" : area === "chat" ? "conversations" : "sidebar");
@@ -165,7 +165,7 @@ export function TypographyEditor({ coding }: { coding: boolean }) {
 
 export function Highlight({ area }: { area: "sidebar" | "conversations" }) {
 	const { t } = useMessages(messages);
-	const [look, set] = usePageSlot(appearance);
+	const [look, set] = useSetting("appearance");
 	const rail = area === "sidebar";
 	const key = rail ? "highlight" : "distinguish";
 	return (

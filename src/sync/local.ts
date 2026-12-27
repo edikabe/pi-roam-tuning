@@ -1,0 +1,80 @@
+import { arr, bool, nullable, oneOf } from "@earendil-works/pi-roam/v1";
+import { type PageSlot, slotOf, useHost, usePageSlot } from "@earendil-works/pi-roam/v1/web";
+import { appearance } from "../appearance/options.ts";
+import { tuning } from "../plugin.ts";
+import { type FolderStyle, folderStyle, limit, link, type Pin, widths } from "../preferences.ts";
+import type { Settings } from "./profile.ts";
+
+function toggle(name: string) {
+	return tuning.pageSlot<boolean>(name, { initial: true, stored: { version: 1, schema: bool() } });
+}
+// Keep the original 0.1.0 slot intact, including a previous opt-out.
+export const sidebar = toggle("plugins-sidebar");
+export const showCommands = toggle("plugin-commands");
+export const showColors = toggle("folder-colors");
+// Automatic rail options are on for the owner. Never opt other people in for them.
+function automatic(name: string) {
+	return tuning.pageSlot<boolean | null>(name, { initial: null, stored: { version: 1, schema: nullable(bool()) } });
+}
+export const showDock = automatic("show-dock");
+const showChevrons = automatic("show-chevrons");
+const alignSessions = automatic("align-sessions");
+export const width = tuning.pageSlot<(typeof widths)[number]>("chat-width", {
+	initial: "normal",
+	stored: { version: 1, schema: oneOf(...widths) },
+});
+
+// More accepted values, same version-1 records and all original keys.
+export const folders = tuning.pageSlot<FolderStyle[]>("folders", {
+	initial: [],
+	stored: { version: 1, schema: arr(folderStyle) },
+});
+// null follows the installed defaults; [] explicitly means no shortcuts.
+export const shortcuts = tuning.pageSlot<Pin[] | null>("shortcuts", {
+	initial: null,
+	stored: { version: 1, schema: nullable(arr(link, { max: limit })) },
+});
+// One mapping for every reader and writer, including migration and Assistant transactions.
+export const slots: { [K in keyof Settings]: PageSlot<Settings[K]> } = {
+	appearance,
+	folders,
+	width,
+	sidebar,
+	showCommands,
+	showColors,
+	showChevrons,
+	alignSessions,
+	showDock,
+	shortcuts,
+};
+
+export function useLocalHandles() {
+	const host = useHost();
+	return {
+		appearance: slotOf(host, appearance),
+		folders: slotOf(host, folders),
+		width: slotOf(host, width),
+		sidebar: slotOf(host, sidebar),
+		showCommands: slotOf(host, showCommands),
+		showColors: slotOf(host, showColors),
+		showDock: slotOf(host, showDock),
+		showChevrons: slotOf(host, showChevrons),
+		alignSessions: slotOf(host, alignSessions),
+		shortcuts: slotOf(host, shortcuts),
+	};
+}
+// Read only stored preferences, never the temporary values shown during an Assistant preview.
+export function useLocalSettings(): Settings {
+	return {
+		appearance: usePageSlot(appearance)[0],
+		folders: usePageSlot(folders)[0],
+		width: usePageSlot(width)[0],
+		sidebar: usePageSlot(sidebar)[0],
+		showCommands: usePageSlot(showCommands)[0],
+		showColors: usePageSlot(showColors)[0],
+		showDock: usePageSlot(showDock)[0],
+		showChevrons: usePageSlot(showChevrons)[0],
+		alignSessions: usePageSlot(alignSessions)[0],
+		shortcuts: usePageSlot(shortcuts)[0],
+	};
+}

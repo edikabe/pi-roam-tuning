@@ -1,12 +1,12 @@
-import { FolderOpenIcon, useMessages, usePageSlot } from "@earendil-works/pi-roam/v1/web";
+import { FolderOpenIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { messages } from "../messages.ts";
+import { useSetting } from "../sync/connection.ts";
 import styles from "./editor.module.css";
-import { appearance } from "./options.ts";
 
 // A fictional scene, not a second rail or a copy of the user's messages.
 export function Preview({ only }: { only?: "sidebar" | "conversations" }) {
 	const { t } = useMessages(messages);
-	const [look] = usePageSlot(appearance);
+	const [look] = useSetting("appearance");
 	return (
 		<figure className={styles.preview} data-tuning-preview={only ?? "all"} aria-label={t("preview")}>
 			{only !== "conversations" ? (

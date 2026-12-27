@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { createLanguage } from "@earendil-works/pi-roam/v1";
 import { words } from "../src/assistant/messages.ts";
 import { messages } from "../src/messages.ts";
 import { paletteMessages } from "../src/palette.ts";
+import { syncMessages } from "../src/sync/messages.ts";
 
-for (const source of [messages, paletteMessages, words])
+for (const source of [messages, paletteMessages, words, syncMessages])
 	test(`${source.namespace}: English and French have matching keys and signatures`, () => {
 		const catalogs = source.translations;
 		assert.deepEqual(
@@ -30,11 +32,39 @@ test("the switch follows language changes and defaults to English", () => {
 	const t = messages.reading(() => current);
 	assert.equal(t("label"), "Keep the sidebar in all apps");
 	assert.equal(t("myPlugins"), "My plugins");
+	assert.match(t("alignHint"), /with or without a leading emoji.*touchscreens/);
 	assert.equal(t("pluginLabel", "Bambu Lab"), "Bambu Lab");
 	current = language("fr-CA");
 	assert.match(t("label"), /barre latérale/);
 	assert.equal(t("myPlugins"), "Mes plugins");
+	assert.match(t("alignHint"), /avec ou sans emoji.*écran tactile/);
 	assert.equal(t("pluginLabel", "Bambu Lab"), "Bambu Lab");
 	current = language("de");
 	assert.equal(t("label"), "Keep the sidebar in all apps");
+});
+
+test("Both guides name the actual sync and space controls, optional companion and shared roadmap", () => {
+	for (const locale of ["en", "fr"]) {
+		const lang = createLanguage(locale, { catalogs: new Map(), own: new Map(), locales: [] }, () => {});
+		const t = syncMessages.reading(() => lang);
+		const panel = messages.reading(() => lang);
+		const doc = readFileSync(new URL(locale === "en" ? "../README.md" : "../README.fr.md", import.meta.url), "utf8");
+		for (const text of [
+			`Tuning → ${panel("sync")}`,
+			t("start"),
+			t("save"),
+			t("on"),
+			t("stop"),
+			panel("showChevrons"),
+			panel("alignSessions"),
+			panel("editSpace"),
+			panel("clearSpace"),
+			"edikabe.spaces",
+			"TUNING_SPACES",
+			"pi.preferences",
+			"edikabe.tuning.profile",
+			"https://github.com/edikabe/pi-roam-tuning/blob/main/ROADMAP.md",
+		])
+			assert.ok(doc.includes(text), `${locale}: ${text}`);
+	}
 });

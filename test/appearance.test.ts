@@ -72,7 +72,7 @@ test("Hidden pages are inaccessible via a stale address, without hiding document
 	const limited = navigation(["sidebar", "workspace-2"], false, false, false);
 	assert.deepEqual(limited, {
 		active: "appearance",
-		available: ["appearance", "typography", "assistant"],
+		available: ["appearance", "typography", "assistant", "sync"],
 		project: undefined,
 	});
 	assert.equal(navigation(["dock"], false, true, false).active, "dock");

@@ -3,8 +3,22 @@ import { test } from "node:test";
 import { checkValue } from "@earendil-works/pi-roam/v1";
 import { ids } from "@earendil-works/pi-roam/v1/testing";
 import { categories, colors, lineIcons, matchingSymbols, paletteMessages, symbols, tint } from "../src/palette.ts";
+import { hasFolderStyle } from "../src/preferences.ts";
 import { type FolderStyle, folders, shortcuts, sidebar, updateFolder, width } from "../src/settings.ts";
 
+test("Only a chosen symbol or color marks a project as customized for the touch rail", () => {
+	const empty: FolderStyle = { workspace: ids.workspace("home"), color: "plain", symbol: "" };
+	assert.equal(hasFolderStyle(), false);
+	assert.equal(hasFolderStyle(empty), false);
+	for (const style of [
+		{ ...empty, symbol: "🛠️" },
+		{ ...empty, symbol: "line-lan" },
+		{ ...empty, color: "mint" },
+	] as const) {
+		assert.equal(hasFolderStyle(style), true);
+		assert.deepEqual(updateFolder([style], empty), []);
+	}
+});
 test("Editing or clearing a project leaves the other project untouched", () => {
 	const home: FolderStyle = { workspace: ids.workspace("home"), color: "sky", symbol: "🏠" };
 	const work: FolderStyle = { workspace: ids.workspace("work"), color: "mint", symbol: "" };

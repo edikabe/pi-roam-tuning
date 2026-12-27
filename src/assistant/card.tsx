@@ -1,5 +1,6 @@
 import { useMessages, usePageSlot } from "@earendil-works/pi-roam/v1/web";
 import { useId, useLayoutEffect, useState } from "react";
+import { same } from "../sync/profile.ts";
 import styles from "./card.module.css";
 import { ChangeLine } from "./change.tsx";
 import { words } from "./messages.ts";
@@ -14,12 +15,16 @@ type Result =
 	| "cantUndo"
 	| "conflict"
 	| "unsaved"
+	| "saveFailed"
+	| "saving"
 	| { before: Settings; after: Settings; persisted: boolean };
 export function Card({
 	proposal,
 	access,
 	saved,
 	commit,
+	synced,
+	busy,
 }: ReturnType<typeof useSettings> & { proposal: Proposal; access: Access }) {
 	const { t } = useMessages(words);
 	const id = useId();
@@ -34,12 +39,7 @@ export function Card({
 	// The overlay belongs to this mounted review only, including after navigation and permissions changes.
 	useLayoutEffect(() => () => setTrial((old) => (old?.owner === id ? null : old)), [setTrial, id]);
 	useLayoutEffect(() => {
-		if (
-			active &&
-			(JSON.stringify(trial.before) !== JSON.stringify(saved) ||
-				JSON.stringify(trial.after) !== JSON.stringify(next))
-		)
-			setTrial(null);
+		if (active && (!same(trial.before, saved) || !same(trial.after, next))) setTrial(null);
 	}, [active, trial, saved, next, setTrial]);
 	function toggle(key: string) {
 		const changed = new Set(excluded);
@@ -50,15 +50,19 @@ export function Card({
 			setTrial(selection.count ? { owner: id, before: saved, after: selection.next } : null);
 		}
 	}
-	function apply() {
-		if (locked || !count) return;
+	async function apply() {
+		if (busy || locked || !count) return;
 		stop();
-		const status = commit(saved, next);
+		if (synced) finish("saving");
+		const status = await commit(saved, next);
+		if (status === "failed") return finish("saveFailed");
 		finish(status === "conflict" ? "conflict" : { before: saved, after: next, persisted: status === "saved" });
 	}
-	function undo() {
-		if (locked || typeof result !== "object") return;
-		const status = commit(result.after, result.before);
+	async function undo() {
+		if (busy || locked || typeof result !== "object") return;
+		if (synced) finish("saving");
+		const status = await commit(result.after, result.before);
+		if (status === "failed") return finish("saveFailed");
 		finish(status === "conflict" ? "cantUndo" : status === "saved" ? "undone" : "unsaved");
 	}
 	return (
@@ -70,8 +74,8 @@ export function Card({
 						t(result)
 					) : (
 						<>
-							{t(result.persisted ? "applied" : "unsaved")}
-							<button type="button" data-tuning-undo="" disabled={locked} onClick={undo}>
+							{t(result.persisted ? (synced ? "synced" : "applied") : "unsaved")}
+							<button type="button" data-tuning-undo="" disabled={locked || busy} onClick={undo}>
 								{t("undo")}
 							</button>
 						</>
@@ -82,6 +86,11 @@ export function Card({
 					{rows.length > 0 ? (
 						<p aria-live="polite" className={active || locked ? styles.notice : undefined}>
 							{t(active ? "temporary" : locked ? "locked" : proposal.reset ? "restoreNotice" : "privacy")}
+						</p>
+					) : null}
+					{synced && rows.length > 0 ? (
+						<p className={styles.notice} data-tuning-sync-notice="">
+							{t("syncNotice")}
 						</p>
 					) : null}
 					{rows.map((row) => (
@@ -112,7 +121,7 @@ export function Card({
 									type="button"
 									aria-pressed={active}
 									data-tuning-try=""
-									disabled={locked || !count}
+									disabled={busy || locked || !count}
 									onClick={() => (active ? stop() : setTrial({ owner: id, before: saved, after: next }))}
 								>
 									{t(active ? "stop" : "preview")}
@@ -121,7 +130,7 @@ export function Card({
 									type="button"
 									className={styles.apply}
 									data-tuning-apply=""
-									disabled={locked || !count}
+									disabled={busy || locked || !count}
 									onClick={apply}
 								>
 									{t("apply", count)}

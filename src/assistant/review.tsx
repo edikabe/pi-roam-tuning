@@ -31,10 +31,10 @@ export function Review({ proposal }: { proposal: Proposal }) {
 		coding: apps.byId.has(CodingApp),
 		policy: allow,
 		rootVisible: false,
-		projects: new Map(),
+		targets: new Map(),
 		pins: new Map(),
 	};
-	// Read the root only for enabled suggestions that need the project list or a dock.
+	// Read the root only for enabled suggestions that need the place list or a dock.
 	const all = allow.restore && proposal.reset === "all";
 	const folders = allow.projects && (!!proposal.folders || all);
 	const dock = allow.links && (proposal.shortcuts !== undefined || proposal.showDock !== undefined || all);
@@ -48,15 +48,15 @@ function Root({ folders, access, proposal }: Context & { folders: boolean }) {
 	if (pi.kind !== "ready" || !pi.held.data.info.present) return <Resolved proposal={proposal} access={access} />;
 	const visible = { ...access, rootVisible: true };
 	return folders ? (
-		<Projects proposal={proposal} access={visible} root={pi.held.data.info.workspace} />
+		<Targets proposal={proposal} access={visible} root={pi.held.data.info.workspace} />
 	) : (
 		<Resolved proposal={proposal} access={visible} />
 	);
 }
-function Projects({ root, ...props }: Context & { root: WorkspaceId }) {
-	const { status, projects } = usePlaces(root);
+function Targets({ root, ...props }: Context & { root: WorkspaceId }) {
+	const { status, targets } = usePlaces(root);
 	if (status === "loading") return null;
-	return <Resolved {...props} access={{ ...props.access, projects: new Map(projects.map((p) => [p.id, p.title])) }} />;
+	return <Resolved {...props} access={{ ...props.access, targets: new Map(targets.map((p) => [p.id, p])) }} />;
 }
 function Resolved(props: Context) {
 	const { access, proposal } = props;
@@ -67,7 +67,7 @@ function Resolved(props: Context) {
 		(proposal.shortcuts !== undefined || (access.policy.restore && proposal.reset === "all"))
 	)
 		return <Links {...props} settings={settings} />;
-	return <Card {...props} {...settings} />;
+	return <Card key={String(settings.synced)} {...props} {...settings} />;
 }
 function Links({ access, proposal, settings }: Context & { settings: ReturnType<typeof useSettings> }) {
 	const apps = useAppShortcuts();
@@ -83,5 +83,5 @@ function Links({ access, proposal, settings }: Context & { settings: ReturnType<
 				pins.set(pinKey(pin), names.thing(thing.kind, thing.name));
 		}
 	if (targets.loading) return null;
-	return <Card {...settings} proposal={proposal} access={{ ...access, pins }} />;
+	return <Card key={String(settings.synced)} {...settings} proposal={proposal} access={{ ...access, pins }} />;
 }

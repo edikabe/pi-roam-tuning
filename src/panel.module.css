@@ -230,6 +230,36 @@
 	padding: 0.15rem;
 	box-shadow: inset 0 -2px var(--tuning-tint);
 }
+/* Keep Pi's grid and put only the disclosure in the start gutter. With a pointer
+ * this is an independent choice. Touch retains the original customization rule. */
+[data-coding-rail]:is(
+		:has([data-tuning-arrows="fixed"]),
+		:has([data-tuning-arrows="touch"]):has([data-coding-fold] .glyph:is([data-tuning-custom], [data-tuning-space]))
+	)
+	button[data-coding-fold][aria-expanded]:has(> span:first-child > .glyph):has(
+		> span + span[aria-hidden="true"]:last-child
+	) {
+	--tuning-arrow: 1rem;
+	inline-size: calc(var(--semantic-dimension-size-icon) + var(--tuning-arrow));
+	margin-inline-start: calc(-1 * var(--tuning-arrow));
+	flex-direction: row-reverse;
+	& > span:first-child {
+		display: inline-flex;
+	}
+	& > span:last-child {
+		display: inline-flex;
+		inline-size: var(--tuning-arrow);
+		block-size: var(--tuning-arrow);
+	}
+	& .symbol {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 100%;
+		block-size: 100%;
+		padding: 0;
+	}
+}
 /* The transcript and its composer use the same Elanor measure. Never change the root theme or neighboring panes. */
 body:has(.marker[data-tuning-width="compact"])
 :is([data-coding-session] [data-pane-body][data-pane="transcript"], [data-coding-start]) {

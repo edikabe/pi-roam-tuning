@@ -29,6 +29,8 @@ const base: Settings = {
 	showCommands: true,
 	showColors: true,
 	showDock: null,
+	alignSessions: null,
+	showChevrons: null,
 	shortcuts: null,
 };
 const allowed: Access = {
@@ -36,9 +38,9 @@ const allowed: Access = {
 	rootVisible: true,
 	coding: true,
 	policy: { ...initialPolicy, links: true, restore: true },
-	projects: new Map([
-		[home, "Homelab"],
-		[work, "Studio"],
+	targets: new Map([
+		[home, { title: "Homelab", type: "project" }],
+		[work, { title: "Studio", type: "project" }],
 	]),
 	pins: new Map([[pinKey(pin), "Preview"]]),
 };
@@ -146,7 +148,7 @@ test("A partial folder suggestion preserves unmentioned attributes, hides inacce
 			{ workspace: work, color: "teal" },
 		],
 	};
-	const { rows, blocked } = diff(p, { projects: new Map([[home, "Homelab"]]) });
+	const { rows, blocked } = diff(p, { targets: new Map([[home, { title: "Homelab", type: "project" }]]) });
 	assert.ok(blocked);
 	assert.equal(rows.length, 1);
 	assert.equal(rows[0].key, "folder");
@@ -217,10 +219,13 @@ test("Reset requires opt-in and expands into a limited diff, never including the
 	};
 	assert.deepEqual(diff({ reset: "all" }, { policy: initialPolicy }, modified), { rows: [], blocked: true });
 	assert.deepEqual(accept({ reset: "appearance" }, {}, modified), { ...modified, appearance: defaults });
-	assert.deepEqual(accept({ reset: "all" }, { projects: new Map([[home, "Home"]]) }, modified), {
-		...base,
-		folders: [second],
-	});
+	assert.deepEqual(
+		accept({ reset: "all" }, { targets: new Map([[home, { title: "Home", type: "project" }]]) }, modified),
+		{
+			...base,
+			folders: [second],
+		},
+	);
 	assert.deepEqual(
 		accept({ reset: "all" }, { policy: { ...allowed.policy, layout: false, links: false } }, modified),
 		{ ...modified, folders: [], showColors: true, appearance: { ...defaults, highlight: true } },
@@ -276,6 +281,8 @@ function store(current: Settings, notReady?: keyof Settings, full?: keyof Settin
 		showCommands: handle("showCommands"),
 		showColors: handle("showColors"),
 		showDock: handle("showDock"),
+		alignSessions: handle("alignSessions"),
+		showChevrons: handle("showChevrons"),
 		shortcuts: handle("shortcuts"),
 		folders: handle("folders"),
 	};
@@ -373,4 +380,54 @@ test("Both guides document the same tool set, permissions, dependencies and loca
 		])
 			assert.ok(doc.includes(token), `${locale}: ${token}`);
 	}
+});
+
+test("Space suggestions use the reader’s own title and folder permissions, without adding metadata to the v1 style", () => {
+	const workspace = ids.workspace("space");
+	const style = { workspace, color: "iris", symbol: "line-lan" } as const;
+	const proposal = { folders: [style] };
+	const target = { type: "space", title: "Studio › Photos" } as const;
+	const targets = new Map([[workspace, target]]);
+	const { rows, blocked } = diff(proposal, { targets });
+	assert.equal(blocked, false);
+	assert.equal(rows.length, 1);
+	const [row] = rows;
+	assert.ok(row.key === "folder");
+	assert.deepEqual(row.target, target);
+	assert.equal(row.before.symbol, "");
+	const saved = accept(proposal, { targets });
+	assert.deepEqual(saved.folders, [first, second, style]);
+	for (const access of [
+		{},
+		{ targets, policy: { ...allowed.policy, projects: false } },
+		{ targets, rootVisible: false },
+		{ targets, coding: false },
+	]) {
+		assert.deepEqual(diff(proposal, access), { rows: [], blocked: true });
+		assert.deepEqual(
+			accept({ reset: "all" }, access, saved).folders.find((f) => f.workspace === workspace),
+			style,
+		);
+	}
+	assert.deepEqual(accept({ reset: "all" }, { targets }, saved).folders, [first, second]);
+});
+
+test("The two desktop layout options follow the layout permission, selection and reset boundaries", () => {
+	const proposal = { alignSessions: true, showChevrons: false };
+	for (const access of [{ coding: false }, { policy: { ...allowed.policy, layout: false } }]) {
+		assert.deepEqual(diff(proposal, access), { rows: [], blocked: true });
+	}
+	const { rows } = diff(proposal);
+	assert.deepEqual(
+		rows.map((row) => row.key),
+		["showChevrons", "alignSessions"],
+	);
+	const { next } = selectChanges(base, rows, new Set(["alignSessions"]));
+	assert.deepEqual(next, { ...base, showChevrons: false });
+	const state = accept(proposal);
+	assert.deepEqual(state, { ...base, ...proposal });
+	assert.deepEqual(accept({ reset: "appearance" }, {}, state), state);
+	assert.deepEqual(accept({ reset: "all" }, {}, state), { ...base, folders: [] });
+	assert.equal(validProposal({ showChevrons: 1 }), false);
+	assert.equal(validProposal({ alignSessions: "yes" }), false);
 });
