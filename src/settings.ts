@@ -12,6 +12,7 @@ import {
 	WorkspaceId,
 } from "@earendil-works/pi-roam/v1";
 import { slotOf, useHost, useMe, usePageSlot } from "@earendil-works/pi-roam/v1/web";
+import { colors, symbols } from "./palette.ts";
 import { tuning } from "./plugin.ts";
 
 function toggle(name: string) {
@@ -38,8 +39,7 @@ export const width = tuning.pageSlot<(typeof widths)[number]>("chat-width", {
 	stored: { version: 1, schema: oneOf(...widths) },
 });
 
-export const colors = ["plain", "sky", "mint", "sand", "coral", "rose", "iris", "teal"] as const;
-export const symbols = ["", "💻", "🛠️", "🧪", "🏠", "☁️", "🚀", "🎨", "🎮", "🖨️", "📦", "⭐"] as const;
+// More accepted values, same version-1 records and all original keys.
 const folderStyle = obj({ workspace: WorkspaceId, color: oneOf(...colors), symbol: oneOf(...symbols) });
 export type FolderStyle = Static<typeof folderStyle>;
 export const folders = tuning.pageSlot<FolderStyle[]>("folders", {

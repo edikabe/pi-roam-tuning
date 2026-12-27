@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cp, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { after, before, test } from "node:test";
@@ -344,6 +344,81 @@ async function makeProject(page: OpenedPage, name: string) {
 	}, ctx);
 }
 test(
+	"Palette: bilingual search, keyboard navigation, tinted rail icons and mobile layout",
+	{ skip: BROWSER_SKIP },
+	async () => {
+		const page = await openPage({ plugins, as: owner, viewport: DESKTOP }, ctx);
+		const b = page.browser;
+		const category = "[data-tuning-category]";
+		const search = "[data-tuning-search]";
+		const icon = (id: string) => `[data-tuning-icon="${id}"]`;
+		const buttonCount = "document.querySelectorAll('[data-tuning-icons] button').length";
+		try {
+			const folder = await makeProject(page, "Studio");
+			const glyph = `[data-coding-fold="${folder}"] [data-tuning-color="emerald"]`;
+			await language(page, "fr");
+			await page.open(ME);
+			await b.wait(shown(search));
+			assert.equal(await b.evaluate(buttonCount), 272);
+			await b.click('button[data-tuning-color="emerald"]');
+			await b.wait(shown(glyph));
+			await b.settled(search);
+			if (process.env.TUNING_GRID) await b.screenshot(process.env.TUNING_GRID);
+			await select(page, category, "tinted");
+			await b.wait(`${buttonCount}===32`);
+			await b.click(icon("line-code"));
+			await b.call("Input.dispatchKeyEvent", {
+				type: "keyDown",
+				key: "ArrowRight",
+				code: "ArrowRight",
+				windowsVirtualKeyCode: 39,
+			});
+			await b.wait(`document.activeElement?.matches('${icon("line-terminal")}')`);
+			await b.enter();
+			await b.wait(shown(`${icon("line-terminal")}[aria-pressed="true"]`));
+			await b.wait(shown(`${glyph} svg`));
+			assert.ok(
+				await b.evaluate(
+					`getComputedStyle(document.querySelector('${glyph} svg')).color === getComputedStyle(document.querySelector('button[data-tuning-color="emerald"] span')).backgroundColor`,
+				),
+			);
+			await b.type(search, "reseau neuronal");
+			await b.wait(`${buttonCount}===1`);
+			await b.wait(shown(`${icon("line-neurology")}[aria-label="Réseau neuronal"]`));
+			await language(page, "en");
+			await b.wait(shown(`${icon("line-neurology")}[aria-label="Neural network"]`));
+			await b.type(search, "zzz");
+			await b.wait(shown(`${PANEL_READY} output`));
+			await b.reload();
+			await b.wait(shown(`${icon("line-terminal")}[aria-pressed="true"]`));
+			await b.wait(shown(`${glyph} svg`));
+			await b.size(PHONE);
+			await b.wait(shown(search));
+			await select(page, category, "nature");
+			await b.type(search, "planete");
+			await b.wait(`${buttonCount}===1`);
+			await b.click(icon("🪐"));
+			await b.wait(shown(`${icon("🪐")}[aria-pressed="true"]`));
+			assert.ok(
+				await b.evaluate(
+					`(()=>{const el=document.querySelector('${PANEL_READY}');return el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth;})()`,
+				),
+			);
+			if (process.env.TUNING_PHONE) await b.screenshot(process.env.TUNING_PHONE);
+			await b.size(DESKTOP);
+			await b.wait(shown(glyph));
+			assert.match(await b.text(glyph), /🪐/);
+			await b.click(icon(""));
+			await b.wait(shown(`${glyph} svg`));
+			assert.deepEqual(b.errors, []);
+			assert.deepEqual(page.server.errors, []);
+		} finally {
+			await page.close(ctx);
+		}
+	},
+);
+
+test(
 	"Tuning personalizes one folder and the chat without renaming or changing app routes",
 	{ skip: BROWSER_SKIP },
 	async () => {
@@ -382,7 +457,7 @@ test(
 			await b.wait(`!!document.querySelector('[data-tuning-width="wide"]')`);
 			assert.ok(
 				await b.evaluate(
-					`new Set([...document.querySelectorAll('[data-tuning-panel] button[data-tuning-color]')].map(e=>getComputedStyle(e.firstElementChild).backgroundColor)).size===8`,
+					`new Set([...document.querySelectorAll('[data-tuning-panel] button[data-tuning-color]')].map(e=>getComputedStyle(e.firstElementChild).backgroundColor)).size===32`,
 				),
 			);
 			assert.equal((await b.box(RAIL)).width, railWidth);
@@ -644,10 +719,11 @@ test(
 			}, ctx);
 		try {
 			await language(page, "en");
-			await page.open(HOME);
-			await b.wait(shown(PLUGIN_LINK));
+			// Install before navigation. A page rollout can close a menu opened while the new bundle arrives.
 			await cp(join(import.meta.dirname, "fixture"), join(page.server.userRoot, "sample"), { recursive: true });
 			await page.server.apply(ctx);
+			await page.open(HOME);
+			await b.wait(shown(PLUGIN_LINK));
 			await commandMenu(page, "Sample");
 			await b.wait(shown(rowFor("Sample")));
 			await b.enter();
@@ -766,11 +842,49 @@ if (companions)
 		},
 	);
 
-// Exercise Pi's per-plugin reload on a copy, never on a developer's checkout.
+// A page may render the outgoing command hold again after Chord released its writable.
+test("Hot reload retires the old command provider without losing the live menu", { skip: BROWSER_SKIP }, async () => {
+	const dir = await mkdtemp(join(tmpdir(), "tuning-live-"));
+	try {
+		await cp(ROOT, dir, { recursive: true });
+		const page = await openPage(
+			{ plugins: [dir], as: owner, viewport: DESKTOP, ownServer: "Reload the running web facet" },
+			ctx,
+		);
+		const b = page.browser;
+		try {
+			await page.open("/-/plugin/edikabe.tuning?app=pi.chrome.plugins");
+			await b.wait(shown("[data-chrome-plugin-check-again]"));
+			await commandMenu(page, "Tuning");
+			await b.wait(shown(rowFor("Tuning")));
+			await b.escape();
+			await b.settled("[data-chrome-plugin-check-again]");
+			const web = join(dir, "src", "sidebar.tsx");
+			await writeFile(
+				web,
+				(await readFile(web, "utf8")).replace('data-tuning-sidebar=""', 'data-tuning-sidebar="new"'),
+			);
+			await b.click("[data-chrome-plugin-check-again]");
+			await b.wait(shown('[data-tuning-sidebar="new"]'));
+			await b.settled(PLUGIN_LINK);
+			await commandMenu(page, "Tuning");
+			await b.wait(shown(rowFor("Tuning")));
+			assert.equal(await b.evaluate(`document.querySelectorAll('${rowFor("Tuning")}').length`), 1);
+			assert.deepEqual(b.errors, []);
+			assert.deepEqual(page.server.errors, []);
+		} finally {
+			await page.close(ctx);
+		}
+	} finally {
+		await rm(dir, { recursive: true, force: true });
+	}
+});
+
+// Keep browser storage but close the old web facet during the upgrade: 0.4.0 cannot safely hot-reload itself.
 const previous = process.env.TUNING_PREVIOUS;
 if (previous)
 	test(
-		"Check again updates the previous version and preserves its sidebar opt-out in all apps",
+		"Upgrading preserves old folder choices and the sidebar opt-out in all apps",
 		{ skip: BROWSER_SKIP },
 		async () => {
 			const dir = await mkdtemp(join(tmpdir(), "tuning-upgrade-"));
@@ -786,6 +900,17 @@ if (previous)
 				const b = page.browser;
 				try {
 					await language(page, "fr");
+					const folder = await makeProject(page, "Before");
+					const version = async (path: string): Promise<string> =>
+						JSON.parse(await readFile(join(path, "plugin.json"), "utf8")).version;
+					const before = await version(dir);
+					const hasPanel = before !== "0.1.0";
+					if (hasPanel) {
+						await page.open(ME);
+						await b.wait(shown("[data-tuning-project]"));
+						await b.click('button[data-tuning-color="mint"]');
+						await b.click('[data-tuning-icon="🛠️"]');
+					}
 					await page.open(PLUGINS);
 					await b.wait(shown(`${SIDEBAR} ${RAIL}`));
 					await b.click(SETTINGS);
@@ -795,30 +920,29 @@ if (previous)
 					await b.click(LINK);
 					await b.click('a[href*="/plugin/edikabe.tuning"]');
 					await b.wait(shown("[data-chrome-plugin-check-again]"));
-					const version = async (path: string): Promise<string> =>
-						JSON.parse(await readFile(join(path, "plugin.json"), "utf8")).version;
-					assert.ok((await b.text("[data-chrome-plugin-facts]")).includes(await version(dir)));
+					assert.ok((await b.text("[data-chrome-plugin-facts]")).includes(before));
 					assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
+					await b.open("about:blank");
 					// A checkout replaces deleted root entry points too. Do not mix flat and src/ layouts.
 					for (const file of await readdir(dir)) {
 						if (/\.(tsx?|css)$/.test(file)) await rm(join(dir, file));
 					}
 					await cp(ROOT, dir, { recursive: true });
-					await b.click("[data-chrome-plugin-check-again]");
+					await page.server.apply(ctx);
+					await page.open("/-/plugin/edikabe.tuning?app=pi.chrome.plugins");
 					await b.wait(
 						`document.querySelector('[data-chrome-plugin-facts]')?.textContent.includes(${JSON.stringify(await version(ROOT))})`,
-					);
-					await b.wait(shown("[data-chrome-plugin-check-again]:enabled"));
-					assert.ok(await b.evaluate(`!document.querySelector('[data-chrome-plugin-check-refused]')`));
-					// The manifest changes before the page reloads its web facet. Its French description comes from that facet.
-					await b.wait(
-						`document.querySelector('[data-chrome-plugin-view]')?.innerText.includes('le menu de commandes')`,
 					);
 					await page.open(HOME);
 					await b.wait(shown("[data-home-view]"));
 					assert.equal((await b.box(MAIN)).x, 0);
 					await page.open(ME);
 					await b.wait(shown('[data-tuning-commands][aria-checked="true"]'));
+					await b.wait(shown("[data-tuning-category]"));
+					if (hasPanel) {
+						await b.wait(shown(`[data-coding-fold="${folder}"] [data-tuning-color="mint"]`));
+						await b.wait(shown('[data-tuning-icon="🛠️"][aria-pressed="true"]'));
+					}
 					await b.wait(shown(`${SETTING}[aria-checked="false"]`));
 					await b.click("[data-me-close]");
 					await b.settled(PLUGIN_LINK);

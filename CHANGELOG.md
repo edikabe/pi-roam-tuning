@@ -1,5 +1,12 @@
 # Tuning
 
+## [0.5.0]
+
+- Project folders: 31 colors, 32 tintable icons and 240 emoji. Browse 11 categories or search in English and French. Existing choices are preserved.
+- Avoid writing to a retired command menu during subsequent hot reloads.
+- Dossiers de projets : 31 couleurs, 32 icônes teintées et 240 emoji. Parcours 11 catégories ou cherche en français et en anglais. Tes choix actuels sont conservés.
+- Évite les écritures dans l’ancien menu de commandes lors des prochains rechargements à chaud.
+
 ## [0.4.0]
 
 - Owners can launch active personal plugins by name or ID in the native command menu, or browse **My plugins**. A separate per-device switch controls this feature.

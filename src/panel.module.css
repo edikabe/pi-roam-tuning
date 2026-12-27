@@ -60,11 +60,13 @@
 	color: var(--semantic-color-text-primary);
 }
 .panel button:focus-visible,
-.panel select:focus-visible {
+.panel select:focus-visible,
+.panel input:focus-visible {
 	outline: 2px solid var(--tuning-accent);
 	outline-offset: 2px;
 }
-.panel select {
+.panel select,
+.filters input {
 	font: inherit;
 	border: 1px solid var(--tuning-line);
 	border-radius: 0.55rem;
@@ -99,22 +101,48 @@
 	flex: 1;
 }
 .picker {
-	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 0.28rem;
 	min-width: 0;
 	border: 0;
 	padding: 0;
 	margin: 0;
 }
 .picker legend {
-	float: inline-start;
-	margin-inline-end: 0.45rem;
-	min-inline-size: 4rem;
+	max-width: 100%;
 	padding: 0;
+	margin-bottom: 0.35rem;
 	color: var(--tuning-muted);
 	font: var(--semantic-typography-ui-secondary);
+}
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	margin-bottom: 0.4rem;
+}
+.filters select {
+	flex: 1 1 9rem;
+}
+.filters input {
+	flex: 2 1 14rem;
+	cursor: text;
+}
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(2rem, 1fr));
+	gap: 0.22rem;
+	justify-items: center;
+}
+.icons {
+	overflow-y: auto;
+	max-height: 9.4rem;
+	padding: 0.25rem;
+	border: 1px solid var(--tuning-line);
+	border-radius: 0.6rem;
+	scroll-padding: 0.35rem;
+}
+.icons .choice:focus-visible {
+	outline-offset: -2px;
 }
 .choice {
 	display: inline-flex;
@@ -149,27 +177,20 @@
 	width: 1rem;
 	height: 1rem;
 }
-/* The same palette drives the picker and the actual rail. */
-:is(.choice, .glyph)[data-tuning-color="sky"] {
-	--tuning-tint: light-dark(#216cc7, #68adff);
+.lineIcon {
+	display: inline-flex;
+	width: 100%;
+	height: 100%;
+	color: var(--tuning-tint, inherit);
 }
-:is(.choice, .glyph)[data-tuning-color="mint"] {
-	--tuning-tint: light-dark(#11774a, #64d6a1);
+.lineIcon svg {
+	width: 100%;
+	height: 100%;
 }
-:is(.choice, .glyph)[data-tuning-color="sand"] {
-	--tuning-tint: light-dark(#a56506, #f2bd61);
-}
-:is(.choice, .glyph)[data-tuning-color="coral"] {
-	--tuning-tint: light-dark(#c54c36, #ff8976);
-}
-:is(.choice, .glyph)[data-tuning-color="rose"] {
-	--tuning-tint: light-dark(#c13878, #ff91c0);
-}
-:is(.choice, .glyph)[data-tuning-color="iris"] {
-	--tuning-tint: light-dark(#7841c6, #b59cff);
-}
-:is(.choice, .glyph)[data-tuning-color="teal"] {
-	--tuning-tint: light-dark(#007682, #41d0d5);
+.choice .lineIcon,
+.choice > svg {
+	width: 1.18rem;
+	height: 1.18rem;
 }
 .glyph {
 	display: inline-flex;
@@ -193,6 +214,9 @@
 .symbol {
 	line-height: 1;
 	font-size: 0.95rem;
+}
+.choice .symbol {
+	font-size: 1.18rem;
 }
 .glyph:not([data-tuning-color="plain"]) .symbol {
 	border-radius: 0.35rem;

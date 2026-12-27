@@ -63,17 +63,21 @@ function CommandSetting() {
 	);
 }
 
-export function Panel({ piece }: PreferenceSectionProps) {
+export function Panel(props: PreferenceSectionProps) {
 	const { t } = useMessages(messages);
 	const apps = useRegistry(Apps);
+	if (apps?.byId.has(CodingApp)) return <CodingPreferences {...props} />;
+	return (
+		<div className={styles.panel}>
+			<CommandSetting />
+			<p data-tuning-no-coding="">{t("noCoding")}</p>
+		</div>
+	);
+}
+
+function CodingPreferences({ piece }: PreferenceSectionProps) {
+	const { t } = useMessages(messages);
 	const pi = useWorkspace(PI_WORKSPACE, ["info"]);
-	if (!apps?.byId.has(CodingApp))
-		return (
-			<div className={styles.panel}>
-				<CommandSetting />
-				<p data-tuning-no-coding="">{t("noCoding")}</p>
-			</div>
-		);
 	if (pi.kind === "loading") return <p>{t("loading")}</p>;
 	// A guest without a visible root can still tune the reading width. Do not query places or resources.
 	if (pi.kind !== "ready")

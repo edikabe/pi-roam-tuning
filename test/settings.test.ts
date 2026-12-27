@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkValue } from "@earendil-works/pi-roam/v1";
 import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { categories, colors, lineIcons, matchingSymbols, paletteMessages, symbols, tint } from "../src/palette.ts";
 import { type FolderStyle, folders, shortcuts, sidebar, updateFolder, width } from "../src/settings.ts";
 
 test("Editing or clearing a project leaves the other project untouched", () => {
@@ -36,4 +37,48 @@ test("Default shortcuts differ from empty; storage rejects more than eight or a 
 		[{ type: "app", id: "https://example.org" }],
 	])
 		assert.ok(checkValue(schema, val));
+});
+
+test("The extended palette keeps all old folder styles and only accepts known IDs", () => {
+	const schema = folders.stored?.schema;
+	assert.ok(schema);
+	assert.equal(folders.stored?.version, 1);
+	const workspace = ids.workspace("project");
+	for (const color of ["plain", "sky", "mint", "sand", "coral", "rose", "iris", "teal"]) {
+		for (const symbol of ["", "💻", "🛠️", "🧪", "🏠", "☁️", "🚀", "🎨", "🎮", "🖨️", "📦", "⭐"]) {
+			assert.equal(checkValue(schema, [{ workspace, color, symbol }]), undefined);
+		}
+	}
+	assert.equal(
+		checkValue(
+			schema,
+			symbols.map((symbol, i) => ({ workspace, color: colors[i % colors.length], symbol })),
+		),
+		undefined,
+	);
+	assert.ok(checkValue(schema, [{ workspace, color: "red", symbol: "<svg>" }]));
+	assert.ok(checkValue(schema, [{ workspace, color: "url(test)", symbol: "🪐" }]));
+	assert.equal(tint("url(test)")["--tuning-tint"], undefined);
+});
+test("Each swatch, line icon and emoji has a unique ID and two labels", () => {
+	assert.equal(colors.length, 32);
+	assert.equal(symbols.length, 273);
+	assert.equal(lineIcons.size, 32);
+	const keys = [...colors.slice(1), ...symbols.slice(1)];
+	assert.equal(new Set(keys).size, keys.length);
+	for (const catalog of paletteMessages.translations)
+		assert.deepEqual(Object.keys(catalog.messages).sort(), keys.slice().sort());
+	const tints = colors.slice(1).map((c) => tint(c)["--tuning-tint"]);
+	assert.equal(new Set(tints).size, tints.length);
+	for (const pair of tints) assert.match(pair ?? "", /^light-dark\(#[a-f0-9]{6}, #[a-f0-9]{6}\)$/);
+});
+test("Icon filters match both languages, emoji and accents within their category", () => {
+	assert.equal(categories.length, 11);
+	assert.deepEqual(matchingSymbols("all", ""), symbols.slice(1));
+	assert.deepEqual(matchingSymbols("animals", "RenArd"), ["🦊"]);
+	assert.deepEqual(matchingSymbols("animals", "fox"), ["🦊"]);
+	assert.deepEqual(matchingSymbols("nature", "planete"), ["🪐"]);
+	assert.deepEqual(matchingSymbols("tinted", "reseau neuronal"), ["line-neurology"]);
+	assert.deepEqual(matchingSymbols("all", "🧑‍💻"), ["🧑‍💻"]);
+	assert.deepEqual(matchingSymbols("travel", "fox"), []);
 });

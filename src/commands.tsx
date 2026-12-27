@@ -1,4 +1,4 @@
-import { PI_WORKSPACE, type Writable } from "@earendil-works/pi-roam/v1";
+import { isChordError, PI_WORKSPACE, type Writable } from "@earendil-works/pi-roam/v1";
 import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import { ControlPlugins } from "@earendil-works/pi-roam/v1/control";
 import { rankLabel } from "@earendil-works/pi-roam/v1/mentions";
@@ -81,7 +81,12 @@ function usePlugins() {
 export function PluginCommands({ declarations }: { declarations: Writable<readonly Command[]> }) {
 	const plugins = usePlugins();
 	useLayoutEffect(() => {
-		declarations.set(plugins.length ? [browse, ...plugins.map((p) => p.command)] : []);
+		try {
+			declarations.set(plugins.length ? [browse, ...plugins.map((p) => p.command)] : []);
+		} catch (error) {
+			// Hot reload can retire the old writable before React unmounts its hold. The new one owns the menu.
+			if (!isChordError(error, "released") || error.reason !== "ended") throw error;
+		}
 	}, [declarations, plugins]);
 	useCommand(browse, plugins.length ? () => ({ page: <Picker /> }) : undefined);
 	return plugins.length ? <Handlers plugins={plugins} /> : null;

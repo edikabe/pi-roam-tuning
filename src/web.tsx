@@ -17,6 +17,7 @@ import { PluginCommands } from "./commands.tsx";
 import { DockSection } from "./dock.tsx";
 import { registerFolders } from "./folders.tsx";
 import { messages } from "./messages.ts";
+import { paletteMessages } from "./palette.ts";
 import { Panel, SidebarSetting } from "./panel.tsx";
 import { section, tuning } from "./plugin.ts";
 import { sidebar } from "./settings.ts";
@@ -55,14 +56,14 @@ function Tuning() {
 }
 
 export default defineFacet((host, self) => {
-	self.contribute(Translations, messages.translations);
+	self.contribute(Translations, [...messages.translations, ...paletteMessages.translations]);
 	self.contribute(PluginTexts, [
 		{
 			locale: "fr",
 			plugins: {
 				"edikabe.tuning": {
 					description:
-						"Personnalise la barre latérale, les dossiers de projets, la largeur des conversations, le menu de commandes et les raccourcis sur cet appareil.",
+						"Personnalise la barre latérale, les couleurs et icônes de projets, la largeur des conversations, le menu de commandes et les raccourcis sur cet appareil.",
 				},
 			},
 		},
