@@ -1,7 +1,8 @@
-import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
+import { contribute, defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import {
 	Apps,
+	type Command,
 	PiSettings,
 	PluginTexts,
 	pageHold,
@@ -10,7 +11,9 @@ import {
 	useRegistry,
 } from "@earendil-works/pi-roam/v1/web";
 import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
+import { Commands } from "@earendil-works/pi-roam/v1/web/kit";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
+import { PluginCommands } from "./commands.tsx";
 import { DockSection } from "./dock.tsx";
 import { registerFolders } from "./folders.tsx";
 import { messages } from "./messages.ts";
@@ -51,7 +54,7 @@ function Tuning() {
 	return on ? <AppSidebar /> : null;
 }
 
-export default defineFacet((_host, self) => {
+export default defineFacet((host, self) => {
 	self.contribute(Translations, messages.translations);
 	self.contribute(PluginTexts, [
 		{
@@ -59,7 +62,7 @@ export default defineFacet((_host, self) => {
 			plugins: {
 				"edikabe.tuning": {
 					description:
-						"Personnalise la barre latérale, les dossiers de projets, la largeur des conversations et les raccourcis sur cet appareil.",
+						"Personnalise la barre latérale, les dossiers de projets, la largeur des conversations, le menu de commandes et les raccourcis sur cet appareil.",
 				},
 			},
 		},
@@ -70,6 +73,12 @@ export default defineFacet((_host, self) => {
 	preferenceSection(self, { name: section, title: messages.message("title"), icon: TuningIcon, component: Panel });
 	registerFolders(self);
 	self.contribute(CodingRailSections, [{ slot: "body", part: tuning.id("dock"), order: 5, component: DockSection }]);
-	pageHold(self, Tuning);
-	pageHold(self, WidthMarker);
+	// Group the holds under one provider so Pi can key them by plugin and position.
+	contribute(host, tuning.id("page"), (live) => {
+		const declarations = live.writable<readonly Command[]>([]);
+		live.contribute(Commands, declarations);
+		pageHold(live, Tuning);
+		pageHold(live, WidthMarker);
+		pageHold(live, () => <PluginCommands declarations={declarations} />);
+	});
 });

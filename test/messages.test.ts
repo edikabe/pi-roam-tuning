@@ -11,8 +11,13 @@ test("English and French have matching keys and text signatures", () => {
 	);
 	const [en, fr] = catalogs.map((c) => c.messages);
 	assert.deepEqual(Object.keys(en).sort(), Object.keys(fr).sort());
-	for (const catalog of [en, fr])
-		for (const value of Object.values(catalog)) assert.ok(typeof value === "string" && value.trim());
+	for (const [key, value] of Object.entries(en)) {
+		const other = fr[key];
+		assert.equal(typeof value, typeof other, key);
+		if (typeof value === "function" && typeof other === "function") {
+			assert.equal(value.length, other.length, key);
+		} else assert.ok(typeof value === "string" && value.trim() && typeof other === "string" && other.trim(), key);
+	}
 });
 
 test("the switch follows language changes and defaults to English", () => {
@@ -21,8 +26,12 @@ test("the switch follows language changes and defaults to English", () => {
 	let current = language("en");
 	const t = messages.reading(() => current);
 	assert.equal(t("label"), "Keep the sidebar in all apps");
+	assert.equal(t("myPlugins"), "My plugins");
+	assert.equal(t("pluginLabel", "Bambu Lab"), "Bambu Lab");
 	current = language("fr-CA");
 	assert.match(t("label"), /barre latérale/);
+	assert.equal(t("myPlugins"), "Mes plugins");
+	assert.equal(t("pluginLabel", "Bambu Lab"), "Bambu Lab");
 	current = language("de");
 	assert.equal(t("label"), "Keep the sidebar in all apps");
 });

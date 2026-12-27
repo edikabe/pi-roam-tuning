@@ -3,6 +3,7 @@ import { CodingApp, Project } from "@earendil-works/pi-roam/v1/coding";
 import {
 	Apps,
 	DockToRightIcon,
+	KeyboardCommandKeyIcon,
 	RestartAltIcon,
 	RowList,
 	SwitchRow,
@@ -20,7 +21,7 @@ import { DockEditor } from "./dock.tsx";
 import { FolderEditor } from "./folders.tsx";
 import { messages } from "./messages.ts";
 import styles from "./panel.module.css";
-import { sidebar, useReset } from "./settings.ts";
+import { showCommands, sidebar, useReset } from "./settings.ts";
 
 import { WidthEditor } from "./width.tsx";
 
@@ -40,17 +41,46 @@ export function SidebarSetting({ global = false }: { global?: boolean }) {
 	);
 }
 
+function CommandSetting() {
+	const { t } = useMessages(messages);
+	const me = useMe();
+	const [on, set] = usePageSlot(showCommands);
+	if (me?.kind !== "person" || !me.owner) return null;
+	return (
+		<section>
+			<h3>{t("commandMenu")}</h3>
+			<RowList>
+				<SwitchRow
+					Icon={KeyboardCommandKeyIcon}
+					data={{ "data-tuning-commands": "" }}
+					checked={on}
+					onChange={set}
+					label={t("showCommands")}
+					description={t("commandHint")}
+				/>
+			</RowList>
+		</section>
+	);
+}
+
 export function Panel({ piece }: PreferenceSectionProps) {
 	const { t } = useMessages(messages);
 	const apps = useRegistry(Apps);
 	const pi = useWorkspace(PI_WORKSPACE, ["info"]);
-	if (!apps?.byId.has(CodingApp)) return <p data-tuning-no-coding="">{t("noCoding")}</p>;
+	if (!apps?.byId.has(CodingApp))
+		return (
+			<div className={styles.panel}>
+				<CommandSetting />
+				<p data-tuning-no-coding="">{t("noCoding")}</p>
+			</div>
+		);
 	if (pi.kind === "loading") return <p>{t("loading")}</p>;
 	// A guest without a visible root can still tune the reading width. Do not query places or resources.
 	if (pi.kind !== "ready")
 		return (
 			<div data-tuning-panel="" className={styles.panel}>
 				<p className={styles.hint}>{t("device")}</p>
+				<CommandSetting />
 				<WidthEditor />
 				<Restore />
 			</div>
@@ -98,6 +128,7 @@ function Preferences({ root, selected }: { root: WorkspaceId; selected?: string 
 				<FolderEditor projects={projects} selected={selected} status={places.kind} />
 			</section>
 			<WidthEditor />
+			<CommandSetting />
 			{selected !== "dock" ? <DockEditor sources={sources} /> : null}
 			<Restore />
 		</div>

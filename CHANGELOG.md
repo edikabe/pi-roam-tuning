@@ -1,5 +1,10 @@
 # Tuning
 
+## [0.4.0]
+
+- Owners can launch active personal plugins by name or ID in the native command menu, or browse **My plugins**. A separate per-device switch controls this feature.
+- Les propriétaires peuvent ouvrir leurs plugins personnels actifs par nom ou identifiant dans le menu de commandes natif, ou parcourir **Mes plugins**. Un réglage indépendant par appareil contrôle cette option.
+
 ## [0.3.0]
 
 - Desktop: keep the sidebar across apps and standalone views, not just Plugins. The existing switch, width and manual collapse choice are preserved.

@@ -19,6 +19,7 @@ function toggle(name: string) {
 }
 // Keep the original 0.1.0 slot intact, including a previous opt-out.
 export const sidebar = toggle("plugins-sidebar");
+export const showCommands = toggle("plugin-commands");
 export const showColors = toggle("folder-colors");
 // Do not introduce a new bar for other people unless they opt in themselves.
 const showDock = tuning.pageSlot<boolean | null>("show-dock", {
@@ -62,6 +63,7 @@ export function useReset() {
 	const host = useHost();
 	return () => {
 		slotOf(host, sidebar).remove();
+		slotOf(host, showCommands).remove();
 		slotOf(host, showColors).remove();
 		slotOf(host, showDock).remove();
 		slotOf(host, width).remove();

@@ -22,10 +22,15 @@ import {
 	testModelProvider,
 } from "@earendil-works/pi-roam/v1/testing";
 
+import { Sample } from "./fixture/contract.ts";
+
 // Test the folder source like production: contracts belong to the host, not the plugin's dev dependencies.
 let ROOT: string;
 const plugins = [TEST_MODEL_PROVIDER];
-const sourceOnly = (path: string) => ![".git", "node_modules", "test"].includes(basename(path));
+// Tuning has no npm runtime dependencies. Stage only the plugin; a development manifest change
+// would require a full npm install and global Apply instead of a targeted Check again.
+const sourceOnly = (path: string) =>
+	![".git", "node_modules", "test", "package.json", "package-lock.json"].includes(basename(path));
 before(async () => {
 	ROOT = await mkdtemp(join(tmpdir(), "tuning-page-"));
 	await cp(join(import.meta.dirname, ".."), ROOT, {
@@ -258,11 +263,14 @@ test("non-owner gets no sidebar on a direct Plugins URL", { skip: BROWSER_SKIP }
 		await page.open(HOME);
 		await page.browser.wait(shown("[data-home-view]"));
 		assert.ok(await page.browser.evaluate(`!document.querySelector('${SIDEBAR},${RAIL}')`));
+		await commandMenu(page, "");
+		assert.ok(await page.browser.evaluate(`!document.querySelector('[data-command-more^="edikabe.tuning."]')`));
+		await page.browser.escape();
 		await page.open(ME);
 		await page.browser.wait(shown(PANEL_READY));
 		assert.ok(
 			await page.browser.evaluate(
-				`!document.querySelector('${SETTING}, ${PLUGIN_LINK}, option[value="app:pi.chrome.plugins"]')`,
+				`!document.querySelector('${SETTING}, [data-tuning-commands], ${PLUGIN_LINK}, option[value="app:pi.chrome.plugins"]')`,
 			),
 		);
 		assert.deepEqual(page.browser.errors, []);
@@ -516,6 +524,7 @@ test(
 			await b.click('[data-width-option="compact"]');
 			await b.click(SETTING);
 			await b.click("[data-tuning-show-dock]");
+			await b.click("[data-tuning-commands]");
 			await b.click("[data-tuning-reset]");
 			await language(page, "fr");
 			await b.wait(`document.querySelector('[data-tuning-confirm]')?.textContent==='Réinitialiser'`);
@@ -532,10 +541,156 @@ test(
 			await b.wait(shown(PLUGIN_LINK));
 			await b.reload();
 			await b.wait(shown('[data-width-option="normal"][aria-pressed="true"]'));
+			await b.wait(shown('[data-tuning-commands][aria-checked="true"]'));
 			await b.wait(shown(`[data-coding-fold="${folder}"] [data-tuning-color="plain"]`));
 			await b.click("[data-me-close]");
 			await b.click(PLUGIN_LINK);
 			await b.wait(shown(`${SIDEBAR} ${RAIL}`));
+			assert.deepEqual(b.errors, []);
+			assert.deepEqual(page.server.errors, []);
+		} finally {
+			await page.close(ctx);
+		}
+	},
+);
+
+const FIELD = "[data-command-menu] input";
+const rowFor = (title: string) => `[data-command-row="${title}"]`;
+async function commandMenu(page: OpenedPage, query: string) {
+	const b = page.browser;
+	const modifiers = (await b.evaluate<boolean>(`/^Mac/.test(navigator.platform)`)) ? 4 : 2;
+	for (const type of ["keyDown", "keyUp"])
+		await b.call("Input.dispatchKeyEvent", { type, modifiers, code: "KeyK", key: "k", windowsVirtualKeyCode: 75 });
+	await b.wait(shown(FIELD));
+	await b.settled(FIELD);
+	if (query) await b.type(FIELD, query);
+}
+
+test(
+	"Command menu lists active personal plugins once and respects the per-device switch",
+	{ skip: BROWSER_SKIP },
+	async () => {
+		const page = await openPage({ plugins, as: owner, viewport: DESKTOP }, ctx);
+		const b = page.browser;
+		try {
+			await language(page, "en");
+			await page.open(HOME);
+			await b.wait(shown(PLUGIN_LINK));
+			await commandMenu(page, "My plugins");
+			await b.wait(shown(rowFor("My plugins")));
+			await b.wait(`!!document.querySelector('[data-command-more="edikabe.tuning.my-plugins"]')`);
+			await b.enter();
+			await b.wait(shown(rowFor("Tuning")));
+			assert.equal(await b.evaluate(`document.querySelectorAll('${rowFor("Tuning")}').length`), 1);
+			assert.ok(await b.evaluate(`!document.querySelector('${rowFor("Coding")}')`));
+			await b.type(FIELD, "edikabe.tuning");
+			await b.wait(`document.querySelectorAll('[data-command-row]').length===1`);
+			await b.enter();
+			await b.wait(shown(PANEL_READY));
+			await language(page, "fr");
+			await b.wait(`document.querySelector('${PANEL_READY}').textContent.includes('Afficher mes plugins')`);
+			await b.click("[data-me-close]");
+			await commandMenu(page, "mes plugins");
+			await b.wait(shown(rowFor("Mes plugins")));
+			await b.escape();
+			await b.wait(`!document.querySelector('${FIELD}')`);
+			await commandMenu(page, "Tuning");
+			await b.wait(shown(rowFor("Tuning")));
+			await b.enter();
+			await b.wait(shown(PANEL_READY));
+			await b.click("[data-tuning-commands]");
+			await b.click("[data-me-close]");
+			await commandMenu(page, "");
+			assert.ok(await b.evaluate(`!document.querySelector('[data-command-more^="edikabe.tuning."]')`));
+			await b.escape();
+			await b.reload();
+			await b.wait(shown(PLUGIN_LINK));
+			await commandMenu(page, "");
+			assert.ok(await b.evaluate(`!document.querySelector('[data-command-more^="edikabe.tuning."]')`));
+			assert.deepEqual(b.errors, []);
+			assert.deepEqual(page.server.errors, []);
+		} finally {
+			await page.close(ctx);
+		}
+	},
+);
+
+test(
+	"Command menu opens a single resource, offers a choice, and follows translations and plugin removal",
+	{ skip: BROWSER_SKIP },
+	async () => {
+		const page = await openPage(
+			{
+				plugins: [ROOT],
+				as: owner,
+				viewport: DESKTOP,
+				ownServer: "Switch off the sample plugin on this server only",
+			},
+			ctx,
+		);
+		const b = page.browser;
+		const create = (name: string) =>
+			page.server.host.root(async (root) => {
+				const things = await root.get(Things, {});
+				const workspace = await things.pi({}, root);
+				return (
+					await makeThing(
+						things,
+						Sample,
+						{ workspace, name, input: {}, by: { kind: "person", person: page.as.person } },
+						root,
+					)
+				).thing;
+			}, ctx);
+		try {
+			await language(page, "en");
+			await page.open(HOME);
+			await b.wait(shown(PLUGIN_LINK));
+			await cp(join(import.meta.dirname, "fixture"), join(page.server.userRoot, "sample"), { recursive: true });
+			await page.server.apply(ctx);
+			await commandMenu(page, "Sample");
+			await b.wait(shown(rowFor("Sample")));
+			await b.enter();
+			await b.wait(shown("[data-chrome-plugin-view]"));
+			assert.match(await b.evaluate<string>("location.pathname"), /plugin\/edikabe.sample/);
+			await create("Alpha");
+			await commandMenu(page, "Sample");
+			await b.wait(shown(rowFor("Sample")));
+			await b.enter();
+			await b.wait(shown("[data-sample]"));
+			const beta = await create("Beta");
+			await commandMenu(page, "Sample");
+			await b.wait(shown(rowFor("Sample")));
+			await language(page, "fr");
+			await b.wait(shown(rowFor("Exemple")));
+			assert.ok(await b.evaluate(`!document.querySelector('${rowFor("Sample")}')`));
+			await b.enter();
+			await b.wait(shown(rowFor("Beta")));
+			await b.wait(shown(rowFor("Alpha")));
+			await b.type(FIELD, "Beta");
+			await b.wait(`!document.querySelector('${rowFor("Alpha")}')`);
+			await b.enter();
+			await b.wait(`location.href.includes('${beta}')`);
+			await b.wait(shown("[data-sample]"));
+			await page.open("/-/plugin/edikabe.sample?app=pi.chrome.plugins");
+			await b.wait(shown("[data-chrome-plugin-switch]"));
+			await b.click("[data-chrome-plugin-switch]");
+			await b.wait(
+				shown('[data-chrome-plugin-switch][aria-checked="false"]:not(:disabled):not([aria-disabled="true"])'),
+			);
+			await commandMenu(page, "");
+			await b.wait(shown(rowFor("Tuning")));
+			await b.wait(`!document.querySelector('${rowFor("Exemple")}, ${rowFor("Sample")}')`);
+			await b.escape();
+			await b.wait(`!document.querySelector('${FIELD}')`);
+			await b.click("[data-chrome-plugin-switch]");
+			await b.wait(
+				shown('[data-chrome-plugin-switch][aria-checked="true"]:not(:disabled):not([aria-disabled="true"])'),
+			);
+			await b.wait(`document.querySelector('[data-chrome-plugin-view]').textContent.includes('Exemple')`);
+			await commandMenu(page, "Sample");
+			await b.wait(shown(rowFor("Exemple")));
+			assert.equal(await b.evaluate(`document.querySelectorAll('${rowFor("Exemple")}').length`), 1);
 			assert.deepEqual(b.errors, []);
 			assert.deepEqual(page.server.errors, []);
 		} finally {
@@ -562,6 +717,7 @@ if (companions)
 			const b = page.browser;
 			try {
 				const session = await makeSession(page);
+				await language(page, "fr");
 				await page.open(`/at/w/${session}?app=pi.coding.app`);
 				const tasks = '[data-tuning-link="edikabe.tasks.app"]';
 				const agents = '[data-tuning-link="edikabe.agents-activity.app"]';
@@ -570,7 +726,9 @@ if (companions)
 					await b.evaluate<string>(`document.querySelector('${tasks}').href`),
 					/~side\/edikabe.tasks.pane/,
 				);
-				await b.click(tasks);
+				await commandMenu(page, "Tasks");
+				await b.wait(shown(rowFor("Tasks")));
+				await b.enter();
 				await b.wait(shown('[data-tasks-pane] [data-tasks="ready"]'));
 				await b.click(agents);
 				await b.wait(shown('[data-agents="pane"]'));
@@ -582,7 +740,9 @@ if (companions)
 				const side = await checkSidebar(page);
 				assert.equal((await b.box("[data-tasks-app]")).x, side.width);
 				if (process.env.TUNING_TASKS) await b.screenshot(process.env.TUNING_TASKS);
-				await b.click(agents);
+				await commandMenu(page, "edikabe.agents-activity");
+				await b.wait(shown(rowFor("Activité des agents")));
+				await b.enter();
 				await b.wait(shown('[data-agents="app"]'));
 				assert.deepEqual(await checkSidebar(page), side);
 				// This app centers a capped column. The sidebar must not displace its center within main.
@@ -625,6 +785,7 @@ if (previous)
 				);
 				const b = page.browser;
 				try {
+					await language(page, "fr");
 					await page.open(PLUGINS);
 					await b.wait(shown(`${SIDEBAR} ${RAIL}`));
 					await b.click(SETTINGS);
@@ -643,11 +804,24 @@ if (previous)
 					await b.wait(
 						`document.querySelector('[data-chrome-plugin-facts]')?.textContent.includes(${JSON.stringify(await version(ROOT))})`,
 					);
+					await b.wait(shown("[data-chrome-plugin-check-again]:enabled"));
+					assert.ok(await b.evaluate(`!document.querySelector('[data-chrome-plugin-check-refused]')`));
+					// The manifest changes before the page reloads its web facet. Its French description comes from that facet.
+					await b.wait(
+						`document.querySelector('[data-chrome-plugin-view]')?.innerText.includes('le menu de commandes')`,
+					);
 					await page.open(HOME);
 					await b.wait(shown("[data-home-view]"));
 					assert.equal((await b.box(MAIN)).x, 0);
 					await page.open(ME);
+					await b.wait(shown('[data-tuning-commands][aria-checked="true"]'));
 					await b.wait(shown(`${SETTING}[aria-checked="false"]`));
+					await b.click("[data-me-close]");
+					await b.settled(PLUGIN_LINK);
+					await commandMenu(page, "Tuning");
+					await b.wait(shown(rowFor("Tuning")));
+					await b.enter();
+					await b.wait(shown(PANEL_READY));
 					await b.click("[data-me-close]");
 					await b.click(PLUGIN_LINK);
 					await b.wait(shown(LIST));

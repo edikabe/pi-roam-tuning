@@ -1,8 +1,8 @@
 {
 	"name": "edikabe.tuning",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"title": "Tuning",
 	"icon": "dock_to_right",
-	"description": "Personalize the sidebar, project folders, conversation width and shortcuts on this device.",
+	"description": "Personalize the sidebar, project folders, conversation width, command menu and shortcuts on this device.",
 	"requires": ["pi.chrome"]
 }

@@ -1,34 +1,27 @@
 import { PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import {
-	Apps,
 	AppsIcon,
 	ArrowDownwardIcon,
 	ArrowUpwardIcon,
 	CloseIcon,
-	homePath,
 	RowList,
 	SettingsIcon,
 	SwitchRow,
 	useKindIcon,
-	useLinkHref,
 	useLinks,
-	useMe,
 	useMessages,
-	useMessageText,
 	useNames,
 	useNarrowViewport,
 	usePageSlot,
-	usePageView,
 	useRegistry,
 	useTargetNames,
 	useThings,
 } from "@earendil-works/pi-roam/v1/web";
-import { MeModalRoute, PluginsApp } from "@earendil-works/pi-roam/v1/web/chrome";
+import { MeModalRoute } from "@earendil-works/pi-roam/v1/web/chrome";
 import { ThingPages, useModalRouteHref } from "@earendil-works/pi-roam/v1/web/kit";
-import { SessionParts } from "@earendil-works/pi-roam/v1/web/transcript";
 import { type ComponentType, useState } from "react";
+import { suggested, useAppShortcuts } from "./apps.ts";
 import styles from "./dock.module.css";
 import { messages } from "./messages.ts";
 import panel from "./panel.module.css";
@@ -36,49 +29,17 @@ import type { Place } from "./panel.tsx";
 import { section } from "./plugin.ts";
 import { limit, type Pin, shortcuts, useDockToggle } from "./settings.ts";
 
-// Only these apps also expose a session pane without parameters. The pane must still be registered.
-const panes = new Map([
-	["edikabe.tasks.app", "edikabe.tasks.pane"],
-	["edikabe.agents-activity.app", "edikabe.agents-activity.pane"],
-]);
-const suggested = [...panes.keys(), PluginsApp];
 const keyOf = (pin: Pin) => `${pin.type}:${pin.id}`;
 type Entry = { pin: Pin; title: string; Icon: ComponentType; href: string };
 
 // Stored values are IDs, never URLs, titles, permissions or plugin components. Resolve them live.
 function useDock() {
-	const me = useMe();
-	const apps = useRegistry(Apps);
+	const available = useAppShortcuts();
 	const pages = useRegistry(ThingPages);
-	const parts = useRegistry(SessionParts);
-	const page = usePageView();
-	const text = useMessageText();
-	const href = useLinkHref();
 	const links = useLinks();
 	const names = useNames();
 	const icon = useKindIcon();
 	const [saved, save] = usePageSlot(shortcuts);
-	const inSession =
-		page.kind === "app" &&
-		page.app.id === CodingApp &&
-		page.path.at(-1)?.kind === SessionWorkspace.name &&
-		page.focus?.kind === "workspace"
-			? page.focus
-			: undefined;
-	const available: Entry[] = [];
-	for (const { value: app } of apps?.byId.values() ?? []) {
-		if (app.id === PluginsApp ? me?.kind !== "person" || !me.owner : !app.listed) continue;
-		const part = panes.get(app.id);
-		const side = inSession && part && parts?.some((p) => p.slot === "side" && p.part === part);
-		available.push({
-			pin: { type: "app", id: app.id },
-			title: text(app.title),
-			Icon: app.icon,
-			href: side
-				? links.href(inSession, { kind: "app", app: CodingApp, piece: ["~side", part] })
-				: href(homePath([], app.id)),
-		});
-	}
 	const pins = saved ?? suggested.flatMap((id) => available.filter((a) => a.pin.id === id).map((a) => a.pin));
 	const targets = useTargetNames({ things: pins.flatMap((p) => (p.type === "thing" ? [p.id] : [])) });
 	function resolve(pin: Pin): Entry | undefined {
