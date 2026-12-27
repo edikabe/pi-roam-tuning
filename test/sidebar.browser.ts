@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
+import { cp, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { after, before, test } from "node:test";
@@ -799,6 +799,10 @@ if (previous)
 						JSON.parse(await readFile(join(path, "plugin.json"), "utf8")).version;
 					assert.ok((await b.text("[data-chrome-plugin-facts]")).includes(await version(dir)));
 					assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
+					// A checkout replaces deleted root entry points too. Do not mix flat and src/ layouts.
+					for (const file of await readdir(dir)) {
+						if (/\.(tsx?|css)$/.test(file)) await rm(join(dir, file));
+					}
 					await cp(ROOT, dir, { recursive: true });
 					await b.click("[data-chrome-plugin-check-again]");
 					await b.wait(

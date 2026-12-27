@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkValue } from "@earendil-works/pi-roam/v1";
 import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { type FolderStyle, folders, shortcuts, sidebar, updateFolder, width } from "../settings.ts";
+import { type FolderStyle, folders, shortcuts, sidebar, updateFolder, width } from "../src/settings.ts";
 
 test("Editing or clearing a project leaves the other project untouched", () => {
 	const home: FolderStyle = { workspace: ids.workspace("home"), color: "sky", symbol: "🏠" };

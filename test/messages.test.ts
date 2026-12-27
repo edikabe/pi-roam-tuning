@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createLanguage } from "@earendil-works/pi-roam/v1";
-import { messages } from "../messages.ts";
+import { messages } from "../src/messages.ts";
 
 test("English and French have matching keys and text signatures", () => {
 	const catalogs = messages.translations;
