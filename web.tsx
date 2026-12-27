@@ -17,7 +17,7 @@ import { messages } from "./messages.ts";
 import { Panel, SidebarSetting } from "./panel.tsx";
 import { section, tuning } from "./plugin.ts";
 import { sidebar } from "./settings.ts";
-import { PluginsSidebar } from "./sidebar.tsx";
+import { AppSidebar } from "./sidebar.tsx";
 import { WidthMarker } from "./width.tsx";
 
 function TuningIcon() {
@@ -48,7 +48,7 @@ function GlobalShortcut() {
 
 function Tuning() {
 	const [on] = usePageSlot(sidebar);
-	return on ? <PluginsSidebar /> : null;
+	return on ? <AppSidebar /> : null;
 }
 
 export default defineFacet((_host, self) => {

@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
-import { cp, mkdtemp, rm } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { after, before, test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx, Workspace } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
-import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
+import { DocumentKind, DocumentView } from "@earendil-works/pi-roam/v1/markdown-documents";
 import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
 import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
@@ -74,6 +74,73 @@ async function language(page: OpenedPage, value: string) {
 		ctx,
 	);
 }
+
+const HOME = "/?app=pi.home.app";
+const MAIN = '[data-frame] > main[data-command-scope="main"]';
+async function checkSidebar(page: OpenedPage) {
+	const b = page.browser;
+	await b.wait(shown(`${SIDEBAR} ${RAIL}`));
+	const side = await b.box(RAIL);
+	const main = await b.box(MAIN);
+	assert.equal(side.x, 0);
+	assert.equal(main.x, side.width);
+	assert.equal(side.height, main.height);
+	assert.equal(side.y, main.y);
+	assert.equal(main.x + main.width, await b.evaluate("innerWidth"));
+	assert.equal(await b.evaluate(`document.querySelectorAll('${RAIL}').length`), 1);
+	assert.ok(
+		await b.evaluate(`!document.querySelector('${SIDEBAR} [data-composer], ${SIDEBAR} [data-coding-session]')`),
+	);
+	return side;
+}
+
+test(
+	"Home keeps one sidebar across apps; changing the option restores the native layout immediately",
+	{ skip: BROWSER_SKIP },
+	async () => {
+		const page = await openPage({ plugins, as: owner, viewport: DESKTOP }, ctx);
+		const b = page.browser;
+		try {
+			const session = await makeSession(page);
+			await page.open(HOME);
+			await b.wait(shown("[data-home-view]"));
+			const initial = await checkSidebar(page);
+			assert.equal((await b.box("[data-home-view]")).x, initial.width);
+			await b.drag("[data-coding-splitter]", 350, 240);
+			const resized = await checkSidebar(page);
+			assert.ok(resized.width > initial.width);
+			await b.evaluate(`window.testRail=document.querySelector('${RAIL}');true`);
+			await b.click(PLUGIN_LINK);
+			await b.wait(shown(LIST));
+			assert.deepEqual(await checkSidebar(page), resized);
+			assert.equal(await b.evaluate(`window.testRail===document.querySelector('${RAIL}')`), true);
+			await b.back();
+			await b.wait(shown("[data-home-view]"));
+			await b.click(MANAGE);
+			await b.click(SETTING);
+			await b.wait(`!document.querySelector('${SIDEBAR}')`);
+			assert.equal((await b.box(MAIN)).x, 0);
+			await b.reload();
+			await b.wait(shown(`${SETTING}[aria-checked="false"]`));
+			assert.equal((await b.box(MAIN)).x, 0);
+			await b.click(SETTING);
+			await b.click("[data-me-close]");
+			assert.deepEqual(await checkSidebar(page), resized);
+			await b.size(PHONE);
+			await b.wait(`!document.querySelector('${SIDEBAR}')`);
+			assert.equal((await b.box(MAIN)).x, 0);
+			await b.size(DESKTOP);
+			await b.click(`[data-coding-row="${session}"]`);
+			await b.wait(shown(`[data-coding-session="${session}"]`));
+			assert.equal(await b.evaluate(`document.querySelectorAll('${RAIL}').length`), 1);
+			assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
+			assert.deepEqual(b.errors, []);
+			assert.deepEqual(page.server.errors, []);
+		} finally {
+			await page.close(ctx);
+		}
+	},
+);
 
 test(
 	"Plugins keeps the live desktop rail, its width, collapse state and session links",
@@ -188,6 +255,9 @@ test("non-owner gets no sidebar on a direct Plugins URL", { skip: BROWSER_SKIP }
 		await page.open(PLUGINS);
 		await page.browser.wait(`document.querySelector('[data-frame="app"] main')?.innerText.trim().length > 0`);
 		assert.ok(await page.browser.evaluate(`!document.querySelector('${SIDEBAR},${PANEL},${RAIL}')`));
+		await page.open(HOME);
+		await page.browser.wait(shown("[data-home-view]"));
+		assert.ok(await page.browser.evaluate(`!document.querySelector('${SIDEBAR},${RAIL}')`));
 		await page.open(ME);
 		await page.browser.wait(shown(PANEL_READY));
 		assert.ok(
@@ -221,6 +291,10 @@ test("Plugins still works without Coding", { skip: BROWSER_SKIP }, async () => {
 		await b.wait(shown("[data-chrome-plugin-view]"));
 		await page.open(`${PLUGINS}&modal=pi.chrome.me/tuning`);
 		await b.wait(shown("[data-tuning-no-coding]"));
+		await page.open(HOME);
+		await b.wait(shown("[data-home-view]"));
+		assert.equal((await b.box(MAIN)).x, 0);
+		assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
 		assert.deepEqual(b.errors, []);
 		assert.deepEqual(page.server.errors, []);
 	} finally {
@@ -355,6 +429,13 @@ test("Dock adds, reorders, opens and removes a resource, including in Plugins", 
 				)
 			).thing;
 		}, ctx);
+		await page.open(`/at/w/${folder}/t/${doc}?view=${DocumentView}`);
+		await b.wait(shown('[data-frame="target"] [data-markdown-documents-view]'));
+		await checkSidebar(page);
+		assert.match(await b.text("[data-markdown-documents-view]"), /First item/);
+		await page.open(`/at/w/${folder}/settings`);
+		await b.wait(shown('[data-frame="target"]'));
+		await checkSidebar(page);
 		const pin = `[data-tuning-pin="${doc}"]`;
 		const link = `[data-tuning-link="${doc}"]`;
 		await page.open("/?app=pi.coding.app");
@@ -498,6 +579,25 @@ if (companions)
 				if (process.env.TUNING_SHOT) await b.screenshot(process.env.TUNING_SHOT);
 				await b.click(tasks);
 				await b.wait(shown('[data-tasks-app] [data-tasks="ready"]'));
+				const side = await checkSidebar(page);
+				assert.equal((await b.box("[data-tasks-app]")).x, side.width);
+				if (process.env.TUNING_TASKS) await b.screenshot(process.env.TUNING_TASKS);
+				await b.click(agents);
+				await b.wait(shown('[data-agents="app"]'));
+				assert.deepEqual(await checkSidebar(page), side);
+				// This app centers a capped column. The sidebar must not displace its center within main.
+				const overview = await b.box('[data-agents="app"]');
+				const main = await b.box(MAIN);
+				assert.equal(overview.x + overview.width / 2, main.x + main.width / 2);
+				await b.click("[data-coding-rail-collapse]");
+				await b.wait(shown(`${RAIL}[data-collapsed]`));
+				await b.back();
+				await b.wait(shown("[data-tasks-app]"));
+				assert.ok((await checkSidebar(page)).width < 110);
+				await b.click("[data-coding-rail-collapse]");
+				await b.click(`[data-coding-row="${session}"]`);
+				await b.wait(shown(`[data-coding-session="${session}"]`));
+				assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
 				assert.deepEqual(b.errors, []);
 				assert.deepEqual(page.server.errors, []);
 			} finally {
@@ -509,45 +609,56 @@ if (companions)
 // Exercise Pi's per-plugin reload on a copy, never on a developer's checkout.
 const previous = process.env.TUNING_PREVIOUS;
 if (previous)
-	test("Check again updates 0.1.0 in place and preserves its sidebar opt-out", { skip: BROWSER_SKIP }, async () => {
-		const dir = await mkdtemp(join(tmpdir(), "tuning-upgrade-"));
-		try {
-			await cp(previous, dir, {
-				recursive: true,
-				filter: sourceOnly,
-			});
-			const page = await openPage(
-				{ plugins: [dir], as: owner, viewport: DESKTOP, ownServer: "Test a plugin upgrade only on this server" },
-				ctx,
-			);
-			const b = page.browser;
+	test(
+		"Check again updates the previous version and preserves its sidebar opt-out in all apps",
+		{ skip: BROWSER_SKIP },
+		async () => {
+			const dir = await mkdtemp(join(tmpdir(), "tuning-upgrade-"));
 			try {
-				await page.open(PLUGINS);
-				await b.wait(shown(`${SIDEBAR} ${RAIL}`));
-				await b.click(SETTINGS);
-				await b.wait(shown(SETTING));
-				await b.click(SETTING);
-				await b.wait(shown(`${SETTING}[aria-checked="false"]`));
-				await b.click(LINK);
-				await b.click('a[href*="/plugin/edikabe.tuning"]');
-				await b.wait(shown("[data-chrome-plugin-check-again]"));
-				assert.match(await b.text("[data-chrome-plugin-facts]"), /0\.1\.0/);
-				assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
-				await cp(ROOT, dir, { recursive: true });
-				await b.click("[data-chrome-plugin-check-again]");
-				await b.wait(`document.querySelector('[data-chrome-plugin-facts]')?.textContent.includes('0.2.0')`);
-				await page.open(ME);
-				await b.wait(shown(PANEL_READY));
-				await b.click("[data-me-close]");
-				await b.click(PLUGIN_LINK);
-				await b.wait(shown(LIST));
-				assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
-				assert.deepEqual(b.errors, []);
-				assert.deepEqual(page.server.errors, []);
+				await cp(previous, dir, {
+					recursive: true,
+					filter: sourceOnly,
+				});
+				const page = await openPage(
+					{ plugins: [dir], as: owner, viewport: DESKTOP, ownServer: "Test a plugin upgrade only on this server" },
+					ctx,
+				);
+				const b = page.browser;
+				try {
+					await page.open(PLUGINS);
+					await b.wait(shown(`${SIDEBAR} ${RAIL}`));
+					await b.click(SETTINGS);
+					await b.wait(shown(SETTING));
+					await b.click(SETTING);
+					await b.wait(shown(`${SETTING}[aria-checked="false"]`));
+					await b.click(LINK);
+					await b.click('a[href*="/plugin/edikabe.tuning"]');
+					await b.wait(shown("[data-chrome-plugin-check-again]"));
+					const version = async (path: string): Promise<string> =>
+						JSON.parse(await readFile(join(path, "plugin.json"), "utf8")).version;
+					assert.ok((await b.text("[data-chrome-plugin-facts]")).includes(await version(dir)));
+					assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
+					await cp(ROOT, dir, { recursive: true });
+					await b.click("[data-chrome-plugin-check-again]");
+					await b.wait(
+						`document.querySelector('[data-chrome-plugin-facts]')?.textContent.includes(${JSON.stringify(await version(ROOT))})`,
+					);
+					await page.open(HOME);
+					await b.wait(shown("[data-home-view]"));
+					assert.equal((await b.box(MAIN)).x, 0);
+					await page.open(ME);
+					await b.wait(shown(`${SETTING}[aria-checked="false"]`));
+					await b.click("[data-me-close]");
+					await b.click(PLUGIN_LINK);
+					await b.wait(shown(LIST));
+					assert.ok(await b.evaluate(`!document.querySelector('${SIDEBAR}')`));
+					assert.deepEqual(b.errors, []);
+					assert.deepEqual(page.server.errors, []);
+				} finally {
+					await page.close(ctx);
+				}
 			} finally {
-				await page.close(ctx);
+				await rm(dir, { recursive: true, force: true });
 			}
-		} finally {
-			await rm(dir, { recursive: true, force: true });
-		}
-	});
+		},
+	);

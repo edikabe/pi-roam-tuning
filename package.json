@@ -1,6 +1,6 @@
 {
 	"name": "@edikabe/tuning",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"author": "Edikabe",
 	"private": true,
 	"description": "Personalize the sidebar, project folders, conversation width and shortcuts on this device.",

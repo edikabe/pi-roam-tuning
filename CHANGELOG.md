@@ -1,5 +1,10 @@
 # Tuning
 
+## [0.3.0]
+
+- Desktop: keep the sidebar across apps and standalone views, not just Plugins. The existing switch, width and manual collapse choice are preserved.
+- Ordinateur : garde la barre latérale dans les applications et les vues autonomes, plus seulement dans Plugins. L’interrupteur existant, la largeur et la réduction manuelle sont conservés.
+
 ## [0.2.0]
 
 - Personal Tuning preferences with a confirmed reset. The original sidebar switch and existing choices are preserved.

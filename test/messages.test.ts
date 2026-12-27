@@ -20,9 +20,9 @@ test("the switch follows language changes and defaults to English", () => {
 		createLanguage(locale, { catalogs: new Map(), own: new Map(), locales: [] }, () => {});
 	let current = language("en");
 	const t = messages.reading(() => current);
-	assert.equal(t("label"), "Keep the sidebar in Plugins");
+	assert.equal(t("label"), "Keep the sidebar in all apps");
 	current = language("fr-CA");
 	assert.match(t("label"), /barre latérale/);
 	current = language("de");
-	assert.equal(t("label"), "Keep the sidebar in Plugins");
+	assert.equal(t("label"), "Keep the sidebar in all apps");
 });

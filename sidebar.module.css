@@ -1,28 +1,7 @@
-/* Only change the scroller while BOTH native views have the expected shape. */
+/* No change unless both the frame and the hosted Coding rail have their expected shape. */
 .dock {
 	display: none;
-}
-
-@media (width >= 48rem) {
-	[data-frame="app"]
-		> main:has(> .dock [data-coding-app="desktop"] > [data-coding-sidebar] ~ main):has(
-			> * > [data-chrome-plugins-app]
-		) {
-		flex-direction: row;
-		align-items: flex-start;
-		& > * > [data-chrome-plugins-app] {
-			flex: 1;
-			min-inline-size: 0;
-		}
-		& > .dock {
-			display: flex;
-			position: sticky;
-			inset-block-start: 0;
-			block-size: 100%;
-			flex: none;
-			order: -1;
-		}
-	}
+	min-block-size: 0;
 }
 
 .dock [data-coding-app="desktop"] > main {
@@ -32,4 +11,31 @@
 /* Coding normally spans the viewport; its 50% cap must not halve the rail itself. */
 .dock [data-coding-sidebar]:not([data-collapsed]) {
 	max-inline-size: 50vw;
+}
+
+@media screen and (width >= 48rem) {
+	:is([data-frame="app"][data-area="main"]:not([data-inset]), [data-frame="target"][data-area]):has(
+			> main[data-command-scope="main"]
+		):not(:has(> main [data-coding-sidebar])):has(
+			> .dock [data-coding-app="desktop"] > [data-coding-sidebar] ~ main
+		) {
+		/* Leave the native title bar across the window, and the original scroller, focus and
+		 * sizing of every app intact. For a full-page view the empty first row takes no space. */
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr);
+		& > header {
+			grid-area: 1 / 1 / 2 / -1;
+		}
+		& > main {
+			grid-area: 2 / 2;
+		}
+		& > .dock {
+			display: flex;
+			grid-area: 2 / 1;
+		}
+		&:is([data-area="page"], [data-bar="row"]) > .dock {
+			margin-block-start: var(--titlebar-area-y, 0px);
+		}
+	}
 }
