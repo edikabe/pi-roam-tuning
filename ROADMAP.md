@@ -79,6 +79,12 @@ The grouped layout is optional. Upgrading keeps the native tree and does not cha
 - [x] Exercise long threads, two screen widths and older v1 profiles. Store no message text.
 - [x] Validate the reading workflow manually.
 
+### Illustrated user guides
+
+- [x] Cover all eight sections in [English](docs/user-guide.md) and [French](docs/guide-utilisateur.md), from first use through permissions, device differences, sync and recovery.
+- [x] Show real desktop and phone layouts with fictional data, including the same conversation before and after customization.
+- [x] Verify both languages, the table of contents and companion plugin links. Complete manual review on iPad.
+
 ## Conversation reading — Next steps (version to be decided)
 
 - [ ] Collapse and reopen a question and its replies without hiding pending requests or errors.
@@ -102,7 +108,7 @@ See [GitHub Releases](https://github.com/edikabe/pi-roam-tuning/releases) for pu
 
 | Version | Highlights |
 | --- | --- |
-| v0.13.0 | Resume reading locally or with private sync. |
+| v0.13.0 | Resume reading locally or with private sync. Explore the illustrated English and French guides. |
 | v0.12.0 | Bookmark a question or answer, search saved excerpts in the title index and jump back to the exact message. |
 | v0.11.0 | Automatically open a terminal in an empty pane and arrange terminal tabs horizontally on desktop. |
 | v0.10.0 | Jump to questions from the conversation title, follow breadcrumbs, show timestamps and fold technical details. |

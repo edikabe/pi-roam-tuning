@@ -2,6 +2,7 @@
 	"extends": "@earendil-works/pi-roam/tsconfig.plugin.json",
 	"include": [
 		"src/**/*",
+		"scripts/*.ts",
 		"test/*.ts",
 		"test/fixture/*.ts",
 		"test/fixture/*.tsx",

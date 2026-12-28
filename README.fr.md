@@ -1,22 +1,16 @@
 # Tuning
 
-[English](README.md) · [Feuille de route (en anglais)](https://github.com/edikabe/pi-roam-tuning/blob/main/ROADMAP.md)
+[English](README.md) · [Autres plugins Pi Roam](https://edikabe.github.io/pi-roam-plugins/) · [Feuille de route (en anglais)](https://github.com/edikabe/pi-roam-tuning/blob/main/ROADMAP.md)
+
+Tuning personnalise l’apparence de Pi Roam, la lecture des discussions, la barre latérale et les raccourcis. Les réglages sont personnels.
+
+[Guide utilisateur illustré](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/guide-utilisateur.md) · Aussi disponible en bas de la fiche du plugin, sous **Guide utilisateur**.
 
 Ouvre **ton nom → Vos préférences → Tuning**. Utilise les onglets ou le menu des rubriques sur petit écran. Tes réglages restent dans ce navigateur tant que tu n’as pas activé la synchronisation pour ton compte Pi.
 
+**Accès direct** · [Apparence](#apparence) · [Typographie](#typographie) · [Discussions](#discussions) · [Barre latérale](#barre-latérale) · [Raccourcis](#raccourcis) · [Tweaks](#tweaks) · [Assistant](#tuning-assistant) · [Synchro](#synchronisation-entre-appareils) · [Réinitialisation](#réinitialisation-et-mise-à-jour)
+
 [![Voir le panneau de réglages de Tuning : thème Lavande, couleurs d’accent et arrondi des coins.](docs/screenshots/settings-fr.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/settings-fr.png)
-
-## Synchronisation entre appareils
-
-1. Sur l’appareil que tu as déjà personnalisé, ouvre **Tuning → Synchro** dans **le même navigateur et le même profil**. Vérifie tes réglages avant de continuer. Si tu ne vois que les valeurs par défaut, vérifie l’adresse de Pi et le profil du navigateur. Un navigateur vierge ne peut pas lancer la synchronisation avec les valeurs par défaut.
-2. Choisis **Synchroniser depuis ce navigateur** et confirme avec **Enregistrer et synchroniser**. Ouvrir une page, mettre à jour Tuning ou consulter une proposition n’envoie jamais tes réglages locaux au serveur.
-3. Sur tes autres appareils, connecte-toi au **même compte sur le même serveur Pi**. Ils récupèrent automatiquement ton profil, sans deuxième import. Le panneau indique **Synchronisé avec ton compte Pi**.
-
-L’apparence, les polices, le style des dossiers et des espaces, la largeur des discussions, les réglages de lecture, les mises en évidence, la disposition de la barre latérale, les favoris, les références des marque-pages, les positions de lecture, les raccourcis et le menu de commandes se synchronisent dans les deux sens. L’affichage dépend toujours de la taille de l’écran et de tes droits. Les autorisations de l’Assistant restent propres à chaque navigateur. Les aperçus, sélections et décisions restent sur la page.
-
-Attends la fin d’un enregistrement avant de modifier les réglages sur un autre appareil. Pi enregistre le profil entier : deux modifications simultanées depuis des appareils différents peuvent s’écraser. Si Pi ne confirme pas l’enregistrement, vérifie tes réglages après reconnexion et réessaie.
-
-**Arrêter la synchronisation partout** demande confirmation. Cette action efface le profil du serveur et rétablit les anciens réglages de chaque navigateur, s’ils sont encore disponibles. Les changements effectués pendant la synchronisation ne sont **pas** recopiés dans le stockage local. La synchronisation ne conserve pas d’historique.
 
 ## Apparence
 
@@ -48,7 +42,7 @@ Lorsque Coding est activé, règle séparément la police et la taille des messa
 
 ### Lecture et navigation
 
-Dans **Tuning → Discussions → Lecture et navigation**, active **Sommaire des questions**, essaie le titre de la discussion d’exemple puis choisis **Appliquer les réglages de lecture**. L’affichage natif de Pi reste celui par défaut.
+Dans **Tuning → Discussions → Lecture et navigation**, active **Sommaire des questions**, essaie le titre de la discussion d’exemple puis choisis **Appliquer les réglages de lecture**. Pi conserve son affichage natif par défaut.
 
 Clique sur le titre de la discussion **⌄** pour ouvrir le sommaire. Tape quelques mots et sélectionne une question, ou appuie sur **Entrée** pour choisir le premier résultat. Le sommaire se ferme et Pi rejoint le message dans le fil complet, sans perdre ton brouillon. Appuie sur **Échap** ou clique ailleurs pour fermer le sommaire sans te déplacer. Le titre reste cliquable même si le fil d’Ariane est désactivé.
 
@@ -73,11 +67,17 @@ Tuning n’enregistre ni les extraits ni les recherches. Il utilise le fil natif
 ## Barre latérale
 
 - **Mettre en évidence la discussion active** : ajoute un trait et un fond teinté à sa ligne.
-- **Garder la barre latérale dans toutes les applications** (propriétaires, ordinateur) : passe de l’accueil à Tasks, à l’activité des agents, à Plugins, aux ressources autonomes ou aux réglages en gardant la barre de Coding à gauche. Tu peux la redimensionner, la réduire manuellement et revenir à une discussion. Coding mémorise sa largeur et son état réduit ou déployé. Désactiver l’option rétablit la disposition de chaque application sans masquer la barre native de Coding. L’ancien interrupteur de Plugins conserve ton choix et reste accessible dans **Réglages de Global → Ce Pi**.
+- **Garder la barre latérale dans toutes les applications** (propriétaires, ordinateur) : passe de l’accueil à [Tasks](https://github.com/edikabe/pi-roam-tasks/blob/main/README.fr.md), à [Activité des agents](https://github.com/edikabe/pi-roam-agents-activity/blob/main/README.fr.md), à Plugins, aux ressources autonomes ou aux réglages en gardant la barre de Coding à gauche. Tu peux la redimensionner, la réduire manuellement et revenir à une discussion. Coding mémorise sa largeur et son état réduit ou déployé. Désactiver l’option rétablit la disposition de chaque application sans masquer la barre native de Coding. L’ancien interrupteur de Plugins conserve ton choix et reste accessible dans **Réglages de Global → Ce Pi**.
 - **Dossiers de projets** : ouvre **… → Personnaliser le dossier…** sur un projet ou sélectionne-le dans Tuning.
-- **Espaces et sous-espaces** : si tu utilises le plugin facultatif Spaces (`edikabe.spaces`), ouvre **… → Personnaliser l’espace…**. Dans Tuning, repère la mention **Espace ·** suivie du chemin. **Réinitialiser le style de cet espace** rétablit l’icône d’origine sans modifier les sous-espaces.
+- **Espaces et sous-espaces** : si tu utilises le plugin facultatif [Spaces](#spaces) (`edikabe.spaces`), ouvre **… → Personnaliser l’espace…**. Dans Tuning, repère la mention **Espace ·** suivie du chemin. **Réinitialiser le style de cet espace** rétablit l’icône d’origine sans modifier les sous-espaces.
 
 La palette est la même pour les deux : 31 couleurs, 32 icônes teintables et 240 emoji. Parcours les 11 catégories ou cherche par nom en français ou en anglais, avec ou sans accents. Les flèches permettent de parcourir la grille ; Entrée ou Espace valide le choix. Tu peux teinter l’icône d’origine ou désactiver la personnalisation sans perdre tes choix. Ni les noms ni l’affichage des autres utilisateurs ne changent.
+
+### Spaces
+
+Le plugin facultatif **Spaces** regroupe des discussions sans créer de dossier sur le disque. Dans Coding, choisis **Créer → ⋯ → Espace**. Pour créer un sous-espace, utilise le menu d’ajout de l’espace parent.
+
+Spaces gère la structure ; Tuning personnalise seulement les couleurs et les icônes. Vérifie les accès et l’héritage avant de déplacer une discussion. [Personnaliser un espace](docs/guide-utilisateur.md#dossiers-et-espaces).
 
 ### Réduire ou développer une branche
 
@@ -85,7 +85,7 @@ Dans les deux dispositions, fais un clic droit sur un dossier, une discussion av
 
 ### Tout replier dans la barre latérale
 
-Dans Coding, ouvre **⌘K** (ou **Ctrl+K**) et choisis **Tout replier dans la barre latérale**. Tu peux aussi chercher « réduire tout ». Dans les deux dispositions, la commande replie les branches et sections ouvertes à l’écran, y compris les ressources imbriquées, les archives et les groupes de Pulse si tu l’utilises. Ta discussion et ton brouillon restent ouverts. Répéter la commande ne déplie rien.
+Dans Coding, ouvre **⌘K** (ou **Ctrl+K**) et choisis **Tout replier dans la barre latérale**. Tu peux aussi chercher « réduire tout ». Dans les deux dispositions, la commande replie les branches et sections ouvertes à l’écran, y compris les ressources imbriquées, les archives et les groupes de [Pulse](https://github.com/edikabe/pi-roam-pulse/blob/main/README.fr.md) si tu l’utilises. Ta discussion et ton brouillon restent ouverts. Répéter la commande ne déplie rien.
 
 Pour définir un raccourci, survole la commande et choisis **⋯ → Modifier les raccourcis… → +**, ou retrouve-la dans **Vos préférences → Raccourcis clavier → Tuning**. Pi gère ce raccourci (`edikabe.tuning.collapse-all`) ; aucune touche n’est attribuée par défaut. Les sections regroupées de Tuning respectent l’option **Mémoriser les sections ouvertes et repliées sur cet appareil**. Pi et Pulse gardent leur propre gestion des replis.
 
@@ -120,7 +120,7 @@ Sur écran tactile sans survol, le mode regroupé conserve les icônes des dossi
 - **Menu de commandes** (propriétaires) : appuie sur **⌘K** ou **Ctrl+K**. Recherche un plugin par nom, titre d’origine ou identifiant (par exemple `edikabe.tasks`), ou saisis **Mes plugins** pour parcourir la liste. Le dock n’est pas nécessaire. Désactive **Afficher mes plugins dans le menu de commandes** pour retirer ces commandes.
 - **Dock de raccourcis** (ordinateur) : clique sur l’engrenage au-dessus des dossiers, sélectionne une source (Global ou un projet) et ajoute une application ou une ressource disposant d’une vue. Tu peux réordonner ou retirer jusqu’à huit raccourcis. Une ressource indisponible disparaît du dock mais reste retirable dans Tuning. Une liste vidée reste vide. Désactiver le dock conserve la liste.
 
-Par défaut, le dock est activé uniquement pour les propriétaires, avec Tasks, l’activité des agents et Plugins si disponibles. Dans une discussion, Tasks et l’activité des agents s’ouvrent dans leurs panneaux latéraux s’ils sont disponibles ; ailleurs, les applications s’ouvrent en pleine page. Plugins est réservé aux propriétaires. Le dock, le réglage de largeur et la barre ajoutée sont inactifs sous 48 rem.
+Par défaut, le dock est activé uniquement pour les propriétaires, avec [Tasks](https://github.com/edikabe/pi-roam-tasks/blob/main/README.fr.md), [Activité des agents](https://github.com/edikabe/pi-roam-agents-activity/blob/main/README.fr.md) et Plugins si disponibles. Dans une discussion, Tasks et l’activité des agents s’ouvrent dans leurs panneaux latéraux s’ils sont disponibles ; ailleurs, les applications s’ouvrent en pleine page. Plugins est réservé aux propriétaires. Le dock, le réglage de largeur et la barre ajoutée sont inactifs sous 48 rem.
 
 Le menu suit les plugins personnels actifs, y compris les plugins installés, mais pas ceux fournis avec Pi. Tuning ouvre ses préférences. Les autres entrées ouvrent une application (avec les mêmes panneaux que le dock en discussion), une ressource visible dans l’espace actuel ou héritée d’un parent, ou un espace accessible pouvant en contenir d’autres. Si plusieurs destinations existent, le menu te laisse choisir. Sans destination, la fiche du plugin s’ouvre. Aucune ressource n’est créée.
 
@@ -138,11 +138,23 @@ Essaie dans une discussion : **« Propose-moi le thème Lagon, une discussion pl
 2. **Prévisualiser** essaie les changements cochés sans les enregistrer. Modifie la sélection en direct, choisis **Quitter l’aperçu** ou **Refuser**. Un seul aperçu peut être actif par page. Il s’arrête quand la carte quitte la page.
 3. **Appliquer** enregistre uniquement ta sélection. Si la synchronisation est active, appliquer et annuler mettent à jour tous tes appareils. **Annuler** reste disponible sur la carte jusqu’à sa fermeture ou la modification d’un des groupes de réglages concernés. Un rechargement recalcule la comparaison sans reprendre ta décision.
 
-Dans **Tuning → Assistant**, les propositions d’apparence, de typographie, de dossiers et d’espaces, de discussions et de barre latérale sont autorisées par défaut. Les raccourcis, le menu de commandes et les réinitialisations demandent une activation préalable. Une réinitialisation proposée détaille chaque changement, respecte ces limites et ne modifie jamais les autorisations de l’Assistant. Le regroupement, les favoris, les marque-pages et les positions de lecture se règlent manuellement, sans proposition de l’Assistant. La carte ne propose que les cibles et les réglages accessibles. Les restrictions liées au propriétaire et à la taille de l’écran restent valables.
+Dans **Tuning → Assistant**, les propositions d’apparence, de typographie, de dossiers et d’espaces, de discussions et de barre latérale sont autorisées par défaut. Les raccourcis, le menu de commandes et les réinitialisations demandent une activation préalable. Une réinitialisation proposée détaille chaque changement, respecte ces limites et ne modifie jamais les autorisations de l’Assistant. La lecture, le regroupement, les favoris, les marque-pages, les positions de lecture, le terminal et la synchronisation se règlent manuellement, sans proposition de l’Assistant. La carte ne propose que les cibles et les réglages accessibles. Les restrictions liées au propriétaire et à la taille de l’écran restent valables.
 
 **Discussion partagée :** tous ses lecteurs peuvent voir la proposition, y compris les identifiants fournis à l’outil. Pour une proposition sensible, utilise une discussion privée. Le navigateur de chaque lecteur calcule sa propre comparaison. Tuning ne transmet ni tes préférences actuelles, ni tes cases cochées, ni tes aperçus, ni tes décisions à l’agent ou aux autres lecteurs.
 
 Les réglages d’outils des agents de l’espace contrôlent `list_themes`, `list_colors`, `list_icons` et `propose` indépendamment de tes autorisations locales. Une proposition peut contenir jusqu’à dix dossiers et espaces au total (`folders`) ou huit raccourcis, dans la limite de 1 024 caractères JSON. Fractionne les demandes plus longues. La réponse de l’outil indique uniquement si la proposition est valide, pas ce que tu as choisi.
+
+## Synchronisation entre appareils
+
+1. Sur l’appareil que tu as déjà personnalisé, ouvre **Tuning → Synchro** dans **le même navigateur et le même profil**. Vérifie tes réglages avant de continuer. Si tu ne vois que les valeurs par défaut, vérifie l’adresse de Pi et le profil du navigateur. Un navigateur vierge ne peut pas lancer la synchronisation avec les valeurs par défaut.
+2. Choisis **Synchroniser depuis ce navigateur** et confirme avec **Enregistrer et synchroniser**. Ouvrir une page, mettre à jour Tuning ou consulter une proposition n’envoie jamais tes réglages locaux au serveur.
+3. Sur tes autres appareils, connecte-toi au **même compte sur le même serveur Pi**. Ils récupèrent automatiquement ton profil, sans deuxième import. Le panneau indique **Synchronisé avec ton compte Pi**.
+
+L’apparence, les polices, le style des dossiers et des espaces, la largeur des discussions, les réglages de lecture, les mises en évidence, la disposition de la barre latérale, les favoris, les références des marque-pages, les positions de lecture, les raccourcis et le menu de commandes se synchronisent dans les deux sens. L’affichage dépend toujours de la taille de l’écran et de tes droits. Les autorisations de l’Assistant restent propres à chaque navigateur. Les aperçus, sélections et décisions restent sur la page.
+
+Attends la fin d’un enregistrement avant de modifier les réglages sur un autre appareil. Pi enregistre le profil entier : deux modifications simultanées depuis des appareils différents peuvent s’écraser. Si Pi ne confirme pas l’enregistrement, vérifie tes réglages après reconnexion et réessaie.
+
+**Arrêter la synchronisation partout** demande confirmation. Cette action efface le profil du serveur et rétablit les anciens réglages de chaque navigateur, s’ils sont encore disponibles. Les changements effectués pendant la synchronisation ne sont **pas** recopiés dans le stockage local. La synchronisation ne conserve pas d’historique.
 
 ## Réinitialisation et mise à jour
 
@@ -159,5 +171,7 @@ L’apparence utilise les variables de style de Pi et des repères ciblés dans 
 ## Développement local
 
 Dans ce dossier, lance `npm ci --ignore-scripts`, `npm run check`, `npm test` et `npm run test:page`. Les tests du navigateur utilisent un Pi temporaire et Chrome ou Chromium (`CHROMIUM_BIN` si nécessaire). Pour tester les deux panneaux latéraux, tu peux définir `TUNING_COMPANIONS` sur un dossier contenant des copies de confiance des sources `tasks/` et `agents-activity/` sans dépendances de développement. Définis `TUNING_SPACES` sur une copie de confiance des sources de Spaces pour tester le vrai plugin à la place du plugin de test fourni. Définis `TUNING_PULSE` sur une copie de confiance des sources de Pulse pour tester ses lignes d’activité dans la barre regroupée. Définis `TUNING_PREVIOUS` sur une copie de confiance d’une version antérieure pour tester une mise à jour et l’activation de la synchronisation avec des réglages existants. Les copies de test excluent les fichiers npm de développement. Dans le dépôt local, si `package.json` change, lance `npm install --ignore-scripts` et utilise **Appliquer** après avoir vérifié la liste des plugins en attente. Pour installer le dossier local, ouvre **Plugins → Ajouter un plugin**.
+
+Pour renouveler les captures du parcours illustré, lance `PI_ROAM_BROWSER_TESTS=1 node --import @earendil-works/pi-roam/v1/testing/register --test scripts/screenshots.ts`. Le script utilise un Pi temporaire et des exemples fictifs en anglais et en français. Définis `TUNING_GUIDE` sur un dossier de prévisualisation pour vérifier les images avant de remplacer celles de `docs/screenshots/`. Les captures du panneau d’apparence et de la carte Assistant sont indépendantes.
 
 Edikabe · MIT

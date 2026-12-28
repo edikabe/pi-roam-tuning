@@ -1,22 +1,16 @@
 # Tuning
 
-[Français](README.fr.md) · [Roadmap](https://github.com/edikabe/pi-roam-tuning/blob/main/ROADMAP.md)
+[Français](README.fr.md) · [More Pi Roam plugins](https://edikabe.github.io/pi-roam-plugins/) · [Roadmap](https://github.com/edikabe/pi-roam-tuning/blob/main/ROADMAP.md)
+
+Tuning customizes Pi Roam’s appearance, conversation reading, sidebar and shortcuts. Settings are personal.
+
+[Illustrated user guide](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/user-guide.md) · Also available under **User guide** at the bottom of the plugin’s details page.
 
 Open **your name → Your preferences → Tuning**. Use the tabs or the section menu on a small screen. Your settings stay in this browser unless you start sync for your Pi account.
 
+**Jump to** · [Appearance](#appearance) · [Typography](#typography) · [Conversations](#conversations) · [Sidebar](#sidebar) · [Shortcuts](#shortcuts) · [Tweaks](#tweaks) · [Assistant](#tuning-assistant) · [Sync](#sync-across-devices) · [Reset](#reset-and-upgrade)
+
 [![View the Tuning settings panel: Lavender theme, accent colors and corner rounding.](docs/screenshots/settings-en.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/settings-en.png)
-
-## Sync across devices
-
-1. On the device you already customized, open **Tuning → Sync** in the **same browser and profile**. Check your settings before continuing. If you see only the defaults, check the Pi address and browser profile. A fresh browser cannot start sync with the defaults.
-2. Choose **Start sync from this browser** and confirm **Save and sync**. Opening a page, upgrading Tuning or viewing a suggestion never uploads local preferences.
-3. Sign in to the **same account on the same Pi server** on your other devices. They follow your profile automatically; no second import is needed. Look for **Synced with your Pi account**.
-
-Appearance, fonts, folder and space styles, conversation width, reading settings, highlights, sidebar layout, favorites, bookmark references, reading positions, shortcuts and the command menu sync in both directions. The layout still depends on screen size and access. Assistant permissions stay in each browser; previews, selections and decisions stay on the page.
-
-Wait for a save to finish before editing on another device. Pi saves the whole profile; simultaneous writes from two devices can overwrite one another. If a save isn’t confirmed, check your settings after reconnecting and retry.
-
-**Stop sync everywhere** requires confirmation. It clears the server profile and returns each browser to its own earlier settings, if still available. It does **not** copy changes made during sync back to browser storage. Sync is not a versioned backup.
 
 ## Appearance
 
@@ -73,11 +67,17 @@ Tuning does not save excerpts or searches. It uses Pi’s own transcript; if ano
 ## Sidebar
 
 - **Highlight the current conversation**: add an accent stripe and a tinted background to its row.
-- **Keep the sidebar in all apps** (owners, desktop): jump between Home, Tasks, Agent activity, Plugins, standalone resources and settings with Coding’s sidebar on the left. Resize or collapse it manually and jump back to a session. Coding keeps the width and collapse state. Turning this off restores each app’s layout without hiding Coding’s own sidebar. The former Plugins switch keeps your choice and is also in **Global settings → This Pi**.
+- **Keep the sidebar in all apps** (owners, desktop): jump between Home, [Tasks](https://github.com/edikabe/pi-roam-tasks), [Agent activity](https://github.com/edikabe/pi-roam-agents-activity), Plugins, standalone resources and settings with Coding’s sidebar on the left. Resize or collapse it manually and jump back to a session. Coding keeps the width and collapse state. Turning this off restores each app’s layout without hiding Coding’s own sidebar. The former Plugins switch keeps your choice and is also in **Global settings → This Pi**.
 - **Project folders**: open **… → Customize folder…** on a project or pick one in Tuning.
-- **Spaces and subspaces**: if you use the optional Spaces plugin (`edikabe.spaces`), open **… → Customize space…**. In Tuning, look for **Space ·** followed by the path. **Reset this space’s style** restores the original icon without changing its subspaces.
+- **Spaces and subspaces**: if you use the optional [Spaces](#spaces) plugin (`edikabe.spaces`), open **… → Customize space…**. In Tuning, look for **Space ·** followed by the path. **Reset this space’s style** restores the original icon without changing its subspaces.
 
 Both use the same palette: 31 colors, 32 tintable icons and 240 emoji. Browse 11 categories or search by English or French name, with or without accents. Arrow keys move through the grid; Enter or Space selects an item. Keep the original icon with just a tint, or turn off styling without losing your choices. Your choices never rename a folder or space or change what other people see.
+
+### Spaces
+
+The optional **Spaces** plugin groups conversations without creating a folder on disk. In Coding, choose **New → ⋯ → New Space**. To create a subspace, use the parent space’s add menu.
+
+Spaces manages the structure. Tuning only changes colors and icons. Check access and inheritance before moving a conversation. [Customize a space](docs/user-guide.md#folders-and-spaces).
 
 ### Expand or collapse one branch
 
@@ -85,7 +85,7 @@ In either layout, right-click a folder, a conversation with a chevron or a colla
 
 ### Collapse all in the sidebar
 
-In Coding, press **⌘K** (or **Ctrl+K**) and choose **Collapse all in the sidebar**. In either layout, this folds the open branches and sections on screen, including nested resources, Archive and optional Pulse groups. It keeps your current conversation and draft open. Running it again never expands anything.
+In Coding, press **⌘K** (or **Ctrl+K**) and choose **Collapse all in the sidebar**. In either layout, this folds the open branches and sections on screen, including nested resources, Archive and optional [Pulse](https://github.com/edikabe/pi-roam-pulse) groups. It keeps your current conversation and draft open. Running it again never expands anything.
 
 To assign a key, hover over the command and choose **⋯ → Change keys… → +**, or find it under **Your preferences → Keyboard shortcuts → Tuning**. Pi manages this shortcut (`edikabe.tuning.collapse-all`); no key is assigned by default. Tuning’s grouped sections follow **Remember expanded and collapsed sections on this device**. Pi and Pulse keep their own fold behavior.
 
@@ -120,7 +120,7 @@ On touchscreens without hover, grouped mode keeps folder icons beside their chev
 - **Command menu** (owners): press **⌘K** or **Ctrl+K**. Search by plugin name, original title or ID (for example `edikabe.tasks`), or type **My plugins** to browse the list. This works independently of the dock. Turn off **Show my plugins in the command menu** to remove these commands.
 - **Shortcut dock** (desktop): use the gear above the folders to select a source (Global or a project) and add an app or a resource with a view. Reorder or remove up to eight shortcuts. A missing resource disappears from the dock but stays removable in Tuning. An empty list stays empty. Turning the dock off keeps the list.
 
-The dock starts on for owners only, with Tasks, Agent activity and Plugins when available. In a session, Tasks and Agent activity open in their registered side panes; elsewhere they open as full apps. Plugins is owner-only. The dock, width and extra sidebar are inactive below 48rem.
+The dock starts on for owners only, with [Tasks](https://github.com/edikabe/pi-roam-tasks), [Agent activity](https://github.com/edikabe/pi-roam-agents-activity) and Plugins when available. In a session, Tasks and Agent activity open in their registered side panes; elsewhere they open as full apps. Plugins is owner-only. The dock, width and extra sidebar are inactive below 48rem.
 
 The command menu follows active plugins in **Yours**, including installed plugins but not built-ins. Tuning opens its preferences. Other entries open a listed app (with the same session panes as the dock), a visible resource in the current workspace or inherited from above, or an accessible workspace container. If there are multiple destinations, choose one in the menu. If there are none, the plugin’s details open instead. No resources are created.
 
@@ -138,11 +138,23 @@ Try asking in a conversation: **“Suggest the Lagoon theme, a wider conversatio
 2. **Preview** tries the checked changes without saving. Change the selection live, **End preview** or **Dismiss**. Only one preview can run on a page. It ends when the card leaves the page.
 3. **Apply** saves only the checked changes. With sync on, applying and undoing update all your devices. **Undo** is available on that card until it closes or an affected settings record changes. Reloading recomputes the comparison, not the decision.
 
-In **Tuning → Assistant**, appearance and typography, folders and spaces, conversations and sidebar suggestions start enabled. Shortcuts, the command menu and resets require opt-in. A suggested reset lists individual changes, respects those limits and never changes Assistant permissions. Grouping, favorites, bookmarks and reading positions are manual controls, not Assistant proposals. Only accessible targets and controls are offered. The usual owner and desktop restrictions still apply.
+In **Tuning → Assistant**, appearance and typography, folders and spaces, conversations and sidebar suggestions start enabled. Shortcuts, the command menu and resets require opt-in. A suggested reset lists individual changes, respects those limits and never changes Assistant permissions. Reading, grouping, favorites, bookmarks, reading positions, terminal settings and sync are manual controls, not Assistant proposals. Only accessible targets and controls are offered. The usual owner and desktop restrictions still apply.
 
 **Shared conversations:** everyone with access can see the proposal, including any IDs supplied in the tool call. Use a private conversation for sensitive suggestions. Each reader’s browser computes its own comparison. Tuning never sends current preferences, checkboxes, previews or decisions to the agent or other readers.
 
 The workspace’s agent tool settings control `list_themes`, `list_colors`, `list_icons` and `propose` separately from your local permissions. One proposal can include up to ten folders and spaces combined (`folders`) or eight shortcuts, within 1,024 JSON characters. Split larger requests. The tool’s response reports only whether the proposal was valid, not what you chose.
+
+## Sync across devices
+
+1. On the device you already customized, open **Tuning → Sync** in the **same browser and profile**. Check your settings before continuing. If you see only the defaults, check the Pi address and browser profile. A fresh browser cannot start sync with the defaults.
+2. Choose **Start sync from this browser** and confirm **Save and sync**. Opening a page, upgrading Tuning or viewing a suggestion never uploads local preferences.
+3. Sign in to the **same account on the same Pi server** on your other devices. They follow your profile automatically; no second import is needed. Look for **Synced with your Pi account**.
+
+Appearance, fonts, folder and space styles, conversation width, reading settings, highlights, sidebar layout, favorites, bookmark references, reading positions, shortcuts and the command menu sync in both directions. The layout still depends on screen size and access. Assistant permissions stay in each browser; previews, selections and decisions stay on the page.
+
+Wait for a save to finish before editing on another device. Pi saves the whole profile; simultaneous writes from two devices can overwrite one another. If a save isn’t confirmed, check your settings after reconnecting and retry.
+
+**Stop sync everywhere** requires confirmation. It clears the server profile and returns each browser to its own earlier settings, if still available. It does **not** copy changes made during sync back to browser storage. Sync is not a versioned backup.
 
 ## Reset and upgrade
 
@@ -159,5 +171,7 @@ Appearance follows Pi’s design tokens and scoped page markers, without downloa
 ## Local development
 
 Run `npm ci --ignore-scripts`, `npm run check`, `npm test` and `npm run test:page` in this folder. The browser suite uses a temporary Pi and Chrome/Chromium (`CHROMIUM_BIN` if needed). Optionally set `TUNING_COMPANIONS` to a directory containing trusted `tasks/` and `agents-activity/` source snapshots without development dependencies to test the two side panes. Set `TUNING_SPACES` to a trusted Spaces source snapshot to run the space tests against the actual plugin instead of the bundled test fixture. Set `TUNING_PULSE` to a trusted Pulse source snapshot to test activity rows alongside the grouped sidebar. Set `TUNING_PREVIOUS` to a trusted earlier version to test an upgrade and opt-in sync with existing preferences. Test snapshots omit the development npm files. In the actual checkout, run `npm install --ignore-scripts` and use **Apply** after a `package.json` change; first check the list of pending plugins. To install the local folder, use **Plugins → Add plugin**.
+
+To refresh the illustrated walkthrough, run `PI_ROAM_BROWSER_TESTS=1 node --import @earendil-works/pi-roam/v1/testing/register --test scripts/screenshots.ts`. The script uses a temporary Pi and fictional English and French examples. Set `TUNING_GUIDE` to a staging directory to review the images before replacing those in `docs/screenshots/`. The appearance panel and Assistant card screenshots are separate.
 
 Edikabe · MIT

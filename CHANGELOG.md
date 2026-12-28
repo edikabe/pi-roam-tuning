@@ -3,7 +3,9 @@
 ## [0.13.0]
 
 - **Conversations → Remember reading position**: return to the last passage you read, locally or across devices with private sync. Off by default. Direct links, bookmarks and Back take priority. Existing v1 profiles remain compatible. Tuning stores up to 100 positions without message text.
+- [Illustrated user guide](docs/user-guide.md): all eight settings sections, desktop and phone examples, and links to companion plugins.
 - **Discussions → Mémoriser la position de lecture** : retrouve le dernier passage lu dans ce navigateur ou sur tes autres appareils avec la synchronisation privée. L’option est désactivée par défaut. Les liens directs, les marque-pages et le retour arrière restent prioritaires. Les profils v1 restent compatibles. Tuning conserve jusqu’à 100 positions sans le texte des messages.
+- [Guide utilisateur illustré](docs/guide-utilisateur.md) : les huit rubriques, des exemples sur ordinateur et téléphone et des liens vers les plugins complémentaires.
 
 ## [0.12.0]
 
