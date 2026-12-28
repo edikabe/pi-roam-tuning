@@ -30,6 +30,7 @@ import { useReset } from "./settings.ts";
 import { useAccount, useSetting } from "./sync/connection.ts";
 import { SyncEditor, SyncStatus } from "./sync/editor.tsx";
 import { syncMessages } from "./sync/messages.ts";
+import { TerminalSetting } from "./terminal-view.tsx";
 import { WidthEditor } from "./width.tsx";
 
 export function SidebarSetting({ global = false }: { global?: boolean }) {
@@ -152,6 +153,7 @@ function Preferences({
 				{active === "conversations" ? (
 					<>
 						<WidthEditor />
+
 						<Highlight area="conversations" />
 						<ReadingEditor key={readingPreview} />
 					</>
@@ -170,6 +172,7 @@ function Preferences({
 						{!project ? palette : null}
 					</>
 				) : null}
+				{active === "tweaks" ? <TerminalSetting /> : null}
 				{active === "dock" ? (
 					<>
 						{root ? <PlacesEditor root={root} dock /> : null}

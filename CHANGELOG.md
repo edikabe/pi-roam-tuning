@@ -1,5 +1,12 @@
 # Tuning
 
+## [0.11.0]
+
+- **Tweaks → Terminal**: optionally start a terminal when the pane opens empty. Closing the last terminal leaves it empty until the next opening.
+- Replace the desktop side list with horizontal tabs. With one tab hidden, **+ New terminal** stays at the top left. The phone switcher is unchanged. These preferences stay in this browser; the v1 sync profile is unchanged.
+- **Tweaks → Terminal** : crée automatiquement un terminal à l’ouverture du panneau vide si tu actives cette option. Fermer le dernier terminal laisse le panneau vide jusqu’à sa prochaine ouverture.
+- Remplace la liste latérale par des onglets horizontaux sur ordinateur. Quand l’onglet unique est masqué, **+ Nouveau terminal** reste en haut à gauche. Le sélecteur mobile reste inchangé. Ces réglages restent dans ce navigateur, sans modification du profil synchronisé v1.
+
 ## [0.10.0]
 
 - **Conversations → Reading and navigation**: preview and enable a searchable **Question index** on the conversation title. Select a question to jump to it in Pi’s full thread without losing the draft. Load earlier questions on demand. Highlighted messages show a single destination ring.

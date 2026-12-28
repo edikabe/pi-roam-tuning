@@ -1,0 +1,92 @@
+/* Keep the native tree, actions, focus and permissions. Only opt in when
+   the desktop work area still has the expected splitter and list. */
+body:has(.marker) [data-terminals-pane]:not([data-narrow])
+	> div:has(> [data-terminals-splitter] + [data-terminals-list]) {
+	flex-direction: column;
+	& > [data-terminals-splitter] {
+		display: none;
+	}
+	& > [data-terminals-list] {
+		order: -1;
+		flex-direction: row;
+		align-items: center;
+		min-inline-size: 0;
+		max-inline-size: none;
+		inline-size: auto;
+		padding: 0;
+		gap: 0.25rem;
+		& > :first-child {
+			flex: none;
+		}
+		& > [role="tree"] {
+			display: flex;
+			flex-flow: row nowrap;
+			min-inline-size: 0;
+			inline-size: auto;
+			padding: 0;
+			overflow: auto hidden;
+			scrollbar-width: thin;
+			gap: 0.25rem;
+		}
+		& [data-terminals-item] {
+			flex: none;
+			inline-size: max-content;
+			max-inline-size: 16rem;
+			padding-inline: 0.5rem;
+		}
+		&:has([data-terminals-none]) {
+			display: none;
+		}
+	}
+}
+
+/* Keep the creation control first, even when the row of tabs scrolls. */
+body:has(.marker[data-tuning-terminal-layout="compact"]) [data-terminals-pane]:not([data-narrow])
+	> div
+	> [data-terminals-splitter]
+	+ [data-terminals-list]:has(> [role="tree"] > [data-terminals-item]):not(
+		:has([data-terminals-item] ~ [data-terminals-item])
+	) {
+	gap: 0.875rem;
+	padding-block-end: 0.25rem;
+	/* Keep Pi’s button, tooltip, accessible name and disabled state. */
+	& button[data-terminals-new] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.35rem;
+		inline-size: auto;
+		max-inline-size: none;
+		min-block-size: 1.875rem;
+		padding-inline: 0.7rem;
+		border-radius: 0.5rem;
+		white-space: nowrap;
+		color: var(--semantic-color-text-information);
+		background: color-mix(in srgb, currentColor 11%, transparent);
+		&:enabled:hover {
+			background: color-mix(in srgb, currentColor 19%, transparent);
+		}
+		&::after {
+			content: "New terminal";
+			font: var(--semantic-typography-ui-secondary);
+			font-weight: 550;
+		}
+		&:lang(fr)::after {
+			content: "Nouveau terminal";
+		}
+	}
+
+	& [data-terminals-item] {
+		padding: 0;
+		background: transparent;
+	}
+	& [data-terminals-item] > :not(:has([data-terminals-kill])) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		clip-path: inset(50%);
+	}
+	& [data-terminals-item] > :has([data-terminals-kill]) {
+		visibility: visible;
+	}
+}

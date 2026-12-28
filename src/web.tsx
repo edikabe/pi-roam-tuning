@@ -42,6 +42,7 @@ import { ReadingView } from "./reading/register.tsx";
 import { AppSidebar } from "./sidebar.tsx";
 import { ProfileConnection, useSetting } from "./sync/connection.ts";
 import { syncMessages } from "./sync/messages.ts";
+import { TerminalWatcher } from "./terminal-view.tsx";
 import { type ViewEntry, viewSlots } from "./views.ts";
 import { WidthMarker } from "./width.tsx";
 
@@ -129,6 +130,7 @@ export default defineFacet((host, self) => {
 		live.contribute(CodingRailActions, actions);
 		pageHold(live, () => <Organization views={slots.rail} actions={actions} />);
 		pageHold(live, Tuning);
+		pageHold(live, TerminalWatcher);
 		pageHold(live, WidthMarker);
 		pageHold(live, AppearanceMarker);
 		pageHold(live, () => <PluginCommands declarations={declarations} />);

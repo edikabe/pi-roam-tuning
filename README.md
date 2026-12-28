@@ -116,6 +116,10 @@ The dock starts on for owners only, with Tasks, Agent activity and Plugins when 
 
 The command menu follows active plugins in **Yours**, including installed plugins but not built-ins. Tuning opens its preferences. Other entries open a listed app (with the same session panes as the dock), a visible resource in the current workspace or inherited from above, or an accessible workspace container. If there are multiple destinations, choose one in the menu. If there are none, the plugin’s details open instead. No resources are created.
 
+## Tweaks
+
+- **Terminal** (this browser only): optionally start a terminal when the pane opens empty. Closing the last terminal leaves the pane empty until reopened. A separate switch replaces the side list with horizontal tabs on wide screens. With one terminal, look for **+ New terminal** at the top left above the terminal if you have permission to create terminals. With multiple terminals, **+** stays to the left of the tabs. Turn off **Hide the tab for a single terminal** to always show its name.
+
 ## Tuning Assistant
 
 Try asking in a conversation: **“Suggest the Lagoon theme, a wider conversation and a violet network icon for my Homelab folder.”** The agent can look up themes, colors and icons for folders and spaces, then post a suggestion. It cannot apply it.
@@ -134,7 +138,7 @@ The workspace’s agent tool settings control `list_themes`, `list_colors`, `lis
 
 ## Reset and upgrade
 
-In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder and space styles, shortcuts, command menu, conversation width, reading settings, sidebar preferences and local Assistant permissions. Both require confirmation. With sync on, resets affect the whole profile without turning sync off. Only this browser’s Assistant permissions can be reset. Upgrading from 0.5.0, 0.6.0, 0.7.0, 0.8.0 or 0.9.0 keeps your previous browser settings.
+In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder and space styles, shortcuts, command menu, conversation width, reading settings, sidebar preferences, terminal tweaks and local Assistant permissions. Both require confirmation. With sync on, resets affect the whole profile without turning sync off. Terminal tweaks and Assistant permissions are reset only in this browser. Upgrading from 0.5.0, 0.6.0, 0.7.0, 0.8.0, 0.9.0 or 0.10.0 keeps your previous browser settings.
 
 **Upgrading from 0.4.0:** to avoid an error when the old version shuts down, close Pi Roam pages before applying, then reopen them. If a page was open, refresh it after the update. Version 0.5.0 fixes this for future hot reloads.
 

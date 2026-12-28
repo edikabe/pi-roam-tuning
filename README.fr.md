@@ -116,6 +116,10 @@ Par défaut, le dock est activé uniquement pour les propriétaires, avec Tasks,
 
 Le menu suit les plugins personnels actifs, y compris les plugins installés, mais pas ceux fournis avec Pi. Tuning ouvre ses préférences. Les autres entrées ouvrent une application (avec les mêmes panneaux que le dock en discussion), une ressource visible dans l’espace actuel ou héritée d’un parent, ou un espace accessible pouvant en contenir d’autres. Si plusieurs destinations existent, le menu te laisse choisir. Sans destination, la fiche du plugin s’ouvre. Aucune ressource n’est créée.
 
+## Tweaks
+
+- **Terminal** (ce navigateur uniquement) : active séparément la création automatique à l’ouverture du panneau vide et les onglets horizontaux sur grand écran. Fermer le dernier terminal laisse le panneau vide jusqu’à sa réouverture. Avec les onglets, l’onglet du terminal unique est masqué par défaut : le bouton **+ Nouveau terminal** se trouve alors en haut à gauche, au-dessus du terminal, si tu as les droits de création. Avec plusieurs terminaux, le **+** reste à gauche des onglets. Désactive **Masquer l’onglet du terminal unique** pour toujours afficher son nom.
+
 ## Tuning Assistant
 
 Essaie dans une discussion : **« Propose-moi le thème Lagon, une discussion plus large et une icône réseau violette pour mon dossier Homelab. »** L’agent peut chercher des thèmes, des couleurs et des icônes pour les dossiers et les espaces, puis afficher une proposition. Il ne peut pas l’appliquer.
@@ -134,7 +138,7 @@ Les réglages d’outils des agents de l’espace contrôlent `list_themes`, `li
 
 ## Réinitialisation et mise à jour
 
-Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi le style des dossiers et des espaces, les raccourcis, le menu de commandes, la largeur des discussions, les réglages de lecture, ceux de la barre latérale et les autorisations locales de l’Assistant. Les deux actions demandent confirmation. Si la synchronisation est active, la réinitialisation concerne tout le profil sans désactiver la synchronisation. Seules les autorisations de l’Assistant de ce navigateur peuvent être réinitialisées. La mise à jour depuis la 0.5.0, la 0.6.0, la 0.7.0, la 0.8.0 ou la 0.9.0 conserve les réglages du navigateur.
+Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi le style des dossiers et des espaces, les raccourcis, le menu de commandes, la largeur des discussions, les réglages de lecture, ceux de la barre latérale, les réglages du terminal et les autorisations locales de l’Assistant. Les deux actions demandent confirmation. Si la synchronisation est active, la réinitialisation concerne tout le profil sans désactiver la synchronisation. Les réglages du terminal et les autorisations de l’Assistant sont réinitialisés uniquement dans ce navigateur. La mise à jour depuis la 0.5.0, la 0.6.0, la 0.7.0, la 0.8.0, la 0.9.0 ou la 0.10.0 conserve les réglages du navigateur.
 
 **Mise à jour depuis la 0.4.0 :** pour éviter une erreur de l’ancienne version à sa fermeture, ferme les pages Pi Roam avant l’application de la mise à jour, puis rouvre-les. Si la page était ouverte, recharge-la après la mise à jour. La 0.5.0 corrige ce problème pour les prochains rechargements à chaud.
 

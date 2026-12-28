@@ -5,6 +5,7 @@ import { collapsed, recent } from "./organization/device.ts";
 import { useAccount, useSetting } from "./sync/connection.ts";
 import { useLocalHandles } from "./sync/local.ts";
 import { initial } from "./sync/profile.ts";
+import { autoTerminal, hideSingle, terminalTabs } from "./terminal.ts";
 
 export { type FolderStyle, limit, type Pin, updateFolder, widths } from "./preferences.ts";
 export { folders, shortcuts, sidebar, width } from "./sync/local.ts";
@@ -27,6 +28,9 @@ export function useReset() {
 		if (profile && !(await store.replace(profile, initial))) return;
 		slotOf(host, collapsed).remove();
 		slotOf(host, recent).remove();
+		slotOf(host, autoTerminal).remove();
+		slotOf(host, terminalTabs).remove();
+		slotOf(host, hideSingle).remove();
 		slotOf(host, preview).remove();
 		slotOf(host, policy).remove();
 		if (!profile) for (const handle of Object.values(handles)) handle.remove();

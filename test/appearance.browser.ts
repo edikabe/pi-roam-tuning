@@ -20,7 +20,7 @@ test(
 			await page.open(ME);
 			await scheme(page, "dark");
 			await b.wait(shown('[data-tuning-tab="appearance"][aria-current="page"]'));
-			assert.equal(await b.evaluate(`document.querySelectorAll('[data-tuning-tab]').length`), 7);
+			assert.equal(await b.evaluate(`document.querySelectorAll('[data-tuning-tab]').length`), 8);
 			const canvas = '[data-skin="native"] span';
 			const native = await css(page, "html", "--semantic-color-background-canvas");
 			await b.click('[data-skin="midnight"]');

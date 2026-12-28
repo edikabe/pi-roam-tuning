@@ -2,7 +2,7 @@
 
 [Latest release on GitHub](https://github.com/edikabe/pi-roam-tuning/releases/latest) · [Changelog](CHANGELOG.md)
 
-**Next milestone:** v0.11.0 — Productivity. The first proposed feature is a shortcut to active agents in the top bar. Future versions are targets, not commitments.
+**v0.11.0 focus:** Terminal tweaks. Future versions are targets, not commitments.
 
 Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
 
@@ -59,7 +59,13 @@ The grouped layout is optional. Upgrading keeps the native tree and does not cha
 - [x] Test both languages, narrow panes, long discussions, touch, existing v1 profiles and optional sync.
 - [x] Validate the title menu manually on iPhone, Mac and iPad.
 
-## v0.11.0 — Productivity
+## v0.11.0 — Terminal tweaks
+
+- [x] Add a separate Tweaks section with per-browser options and native defaults.
+- [x] Start a terminal when an empty pane opens, not when the last terminal closes.
+- [x] Offer horizontal desktop tabs with controls at the top left and preserve the mobile switcher.
+
+## Productivity ideas — Unscheduled
 
 - [ ] Show active agents in the top bar and open their conversations directly.
 - [ ] Switch back and forth between the two most recently viewed conversations.
