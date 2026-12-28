@@ -62,3 +62,14 @@ test("Never align projects, resources or unknown markup as conversations", () =>
 		assert.equal(sessionLabel(item, "🚀 Launch"), undefined);
 	}
 });
+
+test("Grouped session columns extend to Pulse, bookmarks and archives without mistaking projects for sessions", () => {
+	for (const row of [{ pulseRow: "p" }, { tuningBookmarkSession: "true" }, { codingArchivedRow: "a" }]) {
+		assert.equal(sessionLabel(row, "🎛️ Tuning"), undefined);
+		assert.equal(sessionLabel(row, "🎛️ Tuning", true), "emoji");
+		assert.equal(sessionLabel(row, "Tuning", true), "plain");
+		assert.equal(sessionLabel(row, null, true), undefined);
+	}
+	assert.equal(sessionLabel({ codingArchivedRow: "project" }, "🖨️ Workshop", true, true), undefined);
+	assert.equal(sessionLabel({ tuningBookmark: "thing" }, "📦 Widget", true), undefined);
+});

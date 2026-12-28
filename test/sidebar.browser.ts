@@ -17,6 +17,7 @@ import {
 } from "@earendil-works/pi-roam/v1/testing";
 import { Sample } from "./fixture/contract.ts";
 import {
+	commandMenu,
 	go,
 	language,
 	ME,
@@ -586,15 +587,6 @@ test(
 
 const FIELD = "[data-command-menu] input";
 const rowFor = (title: string) => `[data-command-row="${title}"]`;
-async function commandMenu(page: OpenedPage, query: string) {
-	const b = page.browser;
-	const modifiers = (await b.evaluate<boolean>(`/^Mac/.test(navigator.platform)`)) ? 4 : 2;
-	for (const type of ["keyDown", "keyUp"])
-		await b.call("Input.dispatchKeyEvent", { type, modifiers, code: "KeyK", key: "k", windowsVirtualKeyCode: 75 });
-	await b.wait(shown(FIELD));
-	await b.settled(FIELD);
-	if (query) await b.type(FIELD, query);
-}
 
 test(
 	"Command menu lists active personal plugins once and respects the per-device switch",

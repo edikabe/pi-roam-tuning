@@ -4,10 +4,11 @@ import { test } from "node:test";
 import { createLanguage } from "@earendil-works/pi-roam/v1";
 import { words } from "../src/assistant/messages.ts";
 import { messages } from "../src/messages.ts";
+import { groupMessages } from "../src/organization/messages.ts";
 import { paletteMessages } from "../src/palette.ts";
 import { syncMessages } from "../src/sync/messages.ts";
 
-for (const source of [messages, paletteMessages, words, syncMessages])
+for (const source of [messages, paletteMessages, words, syncMessages, groupMessages])
 	test(`${source.namespace}: English and French have matching keys and signatures`, () => {
 		const catalogs = source.translations;
 		assert.deepEqual(
@@ -29,12 +30,17 @@ test("the switch follows language changes and defaults to English", () => {
 	const language = (locale: string) =>
 		createLanguage(locale, { catalogs: new Map(), own: new Map(), locales: [] }, () => {});
 	let current = language("en");
+	const layout = groupMessages.reading(() => current);
+	assert.match(layout("bubbles"), /speech bubble/);
+	assert.equal(layout("pixels", "12"), "12 px");
 	const t = messages.reading(() => current);
 	assert.equal(t("label"), "Keep the sidebar in all apps");
 	assert.equal(t("myPlugins"), "My plugins");
 	assert.match(t("alignHint"), /with or without a leading emoji.*touchscreens/);
 	assert.equal(t("pluginLabel", "Bambu Lab"), "Bambu Lab");
 	current = language("fr-CA");
+	assert.match(layout("bubbles"), /bulle/);
+	assert.equal(layout("pixels", "12"), "12 px");
 	assert.match(t("label"), /barre latérale/);
 	assert.equal(t("myPlugins"), "Mes plugins");
 	assert.match(t("alignHint"), /avec ou sans emoji.*écran tactile/);
@@ -48,6 +54,7 @@ test("Both guides name the actual sync and space controls, optional companion an
 		const lang = createLanguage(locale, { catalogs: new Map(), own: new Map(), locales: [] }, () => {});
 		const t = syncMessages.reading(() => lang);
 		const panel = messages.reading(() => lang);
+		const groups = groupMessages.reading(() => lang);
 		const doc = readFileSync(new URL(locale === "en" ? "../README.md" : "../README.fr.md", import.meta.url), "utf8");
 		for (const text of [
 			`Tuning → ${panel("sync")}`,
@@ -55,6 +62,21 @@ test("Both guides name the actual sync and space controls, optional companion an
 			t("save"),
 			t("on"),
 			t("stop"),
+			groups("title"),
+			groups("collapseAll"),
+			groups("collapseBranch"),
+			groups("expandBranch"),
+			groups("remember"),
+			groups("foldResources"),
+			"edikabe.tuning.collapse-all",
+			groups("grouped"),
+			groups("apply"),
+			groups("bubbles"),
+			groups("indent"),
+			groups("resetIndent"),
+			groups("insetFolders"),
+			groups("add"),
+			groups("remove"),
 			panel("showChevrons"),
 			panel("alignSessions"),
 			panel("editSpace"),

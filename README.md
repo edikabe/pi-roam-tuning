@@ -12,7 +12,7 @@ Open **your name → Your preferences → Tuning**. Use the tabs or the section 
 2. Choose **Start sync from this browser** and confirm **Save and sync**. Opening a page, upgrading Tuning or viewing a suggestion never uploads local preferences.
 3. Sign in to the **same account on the same Pi server** on your other devices. They follow your profile automatically; no second import is needed. Look for **Synced with your Pi account**.
 
-Appearance, fonts, folder and space styles, conversation width, highlights, the sidebar switch, shortcuts and the command menu sync in both directions. The layout still depends on screen size and access. Assistant permissions stay in each browser; previews, selections and decisions stay on the page.
+Appearance, fonts, folder and space styles, conversation width, highlights, sidebar layout, favorites, shortcuts and the command menu sync in both directions. The layout still depends on screen size and access. Assistant permissions stay in each browser; previews, selections and decisions stay on the page.
 
 Wait for a save to finish before editing on another device. Pi saves the whole profile; simultaneous writes from two devices can overwrite one another. If a save isn’t confirmed, check your settings after reconnecting and retry.
 
@@ -55,14 +55,41 @@ With Coding enabled, set separate fonts and sizes for conversation messages and 
 
 Both use the same palette: 31 colors, 32 tintable icons and 240 emoji. Browse 11 categories or search by English or French name, with or without accents. Arrow keys move through the grid; Enter or Space selects an item. Keep the original icon with just a tint, or turn off styling without losing your choices. Your choices never rename a folder or space or change what other people see.
 
+### Expand or collapse one branch
+
+In either layout, right-click a folder, a conversation with a chevron or a collapsible heading. **Collapse all** closes that node and its open descendants. **Expand all** opens the branch as Pi loads its contents, including Resources and Inherited when shown. The other branches stay as they are. For example, right-click **Spaces** to expand every space or right-click **Studio** to expand just that space. On rows with a **⋯** menu, the same actions are available there, including on touchscreens.
+
+### Collapse all in the sidebar
+
+In Coding, press **⌘K** (or **Ctrl+K**) and choose **Collapse all in the sidebar**. In either layout, this folds the open branches and sections on screen, including nested resources, Archive and optional Pulse groups. It keeps your current conversation and draft open. Running it again never expands anything.
+
+To assign a key, hover over the command and choose **⋯ → Change keys… → +**, or find it under **Your preferences → Keyboard shortcuts → Tuning**. Pi manages this shortcut (`edikabe.tuning.collapse-all`); no key is assigned by default. Tuning’s grouped sections follow **Remember expanded and collapsed sections on this device**. Pi and Pulse keep their own fold behavior.
+
+### Group by type
+
+In **Tuning → Sidebar → Sidebar organization**, choose **Group by type** to try a sample layout. Drag sections or use the arrow buttons to reorder them. Choose which sections to show, whether to display counts, hide empty sections and remember folds, and whether to use the compact layout. Select **Apply layout** to save. **Cancel** discards the preview. To switch back, choose **Native** (the default) and apply.
+
+- **Conversations** lists the conversations directly at the root. **Projects** and **Spaces** keep their own conversations and subfolders. In each folder, its resources come last in a collapsible **Resources** group. The top-level Resources section is for resources at the root. Pi’s resource switch still controls what’s visible. No item moves and no access changes.
+- **Favorites**: choose **⋯ → Add to favorites** on a conversation, project, space or accessible local resource. Use **Remove from favorites** to remove only the shortcut. Pi’s own pinned conversations stay in their original section.
+- **Recent** is off by default. When enabled it shows the last five distinct conversations viewed across folders in Coding. Turning it off clears the list. History and fold state stay in this browser, even with sync on. Favorites store IDs, not names or permissions.
+
+Bold headings, left-hand chevrons and right-hand counts share the same columns across sections, including Archive and the optional Pulse plugin (`edikabe.pulse`). With title alignment on, the same conversation keeps its text column in Pulse, Favorites, Recent and Archive. Chevrons sit inside the row highlight.
+
+- **Start with Resources and Inherited collapsed in projects and spaces** is on by default. It affects only sections you haven’t opened or closed yourself. For example, open Resources and leave Inherited closed: reopening that project restores those choices. Other folders and the root Resources section are independent. Uncheck the option to start both sections open instead. The default can sync; your choices stay in this browser. Turn off **Remember expanded and collapsed sections on this device** to forget them on reload.
+- **Align project and space chevrons with conversation icons** puts the first visible arrow under the conversation icon column. Turn it off to line up the names instead.
+- **Indent per level** changes the spacing between levels from 8 to 32 px in 1 px steps. Try 12 px to leave more room for long names. **Reset indentation** restores 16 px. The icon column stays the same width. Both settings follow your profile if sync is on.
+- **Show counts** reserves room for at least two digits. Section counts cover their own items, not all descendants. The Archive count uses Pi’s list of items you can restore, even when collapsed. A `+` means more items are available than have been loaded. Tuning never requests extra pages to count them and shows no number when the list is unavailable.
+
+Locks stay in a common column, even on projects without a time. Tuning measures the width of Pi’s localized times, leaving space between clipped titles, access marks and menus. Compact layout preserves touch targets. If another plugin already replaces Coding’s sidebar, Tuning leaves that view in place. Earlier v1 profiles load in Native mode without being rewritten.
+
 ### Icons and title alignment
 
 These two switches in **Sidebar** start on for owners and off for other people. They sync independently. You can turn either one off to restore Pi’s behavior.
 
 - **Keep folder and space chevrons visible**: with a mouse or trackpad, the chevron stays beside the icon, even when the pointer leaves the row. Click either to expand or collapse it.
-- **Align conversation titles**: on desktops, tablets and phones, titles start in the same column as folder and resource names at the same level. A leading emoji occupies the icon column. Without an emoji, that space stays empty. Pinned conversations line up with conversations in Global. Titles, links and nesting stay intact.
+- **Align conversation titles**: on desktops, tablets and phones, titles start in the same column with or without an emoji. A leading emoji occupies the icon column. Without one, the column stays empty in Native mode. In **Group by type**, **Show a speech bubble for titles without a leading emoji** is on by default. Turn it off in the layout preview to keep the space blank without shifting titles. Pinned conversations line up with conversations in Global. Titles, links and nesting stay intact.
 
-On touchscreens without hover, a visible space or customized folder makes the sidebar show icons and align names for both kinds. Tap the chevron or icon to expand or collapse the row. When all resources are shown, conversation chevrons stay visible on touchscreens. With a pointer, they appear on hover, keyboard focus or while expanded.
+On touchscreens without hover, grouped mode keeps folder icons beside their chevrons. Native mode does this when a space or customized folder is visible. Tap the chevron or icon to expand or collapse the row. When all resources are shown, conversation chevrons stay visible on touchscreens. With a pointer, they appear on hover, keyboard focus or while expanded.
 
 ## Shortcuts
 
@@ -83,7 +110,7 @@ Try asking in a conversation: **“Suggest the Lagoon theme, a wider conversatio
 2. **Preview** tries the checked changes without saving. Change the selection live, **End preview** or **Dismiss**. Only one preview can run on a page. It ends when the card leaves the page.
 3. **Apply** saves only the checked changes. With sync on, applying and undoing update all your devices. **Undo** is available on that card until it closes or an affected settings record changes. Reloading recomputes the comparison, not the decision.
 
-In **Tuning → Assistant**, appearance and typography, folders and spaces, conversations and sidebar suggestions start enabled. Shortcuts, the command menu and resets require opt-in. A suggested reset lists individual changes, respects those limits and never changes Assistant permissions. Only accessible targets and controls are offered. The usual owner and desktop restrictions still apply.
+In **Tuning → Assistant**, appearance and typography, folders and spaces, conversations and sidebar suggestions start enabled. Shortcuts, the command menu and resets require opt-in. A suggested reset lists individual changes, respects those limits and never changes Assistant permissions. Grouping and favorites are manual controls, not Assistant proposals. Only accessible targets and controls are offered. The usual owner and desktop restrictions still apply.
 
 **Shared conversations:** everyone with access can see the proposal, including any IDs supplied in the tool call. Use a private conversation for sensitive suggestions. Each reader’s browser computes its own comparison. Tuning never sends current preferences, checkboxes, previews or decisions to the agent or other readers.
 
@@ -91,7 +118,7 @@ The workspace’s agent tool settings control `list_themes`, `list_colors`, `lis
 
 ## Reset and upgrade
 
-In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder and space styles, shortcuts, command menu, conversation width, sidebar preferences and local Assistant permissions. Both require confirmation. With sync on, resets affect the whole profile without turning sync off. Only this browser’s Assistant permissions can be reset. Upgrading from 0.5.0, 0.6.0 or 0.7.0 keeps your previous browser settings.
+In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder and space styles, shortcuts, command menu, conversation width, sidebar preferences and local Assistant permissions. Both require confirmation. With sync on, resets affect the whole profile without turning sync off. Only this browser’s Assistant permissions can be reset. Upgrading from 0.5.0, 0.6.0, 0.7.0 or 0.8.0 keeps your previous browser settings.
 
 **Upgrading from 0.4.0:** to avoid an error when the old version shuts down, close Pi Roam pages before applying, then reopen them. If a page was open, refresh it after the update. Version 0.5.0 fixes this for future hot reloads.
 
@@ -103,6 +130,6 @@ Appearance follows Pi’s design tokens and scoped page markers, without downloa
 
 ## Local development
 
-Run `npm ci --ignore-scripts`, `npm run check`, `npm test` and `npm run test:page` in this folder. The browser suite uses a temporary Pi and Chrome/Chromium (`CHROMIUM_BIN` if needed). Optionally set `TUNING_COMPANIONS` to a directory containing trusted `tasks/` and `agents-activity/` source snapshots without development dependencies to test the two side panes. Set `TUNING_SPACES` to a trusted Spaces source snapshot to run the space tests against the actual plugin instead of the bundled test fixture. Set `TUNING_PREVIOUS` to a trusted earlier version to test an upgrade and opt-in sync with existing preferences. Test snapshots omit the development npm files. In the actual checkout, run `npm install --ignore-scripts` and use **Apply** after a `package.json` change; first check the list of pending plugins. To install the local folder, use **Plugins → Add plugin**.
+Run `npm ci --ignore-scripts`, `npm run check`, `npm test` and `npm run test:page` in this folder. The browser suite uses a temporary Pi and Chrome/Chromium (`CHROMIUM_BIN` if needed). Optionally set `TUNING_COMPANIONS` to a directory containing trusted `tasks/` and `agents-activity/` source snapshots without development dependencies to test the two side panes. Set `TUNING_SPACES` to a trusted Spaces source snapshot to run the space tests against the actual plugin instead of the bundled test fixture. Set `TUNING_PULSE` to a trusted Pulse source snapshot to test activity rows alongside the grouped sidebar. Set `TUNING_PREVIOUS` to a trusted earlier version to test an upgrade and opt-in sync with existing preferences. Test snapshots omit the development npm files. In the actual checkout, run `npm install --ignore-scripts` and use **Apply** after a `package.json` change; first check the list of pending plugins. To install the local folder, use **Plugins → Add plugin**.
 
 Edikabe · MIT

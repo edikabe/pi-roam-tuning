@@ -1,6 +1,7 @@
 import { slotOf, useHost, useMe } from "@earendil-works/pi-roam/v1/web";
 import { preview, useShown } from "./assistant/overlay.ts";
 import { policy } from "./assistant/policy.ts";
+import { collapsed, recent } from "./organization/device.ts";
 import { useAccount, useSetting } from "./sync/connection.ts";
 import { useLocalHandles } from "./sync/local.ts";
 import { initial } from "./sync/profile.ts";
@@ -24,6 +25,8 @@ export function useReset() {
 		const now = store.read();
 		if (now.status !== "ready" || now.saving || !!now.profile !== !!profile) return;
 		if (profile && !(await store.replace(profile, initial))) return;
+		slotOf(host, collapsed).remove();
+		slotOf(host, recent).remove();
 		slotOf(host, preview).remove();
 		slotOf(host, policy).remove();
 		if (!profile) for (const handle of Object.values(handles)) handle.remove();

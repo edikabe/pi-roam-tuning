@@ -1,6 +1,7 @@
 import { arr, bool, nullable, obj, oneOf, opt, plugin, type Static } from "@earendil-works/pi-roam/v1";
 import { readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
 import { schema as appearance, defaults } from "../appearance/values.ts";
+import { favoriteSchema, native, organizationSchema } from "../organization/options.ts";
 import { folderStyle, limit, link, widths } from "../preferences.ts";
 
 // A single preference makes an Assistant selection (or a reset) one server write.
@@ -16,6 +17,8 @@ const schema = obj({
 	// The first v1 profiles predate these two switches. Their absence means automatic.
 	alignSessions: opt(nullable(bool())),
 	showChevrons: opt(nullable(bool())),
+	organization: opt(organizationSchema),
+	favorites: opt(arr(favoriteSchema)),
 	shortcuts: nullable(arr(link, { max: limit })),
 });
 type Stored = Static<typeof schema>;
@@ -31,6 +34,8 @@ export const initial: Settings = {
 	alignSessions: null,
 	showChevrons: null,
 	shortcuts: null,
+	organization: native,
+	favorites: [],
 };
 // null means the account has not opted in. A synced profile with default values is different.
 export const profile = plugin("edikabe.tuning").preference<Stored | null>("profile", {
@@ -47,7 +52,13 @@ export function decodeProfile(wire?: { version: number; value: unknown }): Setti
 	const value = readPreferenceValue(profile, wire);
 	if (!value) return undefined;
 	// Normalize only on read. Loading a profile never writes it back to Pi.
-	return { ...value, alignSessions: value.alignSessions ?? null, showChevrons: value.showChevrons ?? null };
+	return {
+		...value,
+		organization: value.organization ?? native,
+		favorites: value.favorites ?? [],
+		alignSessions: value.alignSessions ?? null,
+		showChevrons: value.showChevrons ?? null,
+	};
 }
 
 // Wire snapshots are new objects and JSON key order is not meaningful. Array order is significant.

@@ -14,7 +14,7 @@ export type Access = Capabilities & {
 	pins: ReadonlyMap<string, string>;
 };
 export const pinKey = (p: Pin) => `${p.type}:${p.id}`;
-export type Simple = Exclude<keyof Settings, "appearance" | "folders" | "shortcuts">;
+export type Simple = Exclude<keyof Settings, "appearance" | "folders" | "shortcuts" | "organization" | "favorites">;
 export type Change = { id: string; put: (draft: Settings) => void } & (
 	| {
 			key: keyof Look | Simple;

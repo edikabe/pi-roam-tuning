@@ -1,4 +1,6 @@
 [data-coding-rail]:has(.marker[data-tuning-align-sessions]) {
+	/* Capture Pi's icon and gap before the grouped tree sets its own depth step. */
+	--tuning-label-step: var(--rail-step);
 	/* Only All things adds a disclosure to a session. Keep its click target and
   * start the link in the icon column, just as in the other two modes. */
 	&
@@ -12,20 +14,24 @@
 			block-size: 1rem;
 		}
 		& + a[data-coding-row] {
-			margin-inline-start: calc(-1 * var(--rail-step));
+			margin-inline-start: calc(-1 * var(--tuning-label-step));
 			/* Pi caps a link at the text cell. Include the recovered icon column too. */
-			max-inline-size: calc(100% + var(--rail-step));
+			max-inline-size: calc(100% + var(--tuning-label-step));
 		}
+	}
+	/* A session shortcut uses the same gutter as its original, not an extra icon. */
+	& [data-tuning-bookmark-session] > a:has([data-tuning-session-label]) > svg {
+		display: none;
 	}
 	/* Reserve one native step even for plain titles. Float the first grapheme
   * back into that gutter so its font's advance never sets the text column. */
-	& [data-coding-row-name][data-tuning-session-label] {
-		padding-inline-start: var(--rail-step);
+	& :is([data-coding-row-name], [data-coding-archived-name])[data-tuning-session-label] {
+		padding-inline-start: var(--tuning-label-step);
 		&[data-tuning-session-label="emoji"]::first-letter {
 			float: inline-start;
 			font-size: 1rem;
 			line-height: var(--semantic-dimension-size-icon);
-			margin-inline-start: calc(-1 * var(--rail-step));
+			margin-inline-start: calc(-1 * var(--tuning-label-step));
 		}
 	}
 }

@@ -1,6 +1,6 @@
 {
 	"name": "edikabe.tuning",
-	"version": "0.8.0",
+	"version": "0.9.0",
 	"title": "Tuning",
 	"icon": "dock_to_right",
 	"description": "Customize Pi Roam, preview suggestions in chat and sync personal settings across devices.",

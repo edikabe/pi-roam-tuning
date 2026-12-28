@@ -1,12 +1,15 @@
+import type { RailModel } from "@earendil-works/pi-roam/v1/web/coding";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useRailToggle } from "../settings.ts";
+import { BranchMenu } from "./branch-menu.tsx";
+import type { BindRail } from "./branches.ts";
 import { watchLabels } from "./labels.ts";
 import styles from "./layout.module.css";
 import { railMode } from "./mode.ts";
 
 // A hidden header contribution scopes the layout and its lifetime to this rail. Never
 // replace RailRowView: Pi owns navigation, native tooltips, folds, marks and menus.
-export function RailLayout() {
+export function RailLayout({ model, bind }: { model: RailModel; bind: BindRail }) {
 	const ref = useRef<HTMLSpanElement>(null);
 	const [showChevrons] = useRailToggle("showChevrons", true);
 	const [alignSessions] = useRailToggle("alignSessions", true);
@@ -24,12 +27,15 @@ export function RailLayout() {
 		if (align && tree && CSS.supports("selector(:has(*))")) return watchLabels(tree);
 	}, [align]);
 	return (
-		<span
-			hidden
-			ref={ref}
-			className={styles.marker}
-			data-tuning-align-sessions={align || undefined}
-			data-tuning-arrows={arrows}
-		/>
+		<>
+			<span
+				hidden
+				ref={ref}
+				className={styles.marker}
+				data-tuning-align-sessions={align || undefined}
+				data-tuning-arrows={arrows}
+			/>
+			<BranchMenu marker={ref} model={model} bind={bind} />
+		</>
 	);
 }

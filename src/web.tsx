@@ -3,13 +3,20 @@ import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import {
 	Apps,
 	type Command,
+	Components,
+	command,
 	PiSettings,
 	PluginTexts,
 	pageHold,
 	useNarrowViewport,
 	useRegistry,
 } from "@earendil-works/pi-roam/v1/web";
-import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
+import {
+	CodingRailActions,
+	CodingRailRows,
+	CodingRailSections,
+	type RailAction,
+} from "@earendil-works/pi-roam/v1/web/coding";
 import { Commands } from "@earendil-works/pi-roam/v1/web/kit";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { AppearanceMarker } from "./appearance/marker.tsx";
@@ -18,11 +25,15 @@ import { useShown } from "./assistant/overlay.ts";
 import { registerAssistant } from "./assistant/register.tsx";
 import { PluginCommands } from "./commands.tsx";
 import { DockSection } from "./dock.tsx";
-import { registerFolders } from "./folders.tsx";
+import { folderActions, folderRows } from "./folders.tsx";
 import { messages } from "./messages.ts";
+import { groupMessages } from "./organization/messages.ts";
+import { Organization, type ViewEntry } from "./organization/register.tsx";
 import { paletteMessages } from "./palette.ts";
 import { Panel, SidebarSetting } from "./panel.tsx";
 import { section, tuning } from "./plugin.ts";
+import { branchMenus } from "./rail/branches.ts";
+import { collapseAll } from "./rail/collapse.ts";
 import { RailLayout } from "./rail/layout.tsx";
 import { AppSidebar } from "./sidebar.tsx";
 import { ProfileConnection, useSetting } from "./sync/connection.ts";
@@ -66,8 +77,10 @@ export default defineFacet((host, self) => {
 		...paletteMessages.translations,
 		...words.translations,
 		...syncMessages.translations,
+		...groupMessages.translations,
 	]);
 	registerAssistant(self);
+	command(self, collapseAll);
 	self.contribute(PluginTexts, [
 		{
 			locale: "fr",
@@ -83,9 +96,16 @@ export default defineFacet((host, self) => {
 		{ slot: "this-pi", order: 12, part: tuning.id("plugins-sidebar"), component: GlobalShortcut },
 	]);
 	preferenceSection(self, { name: section, title: messages.message("title"), icon: TuningIcon, component: Panel });
-	registerFolders(self);
+	self.contribute(CodingRailRows, folderRows);
+	const branches = branchMenus();
+	self.contribute(CodingRailActions, [...branches.actions, ...folderActions]);
 	self.contribute(CodingRailSections, [
-		{ slot: "header", part: tuning.id("layout"), order: 95, component: RailLayout },
+		{
+			slot: "header",
+			part: tuning.id("layout"),
+			order: 95,
+			component: ({ model }) => <RailLayout model={model} bind={branches.bind} />,
+		},
 		{ slot: "body", part: tuning.id("dock"), order: 5, component: DockSection },
 	]);
 	// Group the holds under one provider so Pi can key them by plugin and position.
@@ -93,6 +113,11 @@ export default defineFacet((host, self) => {
 		const declarations = live.writable<readonly Command[]>([]);
 		live.contribute(Commands, declarations);
 		pageHold(live, ProfileConnection);
+		const views = live.writable<readonly ViewEntry[]>([]);
+		const actions = live.writable<readonly RailAction[]>([]);
+		live.contribute(Components, views);
+		live.contribute(CodingRailActions, actions);
+		pageHold(live, () => <Organization views={views} actions={actions} />);
 		pageHold(live, Tuning);
 		pageHold(live, WidthMarker);
 		pageHold(live, AppearanceMarker);

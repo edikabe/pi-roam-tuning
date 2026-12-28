@@ -15,6 +15,7 @@ import { tool, verbs } from "../src/assistant/tools.ts";
 import { type Handles, write } from "../src/assistant/transaction.ts";
 import { colors, lineIcons, symbols } from "../src/palette.ts";
 import type { FolderStyle } from "../src/preferences.ts";
+import { initial } from "../src/sync/profile.ts";
 
 const home = ids.workspace("home");
 const work = ids.workspace("work");
@@ -22,6 +23,8 @@ const first: FolderStyle = { workspace: home, symbol: "🖨️", color: "mint" }
 const second: FolderStyle = { workspace: work, symbol: "💻", color: "iris" };
 const pin = { type: "thing", id: ids.thing("visible") } as const;
 const base: Settings = {
+	organization: initial.organization,
+	favorites: [],
 	appearance: defaults,
 	folders: [first, second],
 	width: "normal",
@@ -275,6 +278,8 @@ function store(current: Settings, notReady?: keyof Settings, full?: keyof Settin
 		};
 	}
 	const handles: Handles = {
+		organization: handle("organization"),
+		favorites: handle("favorites"),
 		appearance: handle("appearance"),
 		width: handle("width"),
 		sidebar: handle("sidebar"),

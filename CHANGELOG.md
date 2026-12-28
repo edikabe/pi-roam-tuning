@@ -1,5 +1,22 @@
 # Tuning
 
+## [0.9.0]
+
+- Right-click an expandable row or section heading to **Collapse all** or **Expand all** in just that branch, in either layout. Row actions are also available from **⋯**.
+- In grouped mode, Resources and Inherited start collapsed inside projects and spaces. Change the default in Sidebar. Manual choices take priority for each section in each folder, without changing root resources.
+- **Collapse all in the sidebar**: fold open sections and nested folders in either layout from the command menu, without leaving the conversation. Assign a shortcut in Pi’s Keyboard shortcuts; none is set by default.
+- **Sidebar → Group by type**: preview and reorder sections before applying. Keep conversations separate from each folder’s collapsible Resources group. Archive and optional Pulse sections share the same bold headings, chevrons and row alignment. Optional counts, empty-section filtering, remembered folds and compact spacing. Native remains the default.
+- Align access marks across folders and conversations, inset chevrons, center counts and separate clipped titles from menus. With aligned titles, preview optional speech bubbles for conversations without a leading emoji.
+- Match Archive spacing and show its count even when collapsed (`+` for a partial count). Align project and space chevrons with conversation icons or keep names aligned. Preview and sync the indent per level (8–32 px, default 16 px).
+- Add personal favorites from row menus and optionally show the last five conversations viewed in this browser. The optional v1 profile syncs layout and favorite IDs, not history or folds.
+- Dans les deux dispositions, un clic droit sur une ligne ou une section repliable propose **Réduire tout** et **Développer tout** pour cette seule branche. Les lignes proposent aussi ces actions dans **⋯**.
+- En mode regroupé, Ressources et Héritées sont repliées par défaut dans les projets et espaces. Ce réglage se modifie dans Barre latérale. Tes choix manuels priment pour chaque section de chaque dossier, sans modifier les ressources de la racine.
+- **Tout replier dans la barre latérale** : replie les sections et dossiers ouverts dans les deux dispositions depuis la palette de commandes, sans quitter la discussion. Choisis ton raccourci dans les réglages clavier de Pi ; aucune touche n’est attribuée par défaut.
+- **Barre latérale → Regrouper par type** : prévisualise et réordonne les sections avant d’appliquer. Chaque dossier sépare ses discussions de son groupe Ressources repliable. Les archives et les sections facultatives de Pulse reprennent les mêmes titres en gras, chevrons et alignements. Compteurs, masquage des sections vides, mémorisation et mode compact en option. La disposition native reste celle par défaut.
+- Aligne les indicateurs d’accès des dossiers et discussions, dégage les chevrons du bord, centre les compteurs et espace les titres tronqués et les menus. Avec les titres alignés, prévisualise les bulles facultatives des discussions sans emoji initial.
+- Harmonise les marges des archives et affiche leur compteur même une fois repliées (`+` si le nombre est partiel). Aligne les chevrons des projets et espaces sur les icônes des discussions ou garde les noms alignés. Prévisualise et synchronise le retrait par niveau (8 à 32 px, 16 px par défaut).
+- Ajoute des favoris personnels depuis le menu des lignes et affiche, si tu le souhaites, les cinq dernières discussions consultées dans ce navigateur. Le profil v1 facultatif synchronise la disposition et les identifiants des favoris, pas l’historique ni l’état des sections repliées.
+
 ## [0.8.0]
 
 - **Tuning → Sync**: start on the browser you customized. Once confirmed, an optional personal profile follows your account across devices via `pi.preferences`. Existing browser settings stay separate. Opening another browser never seeds a profile.

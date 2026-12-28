@@ -1,4 +1,4 @@
-import type { FacetSelf, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
 import {
 	CheckIcon,
 	FolderIcon,
@@ -10,7 +10,7 @@ import {
 	useMessages,
 } from "@earendil-works/pi-roam/v1/web";
 import { MeModalRoute } from "@earendil-works/pi-roam/v1/web/chrome";
-import { CodingRailActions, CodingRailRows, type RailRow } from "@earendil-works/pi-roam/v1/web/coding";
+import type { RailAction, RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import { openModalRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { type KeyboardEvent, useState } from "react";
 import { useShown } from "./assistant/overlay.ts";
@@ -22,23 +22,16 @@ import { type FolderStyle, hasFolderStyle, updateFolder } from "./preferences.ts
 import { useSetting } from "./sync/connection.ts";
 import { editableType, type StyleTarget, spaceKind, type TargetType, targetsByKind } from "./targets.ts";
 
-export function registerFolders(self: FacetSelf) {
-	self.contribute(
-		CodingRailRows,
-		Array.from(targetsByKind.keys(), (kind) => ({ kind, icon: PlaceIcon })),
-	);
-	self.contribute(
-		CodingRailActions,
-		Array.from(targetsByKind.values(), (type) => ({
-			id: tuning.id(type === "space" ? "customize-space" : "customize-folder"),
-			title: messages.message(type === "space" ? "editSpace" : "editFolder"),
-			order: 74,
-			icon: type === "space" ? SpaceIcon : FolderIcon,
-			appliesTo: (row: RailRow) => editableType(row) === type,
-			run: async (row: RailRow) => openModalRoute(MeModalRoute, [section, "sidebar", row.workspace]),
-		})),
-	);
-}
+export const folderRows = Array.from(targetsByKind.keys(), (kind) => ({ kind, icon: PlaceIcon }));
+export const folderActions: RailAction[] = Array.from(targetsByKind.values(), (type) => ({
+	id: tuning.id(type === "space" ? "customize-space" : "customize-folder"),
+	title: messages.message(type === "space" ? "editSpace" : "editFolder"),
+	order: 74,
+	icon: type === "space" ? SpaceIcon : FolderIcon,
+	appliesTo: (row: RailRow) => editableType(row) === type,
+	run: async (row: RailRow) => openModalRoute(MeModalRoute, [section, "sidebar", row.workspace]),
+}));
+
 function PlaceIcon({ row }: { row: RailRow }) {
 	const enabled = useShown("showColors", useSetting("showColors")[0]);
 	const all = useShown("folders", useSetting("folders")[0]);

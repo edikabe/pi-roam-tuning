@@ -16,7 +16,7 @@ import {
 	person,
 } from "@earendil-works/pi-roam/v1/testing";
 import { initial, profile } from "../src/sync/profile.ts";
-import { go, language, ME, makeProject, plugins, ROOT, shot, shown, signIn, sourceOnly } from "./page.ts";
+import { go, language, ME, makeProject, plugins, ROOT, setIndent, shot, shown, signIn, sourceOnly } from "./page.ts";
 
 const tablet = { width: 820, height: 1180, phone: true };
 const start = '[data-sync-action="start"]';
@@ -298,7 +298,7 @@ test(
 		const second = await Browser.start();
 		try {
 			const folder = await makeProject(page, "Games");
-			const { alignSessions, showChevrons, ...older } = initial;
+			const { alignSessions, showChevrons, organization, favorites, ...older } = initial;
 			assert.equal(alignSessions, null);
 			assert.equal(showChevrons, null);
 			const previous = { ...older, width: "wide", folders: [{ workspace: folder, symbol: "🎮", color: "mint" }] };
@@ -325,11 +325,43 @@ test(
 			for (const browser of [b, second])
 				await browser.wait(`!document.querySelector('[data-tuning-align-sessions]')`);
 			await b.wait(shown(`${align}[aria-checked="false"]`));
-			assert.deepEqual(await read(page), { ...previous, alignSessions: false, showChevrons: false });
+			assert.deepEqual(await read(page), {
+				...previous,
+				organization,
+				favorites,
+				alignSessions: false,
+				showChevrons: false,
+			});
 			await b.reload();
 			await b.wait(shown(on));
 			await b.wait(shown(`${align}[aria-checked="false"]`));
 			assert.equal(await b.text(`[data-coding-fold="${folder}"]`), "🎮");
+			await b.click('[data-tuning-mode="grouped"]');
+			await b.wait(shown("[data-tuning-group-preview]"));
+			await setIndent(b, 11);
+			await b.click('[data-tuning-layout="insetFolders"]');
+			await b.click('[data-tuning-layout="foldResources"]');
+			assert.equal(await second.evaluate(shown("[data-tuning-grouped]")), false);
+			await b.click("[data-tuning-apply-layout]");
+			const group = '[data-tuning-group="projects"]';
+			for (const browser of [b, second]) {
+				await browser.wait(shown(`${group} [data-coding-fold="${folder}"]`));
+				await browser.wait(shown('[data-tuning-layout="foldResources"]:not(:checked)'));
+				await browser.wait(
+					`document.querySelector('[data-tuning-grouped]:not([data-inset-folders])')?.style.getPropertyValue('--tuning-indent')==='11px'`,
+				);
+			}
+			await b.click("[data-me-close]");
+			await b.click(`${group} > button`);
+			await b.wait(shown(`${group} > button[aria-expanded="false"]`));
+			assert.ok(await second.evaluate(shown(`${group} > button[aria-expanded="true"]`)));
+			assert.deepEqual(await read(page), {
+				...previous,
+				organization: { ...organization, grouped: true, indent: 11, insetFolders: false, foldResources: false },
+				favorites,
+				alignSessions: false,
+				showChevrons: false,
+			});
 			assert.deepEqual(b.errors, []);
 			assert.deepEqual(second.errors, []);
 			assert.deepEqual(page.server.errors, []);

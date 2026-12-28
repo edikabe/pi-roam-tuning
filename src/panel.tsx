@@ -21,6 +21,7 @@ import { DockEditor } from "./dock.tsx";
 import { FolderEditor } from "./folders.tsx";
 import { messages } from "./messages.ts";
 import { navigation } from "./navigation.ts";
+import { OrganizationEditor } from "./organization/editor.tsx";
 import styles from "./panel.module.css";
 import { usePlaces } from "./places.ts";
 import { RailOptions } from "./rail/options.tsx";
@@ -161,6 +162,7 @@ function Preferences({
 						) : null}
 						<Highlight area="sidebar" />
 						<RailOptions />
+						<OrganizationEditor />
 						{!project ? palette : null}
 					</>
 				) : null}

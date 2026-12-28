@@ -1,0 +1,107 @@
+/* Keep the same inset outside each control. Pi includes its start padding in
+ * the row fill; the extra 1rem belongs to the chevron, not to the depth. */
+[data-coding-rail]:has(.columns) {
+	--rail-row-start: calc(var(--rail-row-end) + 1rem);
+
+	& [data-coding-session-time] {
+		display: inline-block;
+		inline-size: max-content;
+	}
+	/* A lock or group is followed by Pi's time/status cell, even for a
+	 * project without a time. Never widen the invisible, accessible time
+	 * under a status or the native menu that replaces it on hover. */
+	& [data-coding-access] + span {
+		--tuning-time-space: max(2.125rem, var(--tuning-clock, 0px));
+		& > span:not(:has(> [data-coding-more]), [data-coding-status], [data-coding-status]:not(:empty) + span) {
+			min-inline-size: var(--tuning-time-space);
+			text-align: end;
+		}
+		/* Keep the mark centered in Pi's icon box just as on rows without a lock. */
+		& > [data-coding-status]:not(:empty) {
+			margin-inline-start: calc(var(--tuning-time-space) - var(--semantic-dimension-size-icon));
+		}
+	}
+	/* Leave the gap between icons and names alone; only separate the end
+	 * of a clipped label from the access mark, time or menu. */
+	& :is(a[data-coding-row], a[data-coding-thing], [data-coding-restore-line]) + span {
+		margin-inline-start: 0.25rem;
+		column-gap: 0.375rem;
+	}
+	& a[data-coding-row] + span:has(> [data-coding-access], [data-coding-session-time]) {
+		min-inline-size: min-content;
+	}
+	/* A resource kind can be longer than the 40% end track in a deep
+	 * folder. Let Pi ellipsize that text, not spill back over the name. */
+	& a[data-coding-thing] + span > span {
+		min-inline-size: 0;
+	}
+}
+/* Tablet: Pi places the menu beside the time in the same flex cell. On
+ * phones it is a separate button, and with a mouse it overlays the time. */
+@media (hover: none) and (width >= 48rem) {
+	[data-coding-rail]:has(.columns)
+		:is(a[data-coding-row], a[data-coding-thing], [data-coding-restore-line])
+		+ span
+		> span
+		> span:has(> [data-coding-more]) {
+		margin-inline-start: 0.375rem;
+	}
+}
+
+/* The first visible control in a folder row is its chevron, not its icon.
+ * Offset the whole branch once. Never accumulate the inset in subfolders
+ * or shift the row background, right controls or top-level headings. */
+.columns {
+	--rail-step: var(--tuning-indent);
+}
+[data-coding-rail]:has([data-tuning-arrows])
+	.columns[data-inset-folders]
+	:is([data-tuning-group="projects"], [data-tuning-group="spaces"])
+	> [data-coding-item-of="place"]:has(> * > [data-coding-fold] [data-tuning-color]) {
+	--rail-row-start: calc(var(--rail-row-end) + 2rem);
+}
+
+/* Same two-digit minimum in the preview, in Pulse and at every level.
+ * Wider numbers and Pulse's trailing + still take their natural width. */
+:is([data-tuning-group] > button, [data-tuning-group-preview] button) > small,
+[data-coding-rail]:has(.columns) [data-pulse-label] + span:last-child,
+[data-coding-archive-fold] > [data-tuning-archive-count] {
+	box-sizing: border-box;
+	min-inline-size: calc(2ch + 0.8rem);
+	margin-inline-start: auto;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	font-weight: 600;
+	font-size: 0.79rem;
+	flex: none;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	border-radius: 1rem;
+	padding: 0 0.4rem;
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+[data-coding-archive-fold] > [data-tuning-archive-count] {
+	pointer-events: none;
+}
+
+/* A purely decorative outline. It consumes no text, pointer events or
+ * accessible name, and disappears as soon as the title gains an emoji. */
+[data-coding-rail]:has(.columns[data-bubbles]) [data-tuning-session-label="plain"] {
+	position: relative;
+}
+[data-coding-rail]:has(.columns[data-bubbles]) [data-tuning-session-label="plain"]::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 50%;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+[data-coding-rail]:has(.columns[data-bubbles]) [data-tuning-session-label="plain"]::before,
+.bubble {
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+	background: var(--semantic-color-icon-secondary);
+	mask: url("./bubble.svg") center / 100% no-repeat;
+}

@@ -1,6 +1,7 @@
 import { arr, bool, nullable, oneOf } from "@earendil-works/pi-roam/v1";
 import { type PageSlot, slotOf, useHost, usePageSlot } from "@earendil-works/pi-roam/v1/web";
 import { appearance } from "../appearance/options.ts";
+import { favoriteSchema, native, organizationSchema } from "../organization/options.ts";
 import { tuning } from "../plugin.ts";
 import { type FolderStyle, folderStyle, limit, link, type Pin, widths } from "../preferences.ts";
 import type { Settings } from "./profile.ts";
@@ -34,6 +35,14 @@ export const shortcuts = tuning.pageSlot<Pin[] | null>("shortcuts", {
 	initial: null,
 	stored: { version: 1, schema: nullable(arr(link, { max: limit })) },
 });
+const organization = tuning.pageSlot<Settings["organization"]>("organization", {
+	initial: native,
+	stored: { version: 1, schema: organizationSchema },
+});
+const favorites = tuning.pageSlot<Settings["favorites"]>("favorites", {
+	initial: [],
+	stored: { version: 1, schema: arr(favoriteSchema) },
+});
 // One mapping for every reader and writer, including migration and Assistant transactions.
 export const slots: { [K in keyof Settings]: PageSlot<Settings[K]> } = {
 	appearance,
@@ -45,6 +54,8 @@ export const slots: { [K in keyof Settings]: PageSlot<Settings[K]> } = {
 	showChevrons,
 	alignSessions,
 	showDock,
+	organization,
+	favorites,
 	shortcuts,
 };
 
@@ -60,6 +71,8 @@ export function useLocalHandles() {
 		showDock: slotOf(host, showDock),
 		showChevrons: slotOf(host, showChevrons),
 		alignSessions: slotOf(host, alignSessions),
+		organization: slotOf(host, organization),
+		favorites: slotOf(host, favorites),
 		shortcuts: slotOf(host, shortcuts),
 	};
 }
@@ -75,6 +88,8 @@ export function useLocalSettings(): Settings {
 		showDock: usePageSlot(showDock)[0],
 		showChevrons: usePageSlot(showChevrons)[0],
 		alignSessions: usePageSlot(alignSessions)[0],
+		organization: usePageSlot(organization)[0],
+		favorites: usePageSlot(favorites)[0],
 		shortcuts: usePageSlot(shortcuts)[0],
 	};
 }

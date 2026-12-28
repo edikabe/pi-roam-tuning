@@ -1,0 +1,178 @@
+.modes,
+.buttons,
+.layout,
+.row,
+.row label,
+.setting {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+}
+.modes,
+.sample {
+	padding: 0.25rem;
+	border-radius: 0.65rem;
+	background: var(--semantic-color-background-canvas);
+	border: 1px solid var(--tuning-line);
+}
+.modes button,
+.row button,
+.sample button,
+.apply {
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	border-radius: 0.45rem;
+}
+.modes button,
+.apply {
+	padding: 0.5rem 0.65rem;
+}
+.modes button {
+	flex: 1;
+}
+.modes button[aria-pressed="true"],
+.row button:hover,
+.sample button:hover {
+	background: var(--tuning-hover);
+}
+.modes button[aria-pressed="true"] {
+	font-weight: 600;
+	color: var(--tuning-accent);
+}
+.layout {
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 1rem;
+}
+.layout > div {
+	flex: 1 1 13rem;
+	min-width: 0;
+}
+.row {
+	border: 0;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+	gap: 0.22rem;
+	padding-block: 0.35rem;
+	border-block-end: 1px solid var(--tuning-line);
+	cursor: grab;
+}
+.handle {
+	color: var(--tuning-muted);
+}
+.row label,
+.setting {
+	flex: 1;
+	cursor: pointer;
+	min-height: 1.75rem;
+}
+.row input,
+.setting input {
+	flex: none;
+	margin: 0;
+	inline-size: 1rem;
+	block-size: 1rem;
+	accent-color: var(--tuning-accent);
+}
+.row button {
+	display: grid;
+	place-items: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+	color: var(--tuning-muted);
+}
+.row svg {
+	width: 1rem;
+	height: 1rem;
+}
+.sample {
+	padding: 0.55rem 0.65rem;
+	font: var(--semantic-typography-ui-secondary);
+}
+.sample :is(span, button) {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.19rem 0;
+}
+.sample span {
+	padding-inline-start: 1rem;
+}
+.inside {
+	padding-inline-start: var(--tuning-indent);
+}
+.sample .branch > span > svg:first-child {
+	flex: none;
+	width: 1rem;
+	margin-inline: -1rem -0.4rem;
+}
+.sample .branch:has(.inside) > span > svg:first-child {
+	transform: rotate(90deg);
+}
+.sample[data-inset-folders] .branch {
+	padding-inline-start: 1rem;
+}
+@media (hover: hover) {
+	.sample:not([data-arrows]) .branch {
+		padding-inline-start: 0;
+	}
+	.sample:not([data-arrows]) .branch > span > svg:first-child {
+		display: none;
+	}
+}
+.indent {
+	margin-block: 0.8rem;
+}
+.indent label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem;
+}
+.indent b {
+	font-variant-numeric: tabular-nums;
+}
+.indent input {
+	margin: 0;
+	inline-size: 100%;
+	min-block-size: 2rem;
+	accent-color: var(--tuning-accent);
+}
+.sample button {
+	width: 100%;
+	gap: 0;
+	font-weight: 700;
+}
+.sample button svg {
+	width: 1rem;
+	flex: none;
+}
+.sample i {
+	flex: none;
+	inline-size: 0.9rem;
+	block-size: 0.9rem;
+}
+.sample svg {
+	width: 0.9rem;
+	height: 0.9rem;
+}
+.sample button[aria-expanded="true"] svg {
+	transform: rotate(90deg);
+}
+.sample[data-compact] :is(button, span) {
+	padding-block: 0.06rem;
+}
+.buttons {
+	margin-block-start: 0.7rem;
+	justify-content: flex-end;
+}
+.apply {
+	background: var(--tuning-accent);
+	color: var(--semantic-color-background-canvas);
+	font-weight: 600;
+}

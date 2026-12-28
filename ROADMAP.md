@@ -2,7 +2,7 @@
 
 [Latest release on GitHub](https://github.com/edikabe/pi-roam-tuning/releases/latest) · [Changelog](CHANGELOG.md)
 
-**Next milestone:** v0.9.0 — Sidebar. The first proposed feature is a favorites list for folders and resources. Future versions are targets, not commitments.
+**Next milestone:** v0.10.0 — Conversation navigation. The first proposed feature is a clickable path from Global to the current conversation. Future versions are targets, not commitments.
 
 Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
 
@@ -21,10 +21,29 @@ Validated on Mac and iPad. The settings profile is optional; upgrading does not 
 
 ## v0.9.0 — Sidebar
 
-- [ ] Pin favorite folders and resources alongside Pi Roam’s pinned conversations.
-- [ ] Show the five most recently viewed conversations across folders.
-- [ ] Offer a compact layout with less space between rows.
-- [ ] Collapse all open folders in one action.
+The grouped layout is optional. Upgrading keeps the native tree and does not change an existing v1 sync profile.
+
+- [x] Preview an opt-in grouped layout: standalone conversations, projects, spaces and root resources. Keep Pi’s native tree by default.
+- [x] Keep each folder’s resources under a separate collapsible group after conversations and subfolders (option B).
+- [x] Reorder and hide sections, show section counts, hide empty groups and remember folds on the device.
+- [x] Align bold section headings with the icon column at each depth, keeping chevrons in the margin.
+- [x] Use the same grid in Archive and optional Pulse sections, including conversation shortcuts and touch controls.
+- [x] Align access marks independently of localized times, inset chevrons and center counts. Preview optional speech bubbles for aligned titles without a leading emoji.
+- [x] Match Archive’s spacing to the other sections and count accessible archived items even when folded. Mark partial counts with `+`.
+- [x] Preview and sync the per-level indent (8–32 px, default 16 px) independently of the project and space chevron alignment.
+- [x] Pin favorite conversations, folders and resources alongside Pi Roam’s pinned conversations.
+- [x] Optionally show the five most recently viewed conversations across folders, with device-only history.
+- [x] Offer a compact layout with less space between rows while preserving touch targets.
+- [x] Collapse all open sidebar folders and sections in either layout from the command menu or a personal keyboard shortcut. Preserve the active conversation and draft.
+- [x] Start Resources and Inherited collapsed inside projects and spaces by default. Sync the opt-out, not the per-folder choices. Restore manual openings and closures independently.
+- [x] Collapse or expand a single branch from the context menu of each foldable row and heading. Keep Pi’s row actions and touch menu in both layouts.
+
+### Manual follow-up
+
+- [ ] Check the grouped layout, branch menus, remembered resource sections and collapse command on a physical Mac and iPad.
+
+### Suggested sidebar follow-ups after v0.9.0 (unscheduled)
+
 - [ ] Show the number of conversations in each folder.
 - [ ] Restore the sidebar scroll position when switching apps.
 - [ ] Show quick actions on hover or keyboard focus to rename, move, pin or archive a conversation.
@@ -61,6 +80,7 @@ See [GitHub Releases](https://github.com/edikabe/pi-roam-tuning/releases) for pu
 
 | Version | Highlights |
 | --- | --- |
+| v0.9.0 | Group the sidebar, reorder sections, keep favorites and recent conversations, and expand or collapse a branch. |
 | v0.8.0 | Opt in to private settings sync, customize spaces and align sidebar titles across desktop and touchscreens. |
 | v0.7.0 | Tuning Assistant: review suggestions in chat, preview selected changes and apply or undo them locally. |
 | v0.6.0 | Compare 20 themes, customize typography and corners, and highlight conversations and messages. |

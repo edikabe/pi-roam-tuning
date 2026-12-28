@@ -13,9 +13,9 @@ export const syncMessages = tuning.messages(
 				"Start from the browser whose settings you want to keep. Your other devices will use them when signed in to the same account on this Pi.",
 			empty: "This browser still has the defaults. Start sync on the device you already customized.",
 			details:
-				"Your theme, fonts, folder and space styles, conversation layout, sidebar and shortcuts follow you. Changes on one device update the others.",
+				"Your theme, fonts, folder and space styles, conversation layout, sidebar, favorites and shortcuts follow you. Changes on one device update the others.",
 			privacy:
-				"Assistant permissions, selections and previews stay in this browser. Agents cannot read your profile.",
+				"Recent conversations, section folds, Assistant permissions, selections and previews stay in this browser. Agents cannot read your profile.",
 			start: "Start sync from this browser",
 			confirmStart:
 				"Save these settings to your Pi account? Your other devices will follow this profile. Each browser keeps its previous local settings separately.",
@@ -40,9 +40,9 @@ export const syncMessages = tuning.messages(
 				"Commence depuis le navigateur dont tu veux garder les réglages. Tes autres appareils les retrouveront en se connectant au même compte sur ce Pi.",
 			empty: "Ce navigateur utilise les réglages par défaut. Lance la synchronisation depuis l’appareil que tu as déjà personnalisé.",
 			details:
-				"Thème, polices, dossiers, espaces, affichage des discussions, barre latérale et raccourcis te suivent. Les changements sur un appareil se répercutent sur les autres.",
+				"Thème, polices, dossiers, espaces, affichage des discussions, barre latérale, favoris et raccourcis te suivent. Les changements sur un appareil se répercutent sur les autres.",
 			privacy:
-				"Les autorisations, les sélections et les aperçus de l’Assistant restent dans ce navigateur. Les agents ne peuvent pas lire ton profil.",
+				"L’historique des discussions récentes, les sections repliées, les autorisations, les sélections et les aperçus de l’Assistant restent dans ce navigateur. Les agents ne peuvent pas lire ton profil.",
 			start: "Synchroniser depuis ce navigateur",
 			confirmStart:
 				"Enregistrer ces réglages sur ton compte Pi ? Tes autres appareils suivront ce profil. Chaque navigateur conserve à part ses anciens réglages locaux.",

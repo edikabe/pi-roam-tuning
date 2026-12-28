@@ -1,25 +1,40 @@
 import { hasLeadingEmoji } from "./emoji.ts";
 
-// Pi recreates a pinned session as a different kind of *list item*. Classify both
-// here so the layout only needs one marker. Never copy a title or ID into it.
-export function sessionLabel(item: DOMStringMap | undefined, text: string | null) {
+// Do not infer the row kind from its title. An archived folder has a lead
+// icon before the text; a session, including a read-only one, never does.
+export function sessionLabel(item: DOMStringMap | undefined, text: string | null, grouped = false, hasLead = false) {
 	if (!item || text === null) return undefined;
-	if (item.codingItemOf !== "session" && item.codingPinnedItem === undefined) return undefined;
+	const native = item.codingItemOf === "session" || item.codingPinnedItem !== undefined;
+	const extra =
+		item.pulseRow !== undefined ||
+		item.tuningBookmarkSession !== undefined ||
+		(item.codingArchivedRow !== undefined && !hasLead);
+	if (!native && !(grouped && extra)) return undefined;
 	return hasLeadingEmoji(text) ? "emoji" : "plain";
 }
 
 // Observe the Coding tree only. Resource links (including a session's own Things)
 // do not have data-coding-row. Don't inherit the kind of an enclosing level.
 const link = "a[data-coding-row]";
-const label = `${link} [data-coding-row-name]`;
 const tag = "data-tuning-session-label";
 export function watchLabels(tree: Element) {
+	const grouped = !!tree.querySelector("[data-tuning-grouped]");
+	const native = `${link} [data-coding-row-name]`;
+	const label = grouped
+		? `${native}, [data-coding-archived-name], [data-tuning-bookmark-session] [data-coding-row-name]`
+		: native;
 	function mark(node: Element) {
 		const text = node.firstChild;
-		const item = node.closest(link)?.parentElement?.parentElement;
+		const archive = node.hasAttribute("data-coding-archived-name");
+		const item = archive
+			? node.closest<HTMLElement>("[data-coding-archived-row]")
+			: (node.closest(link)?.parentElement?.parentElement ??
+				node.closest<HTMLElement>("[data-tuning-bookmark-session]"));
 		const kind = sessionLabel(
 			item?.dataset,
 			node.childNodes.length === 1 && text?.nodeType === Node.TEXT_NODE ? text.textContent : null,
+			grouped,
+			archive && !!node.parentElement?.previousElementSibling,
 		);
 		if (kind) node.setAttribute(tag, kind);
 		else if (node.hasAttribute(tag)) node.removeAttribute(tag);

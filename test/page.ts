@@ -43,7 +43,7 @@ const ME = "/?app=pi.coding.app&modal=pi.chrome.me/tuning";
 const PANEL_READY = "[data-tuning-panel]";
 const shown = (selector: string) => `document.querySelector('${selector}')?.getClientRects().length > 0`;
 
-export async function makeProject(page: OpenedPage, name: string) {
+export async function makeProject(page: OpenedPage, name: string, locked = false) {
 	return page.server.host.root(async (root) => {
 		const things = await root.get(Things, {});
 		const workspace = await things.pi({}, root);
@@ -51,7 +51,12 @@ export async function makeProject(page: OpenedPage, name: string) {
 			await makeWorkspace(
 				things,
 				Project,
-				{ workspace, name, input: { folder: tmpdir() }, by: { kind: "person", person: page.as.person } },
+				{
+					workspace,
+					name,
+					input: { folder: tmpdir(), private: locked },
+					by: { kind: "person", person: page.as.person },
+				},
 				root,
 			)
 		).workspace;
@@ -76,7 +81,7 @@ export function makeDocument(page: OpenedPage, folder: WorkspaceId) {
 		).thing;
 	}, ctx);
 }
-async function makeSession(page: OpenedPage, script: string[] = ["Ready."]) {
+async function makeSession(page: OpenedPage, script: string[] = ["Ready."], name = "My session") {
 	const pi = await page.server.host.root(async (root) => (await root.get(Things, {})).pi({}, root), ctx);
 	const provider = await testModelProvider(page.server, { workspace: pi, by: page.as, script }, ctx);
 	const model = { provider, model: ids.model("faux-1"), thinking: "off" } as const;
@@ -84,7 +89,7 @@ async function makeSession(page: OpenedPage, script: string[] = ["Ready."]) {
 		const made = await makeWorkspace(
 			await root.get(Things, {}),
 			SessionWorkspace,
-			{ workspace: pi, name: "My session", input: { model }, by: { kind: "person", person: page.as.person } },
+			{ workspace: pi, name, input: { model }, by: { kind: "person", person: page.as.person } },
 			root,
 		);
 		return made.workspace;
@@ -97,6 +102,23 @@ async function language(page: OpenedPage, value: string) {
 		async (root) => (await root.get(MyPreferences, { key: "pi.chrome.language" })).set({ version: 1, value }, root),
 		ctx,
 	);
+}
+
+export async function rightClick(b: Browser, selector: string) {
+	await b.wait(shown(selector));
+	await b.evaluate(`document.querySelector('${selector}').scrollIntoView({block:'nearest'})`);
+	await b.settled(selector);
+	const { x, y, width, height } = await b.box(selector);
+	for (const type of ["mouseMoved", "mousePressed", "mouseReleased"]) {
+		await b.call("Input.dispatchMouseEvent", {
+			type,
+			x: x + width / 2,
+			y: y + height / 2,
+			button: "right",
+			buttons: type === "mousePressed" ? 2 : 0,
+			clickCount: 1,
+		});
+	}
 }
 
 export async function shot(page: OpenedPage, name: string) {
@@ -190,4 +212,27 @@ export function railTextX(b: Browser, id: string, part: string) {
   const range=new Range(); range.setStart(n,start); range.setEnd(n,start+1);
   return range.getBoundingClientRect().x;
  })()`);
+}
+
+// Change the range as the browser would, without bypassing React's onChange.
+export async function setIndent(b: Browser, value: number) {
+	await b.evaluate(`(()=>{
+		const slider = document.querySelector('[data-tuning-layout="indent"]');
+		Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(slider,${value});
+		slider.dispatchEvent(new Event('input',{bubbles:true}));
+	})()`);
+	await b.wait(
+		`document.querySelector('[data-tuning-group-preview]').style.getPropertyValue('--tuning-indent') === '${value}px'`,
+	);
+}
+
+export async function commandMenu(page: OpenedPage, query: string) {
+	const b = page.browser;
+	const FIELD = "[data-command-menu] input";
+	const modifiers = (await b.evaluate<boolean>(`/^Mac/.test(navigator.platform)`)) ? 4 : 2;
+	for (const type of ["keyDown", "keyUp"])
+		await b.call("Input.dispatchKeyEvent", { type, modifiers, code: "KeyK", key: "k", windowsVirtualKeyCode: 75 });
+	await b.wait(shown(FIELD));
+	await b.settled(FIELD);
+	if (query) await b.type(FIELD, query);
 }

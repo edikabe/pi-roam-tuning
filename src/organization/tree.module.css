@@ -1,0 +1,176 @@
+[data-coding-rail]:has(.tree) {
+	--tuning-heading-height: 2rem;
+	--tuning-section-gap: 0.45rem;
+}
+.tree {
+	min-width: 0;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+}
+.slot:empty {
+	display: none;
+}
+.empty,
+.note {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	padding-inline-start: calc(var(--rail-row-start) + var(--rail-depth, 0) * var(--rail-step));
+}
+.empty:not(:only-child) {
+	display: none;
+}
+.group {
+	margin-block-start: var(--tuning-section-gap);
+}
+.tree :where(.fold, .bookmark a, .bookmark button) {
+	display: flex;
+	align-items: center;
+	font: inherit;
+	color: inherit;
+	gap: var(--semantic-dimension-space-control-gap-large);
+	min-block-size: var(--tuning-heading-height);
+	text-decoration: none;
+	background: none;
+	border: 0;
+	text-align: start;
+	padding: 0 var(--rail-row-end) 0 var(--rail-row-start);
+	cursor: pointer;
+	border-radius: var(--semantic-dimension-radius-small);
+}
+.tree .fold {
+	inline-size: 100%;
+	column-gap: 0;
+	padding-inline-start: calc(var(--rail-row-start) + var(--rail-depth, 0) * var(--rail-step));
+	font-weight: 600;
+	font-size: 0.86em;
+	color: var(--semantic-color-text-secondary);
+}
+/* All section labels use the same type, even inside a third-party button with
+ * its own font. Leave native Coding and Pulse alone outside the grouped rail. */
+.fold > [data-coding-group-name],
+[data-coding-rail]:has(.tree) :is([data-coding-pinned-label], [data-coding-archive-name], [data-pulse-label]) {
+	font: var(--semantic-typography-ui-primary);
+	font-family: var(--tune-rail-font, var(--semantic-font-family-ui));
+	font-size: var(--tune-rail-size, 0.86rem);
+	font-weight: 700;
+	color: var(--semantic-color-text-primary);
+}
+.fold > [data-coding-group-name],
+[data-coding-rail]:has(.tree) :is([data-pulse-label], [data-coding-archive-name]) {
+	margin-inline-end: 0.4rem;
+	min-inline-size: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.tree :is(.fold, .bookmark button, .bookmark a):hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+.fold span,
+.bookmark span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+[data-coding-rail]:has(.tree) [data-coding-archive-name] + span:last-of-type {
+	order: -1;
+	margin-inline-end: 0;
+}
+.tree :is(.fold, .bookmark) svg {
+	flex: none;
+	width: var(--semantic-dimension-size-icon);
+	height: var(--semantic-dimension-size-icon);
+}
+/* Put the disclosure in the same gutter as a folder's. The label starts at
+ * the row's icon column; the button still spans the whole row. */
+.tree .fold > svg,
+[data-coding-rail]:has(.tree) :is([data-coding-archive-name] + span:last-of-type, span:has(+ [data-pulse-label])) {
+	width: 1rem;
+	height: 1rem;
+	margin-inline-start: -1rem;
+}
+.fold[aria-expanded="true"] svg {
+	transform: rotate(90deg);
+}
+.bookmark {
+	display: flex;
+	align-items: center;
+}
+.tree .bookmark a {
+	font: var(--semantic-typography-ui-primary);
+	flex: 1;
+	min-width: 0;
+}
+.tree .bookmark button {
+	padding: 0 0.4rem;
+	color: var(--semantic-color-text-secondary);
+}
+[data-coding-rail]:has(.tree) [data-coding-pinned-label] {
+	min-block-size: var(--tuning-heading-height);
+}
+/* Pulse and Archive own their buttons and the items below them. Flatten only
+ * their presentation: an activity or an archive is not an extra folder. */
+[data-coding-rail]:has(.tree) {
+	&
+		:is(
+			button:has(> [data-pulse-label]),
+			[data-coding-archive-fold]:has(> [data-coding-archive-name] + span:last-of-type)
+		) {
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		column-gap: 0;
+		padding-inline: var(--rail-row-start) var(--rail-row-end);
+		min-block-size: var(--tuning-heading-height);
+	}
+	& [data-pulse] > :has(> [data-pulse-row]) {
+		padding-inline-start: 0;
+	}
+	& :is([data-coding-archived-row], [data-coding-archive-note]) {
+		--rail-depth: 0;
+	}
+	/* Only the decorative tray is redundant. Move Pi's rotating caret, not
+  * the archive label or any of its restore/delete controls. */
+	&
+		[data-coding-archive-fold]:has(> [data-coding-archive-name] + span:last-of-type)
+		> span:first-child:has(+ [data-coding-archive-name]) {
+		display: none;
+	}
+	&
+		:is(
+			[data-coding-archive-name] + span:last-of-type > span,
+			[data-coding-archive-name] + span:last-of-type svg,
+			span:has(+ [data-pulse-label]) svg
+		) {
+		inline-size: 1rem;
+		block-size: 1rem;
+	}
+}
+@media (hover: hover) and (pointer: fine) {
+	[data-coding-rail]:has(.tree[data-compact]) {
+		--tuning-heading-height: 1.65rem;
+	}
+	.tree[data-compact] [data-coding-item] > :has(> a),
+	[data-coding-rail]:has(.tree[data-compact])
+		:is(
+			[data-pulse-row] > :has(> a),
+			[data-coding-archived-row] > :has([data-coding-archived-name]),
+			[data-coding-pinned-item] > :has(> a)
+		) {
+		min-block-size: var(--tuning-heading-height);
+	}
+}
+[data-coding-rail]:has(.tree[data-compact]) {
+	--tuning-section-gap: 0.2rem;
+}
+/* Archive lives in the next native Stack slot, which already adds a gap. */
+[data-coding-browse]:has(.tree) > [data-coding-section="pi.coding.archive-section"] {
+	margin-block-start: calc(var(--tuning-section-gap) - var(--semantic-dimension-space-gap-small));
+}
+@media (hover: none) {
+	[data-coding-rail]:has(.tree) {
+		--tuning-heading-height: 2.5rem;
+	}
+}
