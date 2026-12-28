@@ -80,6 +80,7 @@ test("Both guides name the actual sync and space controls, optional companion an
 			reading("outline"),
 			reading("apply"),
 			reading("zen"),
+			reading("resume"),
 			reading("times"),
 			reading("breadcrumbs"),
 			navigation("earlier"),

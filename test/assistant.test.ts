@@ -24,6 +24,7 @@ const second: FolderStyle = { workspace: work, symbol: "💻", color: "iris" };
 const pin = { type: "thing", id: ids.thing("visible") } as const;
 const base: Settings = {
 	reading: initial.reading,
+	positions: [{ session: ids.session("chat"), conversation: ids.conversation("1"), id: ids.entry(4), progress: 3200 }],
 	bookmarks: [{ session: ids.session("chat"), conversation: ids.conversation("1"), id: ids.entry(4), kind: "answer" }],
 	organization: initial.organization,
 	favorites: [],
@@ -110,6 +111,7 @@ test("Replayed calls reject malformed or extra fields, CSS, arbitrary URLs and i
 		{ theme: "native", policy: { restore: true } },
 		{ theme: "native", bookmarks: base.bookmarks },
 		{ bookmarks: [] },
+		{ positions: [] },
 		{ html: "x" },
 		{ width: "100vw" },
 		{ folders: [] },
@@ -215,7 +217,7 @@ test("Personal permissions never grant owner-only switches or turn an unavailabl
 		["theme", "docsFont"],
 	);
 });
-test("Reset requires opt-in and never affects message bookmarks or the Assistant policy", () => {
+test("Reset requires opt-in and never affects bookmarks, reading positions or the Assistant policy", () => {
 	const modified: Settings = {
 		...base,
 		showColors: false,
@@ -283,6 +285,7 @@ function store(current: Settings, notReady?: keyof Settings, full?: keyof Settin
 	}
 	const handles: Handles = {
 		reading: handle("reading"),
+		positions: handle("positions"),
 		bookmarks: handle("bookmarks"),
 		organization: handle("organization"),
 		favorites: handle("favorites"),

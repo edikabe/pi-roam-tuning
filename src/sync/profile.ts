@@ -5,6 +5,7 @@ import { favoriteSchema, native, organizationSchema } from "../organization/opti
 import { folderStyle, limit, link, widths } from "../preferences.ts";
 import { bookmarkSchema } from "../reading/bookmarks.ts";
 import { defaultReading, readingSchema } from "../reading/options.ts";
+import { positionsSchema } from "../reading/positions.ts";
 
 // A single preference makes an Assistant selection (or a reset) one server write.
 // This allowlist deliberately excludes device permissions, preview state and decisions.
@@ -21,6 +22,7 @@ const schema = obj({
 	showChevrons: opt(nullable(bool())),
 	reading: opt(readingSchema),
 	bookmarks: opt(arr(bookmarkSchema)),
+	positions: opt(positionsSchema),
 	organization: opt(organizationSchema),
 	favorites: opt(arr(favoriteSchema)),
 	shortcuts: nullable(arr(link, { max: limit })),
@@ -40,6 +42,7 @@ export const initial: Settings = {
 	shortcuts: null,
 	reading: defaultReading,
 	bookmarks: [],
+	positions: [],
 	organization: native,
 	favorites: [],
 };
@@ -62,6 +65,7 @@ export function decodeProfile(wire?: { version: number; value: unknown }): Setti
 		...value,
 		reading: value.reading ?? defaultReading,
 		bookmarks: value.bookmarks ?? [],
+		positions: value.positions ?? [],
 		organization: value.organization ?? native,
 		favorites: value.favorites ?? [],
 		alignSessions: value.alignSessions ?? null,

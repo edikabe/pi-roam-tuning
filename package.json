@@ -1,6 +1,6 @@
 {
 	"name": "@edikabe/tuning",
-	"version": "0.12.0",
+	"version": "0.13.0",
 	"author": "Edikabe",
 	"private": true,
 	"description": "Customize Pi Roam, preview suggestions in chat and sync personal settings across devices.",

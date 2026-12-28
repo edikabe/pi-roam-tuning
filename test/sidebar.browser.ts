@@ -853,14 +853,24 @@ if (previous)
 						JSON.parse(await readFile(join(path, "plugin.json"), "utf8")).version;
 					const before = await version(dir);
 					const hasPanel = before !== "0.1.0";
+					const tabbed = Number(before.split(".")[1]) >= 6;
+					const withMarks = before === "0.12.0";
 					if (hasPanel) {
 						await page.open(ME);
 						if (before === "0.6.0" || before === "0.7.0") {
 							await b.wait(shown('[data-skin="midnight"]'));
 							await b.click('[data-skin="midnight"]');
 							await b.click('[data-corner="soft"]');
-							await go(page, "sidebar");
 						}
+						if (withMarks) {
+							await go(page, "conversations");
+							await b.wait(shown('[data-tuning-status="off"]'));
+							await b.click("[data-tuning-reading-index]");
+							await b.click("[data-tuning-reading-marks]");
+							await b.click("[data-tuning-reading-apply]");
+							await b.wait(`!document.querySelector('[data-tuning-reading-apply]')`);
+						}
+						if (tabbed) await go(page, "sidebar");
 						await b.wait(shown("[data-tuning-project]"));
 						await b.click('button[data-tuning-color="mint"]');
 						await b.click('[data-tuning-icon="🛠️"]');
@@ -896,6 +906,11 @@ if (previous)
 						assert.ok(await b.evaluate(shown('[data-corner="soft"][aria-pressed="true"]')));
 						await go(page, "assistant");
 						await b.wait(shown('[data-tuning-allow="restore"][aria-checked="false"]'));
+					}
+					if (withMarks) {
+						await go(page, "conversations");
+						await b.wait(shown('[data-tuning-reading-marks][aria-checked="true"]'));
+						await b.wait(shown('[data-tuning-reading-resume][aria-checked="false"]'));
 					}
 					await go(page, "dock");
 					await b.wait(shown('[data-tuning-commands][aria-checked="true"]'));

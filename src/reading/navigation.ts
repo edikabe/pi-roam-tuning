@@ -2,7 +2,9 @@ import { hasIndex, type Reading } from "./options.ts";
 import type { Question } from "./questions.ts";
 
 export function enabled(options: Reading) {
-	return hasIndex(options) || options.times !== "native" || options.zen || options.breadcrumbs;
+	return (
+		options.resume === true || hasIndex(options) || options.times !== "native" || options.zen || options.breadcrumbs
+	);
 }
 export function searchText(value: string, locale: string | undefined) {
 	return value.toLocaleLowerCase(locale).normalize("NFD").replace(/\p{M}/gu, "").replace(/\s+/gu, " ").trim();

@@ -12,7 +12,7 @@ Open **your name → Your preferences → Tuning**. Use the tabs or the section 
 2. Choose **Start sync from this browser** and confirm **Save and sync**. Opening a page, upgrading Tuning or viewing a suggestion never uploads local preferences.
 3. Sign in to the **same account on the same Pi server** on your other devices. They follow your profile automatically; no second import is needed. Look for **Synced with your Pi account**.
 
-Appearance, fonts, folder and space styles, conversation width, reading settings, highlights, sidebar layout, favorites, bookmark references, shortcuts and the command menu sync in both directions. The layout still depends on screen size and access. Assistant permissions stay in each browser; previews, selections and decisions stay on the page.
+Appearance, fonts, folder and space styles, conversation width, reading settings, highlights, sidebar layout, favorites, bookmark references, reading positions, shortcuts and the command menu sync in both directions. The layout still depends on screen size and access. Assistant permissions stay in each browser; previews, selections and decisions stay on the page.
 
 Wait for a save to finish before editing on another device. Pi saves the whole profile; simultaneous writes from two devices can overwrite one another. If a save isn’t confirmed, check your settings after reconnecting and retry.
 
@@ -58,13 +58,17 @@ With **Question index** on, enable **Message bookmarks** and apply. Select the b
 
 Turning bookmarks off hides them without deleting them. Tuning saves only session, conversation and entry IDs and the message type, locally or in your private profile if sync is on. Excerpts are read when you open the menu, using your current access.
 
-Three options work independently of the index:
+**Remember reading position** works without the index and is off by default. Turn it on and apply, scroll partway through a long answer, then reopen the conversation. With sync on, open it on another device signed in to the same Pi account. Tuning uses the message and the fraction already scrolled through, so the passage may differ slightly when the text wraps differently. A conversation already open on another screen stays put.
+
+Scroll to the end to follow the latest messages again. Direct links, bookmarks and Pi’s Back navigation take priority. If the saved row is unavailable, the native thread stays usable. Tuning keeps up to 100 positions in this browser or in your private synced profile: just session, conversation and entry IDs and progress. Turning the option off pauses saving and restoring without deleting positions.
+
+Three other options work independently of the index:
 
 - **Breadcrumbs**: follow Pi’s path from Global to the conversation. Only accessible places are links.
 - **Message timestamps**: keep Pi’s display, choose **Always**, or use **On demand** to see a time on hover, keyboard focus or tap.
 - **Zen mode**: fold settled activity. Open **Technical details** on a row or switch off Zen in settings to restore the full view. Requests and ongoing activity stay accessible.
 
-Tuning does not save excerpts, searches or reading position. It uses Pi’s own transcript; if another plugin already replaces that view, Tuning leaves it alone.
+Tuning does not save excerpts or searches. It uses Pi’s own transcript; if another plugin already replaces that view, Tuning leaves it alone.
 
 ## Sidebar
 
@@ -134,7 +138,7 @@ Try asking in a conversation: **“Suggest the Lagoon theme, a wider conversatio
 2. **Preview** tries the checked changes without saving. Change the selection live, **End preview** or **Dismiss**. Only one preview can run on a page. It ends when the card leaves the page.
 3. **Apply** saves only the checked changes. With sync on, applying and undoing update all your devices. **Undo** is available on that card until it closes or an affected settings record changes. Reloading recomputes the comparison, not the decision.
 
-In **Tuning → Assistant**, appearance and typography, folders and spaces, conversations and sidebar suggestions start enabled. Shortcuts, the command menu and resets require opt-in. A suggested reset lists individual changes, respects those limits and never changes Assistant permissions. Grouping, favorites and bookmarks are manual controls, not Assistant proposals. Only accessible targets and controls are offered. The usual owner and desktop restrictions still apply.
+In **Tuning → Assistant**, appearance and typography, folders and spaces, conversations and sidebar suggestions start enabled. Shortcuts, the command menu and resets require opt-in. A suggested reset lists individual changes, respects those limits and never changes Assistant permissions. Grouping, favorites, bookmarks and reading positions are manual controls, not Assistant proposals. Only accessible targets and controls are offered. The usual owner and desktop restrictions still apply.
 
 **Shared conversations:** everyone with access can see the proposal, including any IDs supplied in the tool call. Use a private conversation for sensitive suggestions. Each reader’s browser computes its own comparison. Tuning never sends current preferences, checkboxes, previews or decisions to the agent or other readers.
 
@@ -142,7 +146,7 @@ The workspace’s agent tool settings control `list_themes`, `list_colors`, `lis
 
 ## Reset and upgrade
 
-In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder and space styles, shortcuts, command menu, conversation width, reading settings, bookmarks, sidebar preferences, terminal tweaks and local Assistant permissions. Both require confirmation. With sync on, resets affect the whole profile without turning sync off. Terminal tweaks and Assistant permissions are reset only in this browser. Upgrading from 0.5.0, 0.6.0, 0.7.0, 0.8.0, 0.9.0, 0.10.0 or 0.11.0 keeps your previous browser settings.
+In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder and space styles, shortcuts, command menu, conversation width, reading settings, bookmarks, reading positions, sidebar preferences, terminal tweaks and local Assistant permissions. Both require confirmation. With sync on, resets affect the whole profile without turning sync off. Terminal tweaks and Assistant permissions are reset only in this browser. Upgrading from 0.5.0, 0.6.0, 0.7.0, 0.8.0, 0.9.0, 0.10.0, 0.11.0 or 0.12.0 keeps your previous browser settings.
 
 **Upgrading from 0.4.0:** to avoid an error when the old version shuts down, close Pi Roam pages before applying, then reopen them. If a page was open, refresh it after the update. Version 0.5.0 fixes this for future hot reloads.
 

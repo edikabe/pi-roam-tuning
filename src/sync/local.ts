@@ -6,6 +6,7 @@ import { tuning } from "../plugin.ts";
 import { type FolderStyle, folderStyle, limit, link, type Pin, widths } from "../preferences.ts";
 import { bookmarkSchema } from "../reading/bookmarks.ts";
 import { defaultReading, readingSchema } from "../reading/options.ts";
+import { positionsSchema } from "../reading/positions.ts";
 import type { Settings } from "./profile.ts";
 
 function toggle(name: string) {
@@ -41,6 +42,10 @@ const reading = tuning.pageSlot<Settings["reading"]>("reading", {
 	initial: defaultReading,
 	stored: { version: 1, schema: readingSchema },
 });
+const positions = tuning.pageSlot<Settings["positions"]>("positions", {
+	initial: [],
+	stored: { version: 1, schema: positionsSchema },
+});
 const bookmarks = tuning.pageSlot<Settings["bookmarks"]>("bookmarks", {
 	initial: [],
 	stored: { version: 1, schema: arr(bookmarkSchema) },
@@ -65,6 +70,7 @@ export const slots: { [K in keyof Settings]: PageSlot<Settings[K]> } = {
 	alignSessions,
 	showDock,
 	reading,
+	positions,
 	bookmarks,
 	organization,
 	favorites,
@@ -84,6 +90,7 @@ export function useLocalHandles() {
 		showChevrons: slotOf(host, showChevrons),
 		alignSessions: slotOf(host, alignSessions),
 		reading: slotOf(host, reading),
+		positions: slotOf(host, positions),
 		bookmarks: slotOf(host, bookmarks),
 		organization: slotOf(host, organization),
 		favorites: slotOf(host, favorites),
@@ -103,6 +110,7 @@ export function useLocalSettings(): Settings {
 		showChevrons: usePageSlot(showChevrons)[0],
 		alignSessions: usePageSlot(alignSessions)[0],
 		reading: usePageSlot(reading)[0],
+		positions: usePageSlot(positions)[0],
 		bookmarks: usePageSlot(bookmarks)[0],
 		organization: usePageSlot(organization)[0],
 		favorites: usePageSlot(favorites)[0],

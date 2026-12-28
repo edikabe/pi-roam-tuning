@@ -13,7 +13,7 @@ export const syncMessages = tuning.messages(
 				"Start from the browser whose settings you want to keep. Your other devices will use them when signed in to the same account on this Pi.",
 			empty: "This browser still has the defaults. Start sync on the device you already customized.",
 			details:
-				"Your theme, fonts, folder and space styles, conversation layout, sidebar, favorites, bookmark references and shortcuts follow you. Changes on one device update the others.",
+				"Your theme, fonts, folder and space styles, conversation layout, sidebar, favorites, bookmark references, reading positions and shortcuts follow you. Changes on one device update the others.",
 			privacy:
 				"Recent conversations, section folds, Assistant permissions, selections and previews stay in this browser. Agents cannot read your profile.",
 			start: "Start sync from this browser",
@@ -25,7 +25,7 @@ export const syncMessages = tuning.messages(
 				"Remove the synced profile from Pi? All your devices will go back to their previous local settings. Changes made only in the synced profile will be lost.",
 			remove: "Remove synced profile",
 			resetAll:
-				"Reset Tuning and clear bookmarks on all synced devices, and reset Assistant permissions in this browser? Sync will stay on.",
+				"Reset Tuning and clear bookmarks and reading positions on all synced devices, and reset Assistant permissions in this browser? Sync will stay on.",
 			resetLook: "Reset appearance, typography and both highlights on all synced devices?",
 		},
 		fr: {
@@ -40,7 +40,7 @@ export const syncMessages = tuning.messages(
 				"Commence depuis le navigateur dont tu veux garder les réglages. Tes autres appareils les retrouveront en se connectant au même compte sur ce Pi.",
 			empty: "Ce navigateur utilise les réglages par défaut. Lance la synchronisation depuis l’appareil que tu as déjà personnalisé.",
 			details:
-				"Thème, polices, dossiers, espaces, affichage des discussions, barre latérale, favoris, références des marque-pages et raccourcis te suivent. Les changements sur un appareil se répercutent sur les autres.",
+				"Thème, polices, dossiers, espaces, affichage des discussions, barre latérale, favoris, références des marque-pages, positions de lecture et raccourcis te suivent. Les changements sur un appareil se répercutent sur les autres.",
 			privacy:
 				"L’historique des discussions récentes, les sections repliées, les autorisations, les sélections et les aperçus de l’Assistant restent dans ce navigateur. Les agents ne peuvent pas lire ton profil.",
 			start: "Synchroniser depuis ce navigateur",
@@ -52,7 +52,7 @@ export const syncMessages = tuning.messages(
 				"Supprimer le profil synchronisé de Pi ? Tous tes appareils retrouveront leurs anciens réglages locaux. Les changements propres au profil synchronisé seront perdus.",
 			remove: "Supprimer le profil synchronisé",
 			resetAll:
-				"Réinitialiser Tuning et effacer les marque-pages sur tous les appareils synchronisés, ainsi que les autorisations de l’Assistant dans ce navigateur ? La synchronisation restera active.",
+				"Réinitialiser Tuning et effacer les marque-pages et les positions de lecture sur tous les appareils synchronisés, ainsi que les autorisations de l’Assistant dans ce navigateur ? La synchronisation restera active.",
 			resetLook:
 				"Réinitialiser l’apparence, la typographie et les deux mises en évidence sur tous les appareils synchronisés ?",
 		},

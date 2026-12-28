@@ -5,6 +5,7 @@ export const times = ["native", "hover", "always"] as const;
 export const readingSchema = obj({
 	mode: oneOf(...modes),
 	marks: opt(bool()),
+	resume: opt(bool()),
 	breadcrumbs: bool(),
 	times: oneOf(...times),
 	zen: bool(),
@@ -28,4 +29,9 @@ export function hasBookmarks(options: Reading) {
 export function withBookmarks(options: Reading, on: boolean): Reading {
 	const { marks: _marks, ...rest } = options;
 	return on ? { ...rest, marks: true } : rest;
+}
+
+export function withResume(options: Reading, on: boolean): Reading {
+	const { resume: _resume, ...rest } = options;
+	return on ? { ...rest, resume: true } : rest;
 }

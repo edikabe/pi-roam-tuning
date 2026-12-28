@@ -10,6 +10,7 @@ const index = "[data-tuning-reading-index]";
 const toggle = "[data-tuning-index-toggle]";
 const times = (value: Reading["times"]) => `[data-tuning-reading-times="${value}"]`;
 const breadcrumbs = "[data-tuning-reading-breadcrumbs]";
+const resume = "[data-tuning-reading-resume]";
 const zen = "[data-tuning-reading-zen]";
 const preview = "[data-tuning-reading-preview]";
 const apply = "[data-tuning-reading-apply]";
@@ -20,6 +21,7 @@ async function checkSaved(b: Browser, options = defaultReading) {
 	await b.wait(shown(`${index}[aria-checked="${options.mode !== "native"}"]`));
 	await b.wait(shown(`${times(options.times)}[aria-pressed="true"]`));
 	await b.wait(shown(`${breadcrumbs}[aria-checked="${options.breadcrumbs}"]`));
+	await b.wait(shown(`${resume}[aria-checked="${options.resume === true}"]`));
 	await b.wait(shown(`${zen}[aria-checked="${options.zen}"]`));
 	await b.wait(`!document.querySelector('${apply}')`);
 }
@@ -44,6 +46,8 @@ test(
 			assert.equal(await b.evaluate(shown(toggle)), false);
 			assert.equal(await b.evaluate(shown(`${preview} time`)), false);
 			assert.ok(await b.evaluate(shown(`${preview} details[open]`)));
+			assert.match(await b.text("[data-tuning-reading-editor]"), /Remember reading position/);
+			await b.click(resume);
 			await b.click(index);
 			await b.wait(shown(toggle));
 			assert.equal(await b.text(toggle), "Trip to Lyon");
@@ -62,6 +66,8 @@ test(
 			assert.match(await b.text(preview), /Global › Travel ›\s*Trip to Lyon/);
 			await language(page, "fr");
 			await b.wait(`document.querySelector('${toggle}').textContent.includes('Séjour à Lyon')`);
+			assert.match(await b.text("[data-tuning-reading-editor]"), /Mémoriser la position de lecture/);
+			await b.wait(shown(`${resume}[aria-checked="true"]`));
 			assert.match(await b.text(preview), /Global › Voyages ›\s*Séjour à Lyon/);
 			await b.click(toggle);
 			await b.wait(shown('[data-tuning-index][aria-label="Sommaire des questions"]'));
@@ -131,6 +137,7 @@ test(
 			await second.click(times("always"));
 			await second.click(breadcrumbs);
 			await second.click(zen);
+			await second.click(resume);
 			assert.ok(await first.evaluate(shown(`${index}[aria-checked="false"]`)));
 			assert.ok(
 				await second.evaluate(
@@ -138,7 +145,7 @@ test(
 				),
 			);
 			await second.click(apply);
-			await checkSaved(first, { mode: "outline", breadcrumbs: true, times: "always", zen: true });
+			await checkSaved(first, { mode: "outline", breadcrumbs: true, times: "always", zen: true, resume: true });
 			await reset(first);
 			await checkSaved(second);
 			await go(page, "sync");

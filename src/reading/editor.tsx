@@ -14,13 +14,13 @@ import { IndexTitle } from "./controls.tsx";
 import crumbs from "./crumbs.module.css";
 import styles from "./editor.module.css";
 import { readingLabels } from "./labels.ts";
-import { hasBookmarks, hasIndex, type Reading, times, toggleIndex, withBookmarks } from "./options.ts";
+import { hasBookmarks, hasIndex, type Reading, times, toggleIndex, withBookmarks, withResume } from "./options.ts";
 
 export function ReadingEditor() {
 	const [saved, save] = useSetting("reading");
 	const { profile, saving } = useAccount();
 	// Never apply an old preview to a new profile or over another device's changes.
-	const key = [!!profile, saved.mode, saved.marks, saved.breadcrumbs, saved.times, saved.zen].join();
+	const key = [!!profile, saved.mode, saved.marks, saved.resume, saved.breadcrumbs, saved.times, saved.zen].join();
 	return (
 		<Editor
 			key={key}
@@ -74,6 +74,14 @@ function Editor({ saved, saving, apply }: { saved: Reading; saving: boolean; app
 								description={t("marksHint")}
 							/>
 						)}
+						<SwitchRow
+							Icon={MenuBookIcon}
+							data={{ "data-tuning-reading-resume": "" }}
+							checked={options.resume === true}
+							onChange={(on) => set((current) => withResume(current, on))}
+							label={t("resume")}
+							description={t("resumeHint")}
+						/>
 						<SwitchRow
 							Icon={FolderIcon}
 							data={{ "data-tuning-reading-breadcrumbs": "" }}

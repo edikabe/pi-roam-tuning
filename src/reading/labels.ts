@@ -6,6 +6,8 @@ export const readingLabels = tuning.messages(
 			title: "Reading and navigation",
 			native: "Native",
 			outline: "Question index",
+			resume: "Remember reading position",
+			resumeHint: "Pick up where you left off in each conversation, across devices if sync is on.",
 			marks: "Message bookmarks",
 			marksHint: "Save a question or answer at the top of the index. Only references are saved, not message text.",
 			outlineHint: "Select the conversation title to find a question and jump to it without leaving the thread.",
@@ -34,6 +36,9 @@ export const readingLabels = tuning.messages(
 			title: "Lecture et navigation",
 			native: "Natif",
 			outline: "Sommaire des questions",
+			resume: "Mémoriser la position de lecture",
+			resumeHint:
+				"Reprends chaque discussion là où tu l’as laissée, sur tous tes appareils si la synchronisation est activée.",
 			marks: "Marque-pages",
 			marksHint:
 				"Retrouve les questions et réponses marquées en tête du sommaire. Seules les références sont enregistrées, pas le texte.",

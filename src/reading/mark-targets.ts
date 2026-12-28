@@ -4,7 +4,7 @@ export type MarkTarget = { id: EntryRecord["id"]; kind: "question" | "answer"; h
 
 // A streaming row can keep its key (a timestamp), but only the row's own
 // committed anchor, never its alias or the contents of a card, identifies it.
-function entry(row: Element) {
+export function committedEntry(row: Element) {
 	const anchor = row.getAttribute("data-scroll-anchor");
 	if (!anchor?.startsWith("entry:")) return;
 	const id = Number(anchor.slice(6));
@@ -12,7 +12,7 @@ function entry(row: Element) {
 }
 
 function target(row: Element): MarkTarget | undefined {
-	const id = entry(row);
+	const id = committedEntry(row);
 	const message = row.lastElementChild;
 	if (id === undefined || !row.hasAttribute("data-row-key") || message?.tagName !== "ARTICLE") return;
 	if (message.getAttribute("data-transcript-answer") === "final") {

@@ -11,6 +11,7 @@ import type { Question } from "./questions.ts";
 import styles from "./reader.module.css";
 import { useJump, useList, usePosition, useTapTime } from "./rows.ts";
 import { useBookmarks } from "./use-bookmarks.ts";
+import { useResume } from "./use-resume.ts";
 import { Details } from "./zen.tsx";
 
 type Props = { native: ComponentType<TranscriptProps>; settings: Reading; source: TranscriptProps };
@@ -61,6 +62,7 @@ export function Reader({ native: Native, source, settings }: Props) {
 			for (const name of events) scroll.removeEventListener(name, read);
 		};
 	}, [list, navigate]);
+	useResume(list, source, settings.resume === true, jump?.id);
 	useJump(list, jump);
 	usePosition(list, questions, track);
 	useTapTime(settings.times === "hover" ? list : null);

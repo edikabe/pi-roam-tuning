@@ -41,7 +41,7 @@ async function enable(page: OpenedPage, breadcrumbs = true, marks = false) {
 	await b.wait(shown('[data-tuning-status="off"]'));
 	for (const selector of [
 		"[data-tuning-reading-index]",
-		...(marks ? ["[data-tuning-reading-marks]"] : []),
+		...(marks ? ["[data-tuning-reading-marks]", "[data-tuning-reading-resume]"] : []),
 		...(breadcrumbs ? ["[data-tuning-reading-breadcrumbs]"] : []),
 		'[data-tuning-reading-times="hover"]',
 		"[data-tuning-reading-zen]",
@@ -250,6 +250,27 @@ test(
 			assert.equal(await b.evaluate(`!!document.querySelector('${row}[aria-current=true]')`), false);
 			await b.click("[data-tuning-earlier]");
 			await b.wait(`document.querySelector('${row}[aria-current=true]')?.textContent.includes('Prompt #1.')`);
+			await b.escape();
+			await b.wait(closed);
+			// Resume near the beginning, beyond both the initially drawn rows and the live page.
+			const scroll = `document.querySelector('[data-transcript-scroller]')`;
+			const old = `Array.from(document.querySelectorAll('${answer}')).find(e=>e.textContent.includes('Reply #4.'))?.closest('[data-row-key]')`;
+			await b.wait(`!!${old}`);
+			await b.evaluate(
+				`(()=>{const s=${scroll};const r=${old}.getBoundingClientRect();s.dispatchEvent(new Event('touchmove'));s.scrollBy({top:r.top-s.getBoundingClientRect().top+12,behavior:'instant'})})()`,
+			);
+			await b.wait(
+				`Object.entries(localStorage).some(([k,v])=>k.endsWith(':edikabe.tuning.positions:') && 'entry:'+JSON.parse(v).value[0]?.id===${old}.dataset.scrollAnchor)`,
+			);
+			await page.open(path);
+			await b.wait(
+				`!!${old} && !${scroll}.hasAttribute('data-restoring') && Math.abs(${old}.getBoundingClientRect().top-${scroll}.getBoundingClientRect().top+12)<2`,
+			);
+			assert.equal(await b.evaluate(shown("[data-reveal-entry]")), false);
+			await b.click(toggle);
+			await b.wait(shown(mark));
+			await b.click(mark);
+			await b.wait(`document.querySelector('[data-reveal-entry]')?.textContent.includes('Reply #1.')`);
 			assert.deepEqual(b.errors, []);
 			assert.deepEqual(page.server.errors, []);
 		} catch (error) {

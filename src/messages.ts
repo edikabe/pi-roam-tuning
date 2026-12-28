@@ -82,7 +82,8 @@ export const messages = tuning.messages({
 		alignSessions: "Align conversation titles",
 		alignHint: "Keep titles aligned with or without a leading emoji, including on touchscreens.",
 		reset: "Reset all Tuning settings",
-		resetAsk: "Reset all Tuning settings on this device, including bookmarks and Assistant permissions?",
+		resetAsk:
+			"Reset all Tuning settings on this device, including bookmarks, reading positions and Assistant permissions?",
 		resetNow: "Reset",
 		cancel: "Cancel",
 		folders: "Folder colors and icons",
@@ -218,7 +219,7 @@ export const messages = tuning.messages({
 		alignHint: "Aligne les titres avec ou sans emoji, y compris sur écran tactile.",
 		reset: "Réinitialiser tout Tuning",
 		resetAsk:
-			"Réinitialiser tous les réglages de Tuning sur cet appareil, y compris les marque-pages et les autorisations de l’Assistant ?",
+			"Réinitialiser tous les réglages de Tuning sur cet appareil, y compris les marque-pages, les positions de lecture et les autorisations de l’Assistant ?",
 		resetNow: "Réinitialiser",
 		cancel: "Annuler",
 		folders: "Couleurs et icônes des dossiers",
