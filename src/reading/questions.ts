@@ -11,7 +11,7 @@ const limit = 150;
 const graphemes =
 	typeof Intl.Segmenter === "function" ? new Intl.Segmenter("en", { granularity: "grapheme" }) : undefined;
 
-function preview(text: string): string {
+export function preview(text: string): string {
 	const line = text.trim().replace(/\s+/gu, " ");
 	if (line.length <= limit) return line;
 	let title = "";

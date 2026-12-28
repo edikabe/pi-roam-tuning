@@ -3,6 +3,7 @@ import { readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
 import { schema as appearance, defaults } from "../appearance/values.ts";
 import { favoriteSchema, native, organizationSchema } from "../organization/options.ts";
 import { folderStyle, limit, link, widths } from "../preferences.ts";
+import { bookmarkSchema } from "../reading/bookmarks.ts";
 import { defaultReading, readingSchema } from "../reading/options.ts";
 
 // A single preference makes an Assistant selection (or a reset) one server write.
@@ -19,6 +20,7 @@ const schema = obj({
 	alignSessions: opt(nullable(bool())),
 	showChevrons: opt(nullable(bool())),
 	reading: opt(readingSchema),
+	bookmarks: opt(arr(bookmarkSchema)),
 	organization: opt(organizationSchema),
 	favorites: opt(arr(favoriteSchema)),
 	shortcuts: nullable(arr(link, { max: limit })),
@@ -37,6 +39,7 @@ export const initial: Settings = {
 	showChevrons: null,
 	shortcuts: null,
 	reading: defaultReading,
+	bookmarks: [],
 	organization: native,
 	favorites: [],
 };
@@ -58,6 +61,7 @@ export function decodeProfile(wire?: { version: number; value: unknown }): Setti
 	return {
 		...value,
 		reading: value.reading ?? defaultReading,
+		bookmarks: value.bookmarks ?? [],
 		organization: value.organization ?? native,
 		favorites: value.favorites ?? [],
 		alignSessions: value.alignSessions ?? null,

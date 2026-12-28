@@ -1,5 +1,10 @@
 # Tuning
 
+## [0.12.0]
+
+- **Conversations → Message bookmarks**: optionally mark questions and finished answers, search their labeled excerpts at the top of the title index and jump directly to the saved message. Only references are stored, including with optional private sync.
+- **Discussions → Marque-pages** : marque des questions et des réponses terminées, recherche leurs extraits identifiés en tête du sommaire et rejoins directement le message enregistré. Seules les références sont conservées, y compris avec la synchronisation privée facultative.
+
 ## [0.11.0]
 
 - **Tweaks → Terminal**: optionally start a terminal when the pane opens empty. Closing the last terminal leaves it empty until the next opening.

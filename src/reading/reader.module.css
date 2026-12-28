@@ -27,6 +27,13 @@
 	max-block-size: min(30rem, 75dvh, var(--available-height, 75dvh));
 	padding: 0.55rem;
 }
+.outline:has([data-tuning-bookmarks]) {
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.outline:has([data-tuning-bookmarks]) .entries:not(:empty) {
+	min-block-size: 3rem;
+}
 .outline button,
 .back {
 	display: inline-flex;

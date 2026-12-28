@@ -1,0 +1,74 @@
+.group {
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	/* Let the questions scroll instead of squeezing the bookmarks into their heading. */
+	flex: none;
+	max-block-size: min(13rem, 31dvh);
+	border-bottom: 1px solid var(--semantic-color-border-secondary);
+	padding-block-end: 0.25rem;
+}
+.group .fold,
+.group strong,
+.heading {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	font-size: 0.86em;
+	font-weight: 600;
+	min-block-size: 1.75rem;
+	padding-inline: 0.4rem;
+}
+.group .fold svg {
+	width: 0.9rem;
+	height: 0.9rem;
+}
+.group .fold[aria-expanded="false"] svg {
+	transform: rotate(-90deg);
+}
+.list {
+	overflow: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+}
+.line {
+	display: flex;
+	align-items: center;
+	min-inline-size: 0;
+}
+.line .jump {
+	display: grid;
+	grid-template-columns: 5.2em minmax(0, 1fr);
+	align-items: baseline;
+	gap: 0.55rem;
+	flex: 1;
+	min-inline-size: 0;
+	text-align: start;
+	padding: 0.44rem 0.4rem;
+	color: var(--semantic-color-text-primary);
+}
+.jump b {
+	border-radius: 0.35rem;
+	color: var(--semantic-color-icon-information);
+	background: color-mix(in srgb, currentColor 11%, transparent);
+	font-size: 0.84em;
+	font-weight: 600;
+	text-align: center;
+	padding: 0.15rem;
+}
+.jump b[data-kind="answer"] {
+	color: var(--semantic-color-text-secondary);
+}
+.jump span {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+	.group .fold,
+	.line .jump {
+		min-block-size: 2.55rem;
+	}
+}

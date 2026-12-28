@@ -6,7 +6,7 @@ import {
 	useMessages,
 	VisibilityOffIcon,
 } from "@earendil-works/pi-roam/v1/web";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import panel from "../panel.module.css";
 import { useAccount, useSetting } from "../sync/connection.ts";
 import { same } from "../sync/profile.ts";
@@ -14,13 +14,13 @@ import { IndexTitle } from "./controls.tsx";
 import crumbs from "./crumbs.module.css";
 import styles from "./editor.module.css";
 import { readingLabels } from "./labels.ts";
-import { hasIndex, type Reading, times, toggleIndex } from "./options.ts";
+import { hasBookmarks, hasIndex, type Reading, times, toggleIndex, withBookmarks } from "./options.ts";
 
 export function ReadingEditor() {
 	const [saved, save] = useSetting("reading");
 	const { profile, saving } = useAccount();
 	// Never apply an old preview to a new profile or over another device's changes.
-	const key = [!!profile, saved.mode, saved.breadcrumbs, saved.times, saved.zen].join();
+	const key = [!!profile, saved.mode, saved.marks, saved.breadcrumbs, saved.times, saved.zen].join();
 	return (
 		<Editor
 			key={key}
@@ -64,6 +64,16 @@ function Editor({ saved, saving, apply }: { saved: Reading; saving: boolean; app
 							label={t("outline")}
 							description={t("outlineHint")}
 						/>
+						{hasIndex(options) && (
+							<SwitchRow
+								Icon={MenuBookIcon}
+								data={{ "data-tuning-reading-marks": "" }}
+								checked={hasBookmarks(options)}
+								onChange={(on) => set((current) => withBookmarks(current, on))}
+								label={t("marks")}
+								description={t("marksHint")}
+							/>
+						)}
 						<SwitchRow
 							Icon={FolderIcon}
 							data={{ "data-tuning-reading-breadcrumbs": "" }}
@@ -118,6 +128,18 @@ function Preview({ options }: { options: Reading }) {
 	const { t, locale } = useMessages(readingLabels);
 	const navigate = hasIndex(options);
 	const [current, select] = useState(0);
+	const departure = t("departure"),
+		destination = t("destination");
+	const marks = useMemo(
+		() => ({
+			load: async () => [
+				{ id: 0, kind: "question" as const, title: departure },
+				{ id: 1, kind: "answer" as const, title: destination },
+			],
+			jump: select,
+		}),
+		[departure, destination],
+	);
 	const clock = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", timeZone: "UTC" });
 	const at = (minute: number) => {
 		const time = new Date(Date.UTC(2025, 0, 1, 9, minute));
@@ -139,6 +161,7 @@ function Preview({ options }: { options: Reading }) {
 							target={{
 								current,
 								go: select,
+								marks: hasBookmarks(options) ? marks : undefined,
 								index: {
 									questions: questions.map(({ question }, id) => ({ title: t(question), id })),
 									loading: false,

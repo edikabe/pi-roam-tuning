@@ -1,9 +1,10 @@
-import { bool, obj, oneOf, type Static } from "@earendil-works/pi-roam/v1";
+import { bool, obj, oneOf, opt, type Static } from "@earendil-works/pi-roam/v1";
 
 export const modes = ["native", "flow", "outline", "focus"] as const;
 export const times = ["native", "hover", "always"] as const;
 export const readingSchema = obj({
 	mode: oneOf(...modes),
+	marks: opt(bool()),
 	breadcrumbs: bool(),
 	times: oneOf(...times),
 	zen: bool(),
@@ -19,4 +20,12 @@ export function hasIndex({ mode }: Reading) {
 export function toggleIndex(saved: Reading, enabled: boolean): Reading["mode"] {
 	if (hasIndex(saved) === enabled) return saved.mode;
 	return enabled ? "outline" : "native";
+}
+
+export function hasBookmarks(options: Reading) {
+	return hasIndex(options) && options.marks === true;
+}
+export function withBookmarks(options: Reading, on: boolean): Reading {
+	const { marks: _marks, ...rest } = options;
+	return on ? { ...rest, marks: true } : rest;
 }

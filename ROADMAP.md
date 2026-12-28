@@ -2,7 +2,7 @@
 
 [Latest release on GitHub](https://github.com/edikabe/pi-roam-tuning/releases/latest) · [Changelog](CHANGELOG.md)
 
-**v0.11.0 focus:** Terminal tweaks. Future versions are targets, not commitments.
+**Next priority:** Resume reading at the last position, without overriding an explicit message link. Future versions are targets, not commitments.
 
 Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
 
@@ -65,11 +65,16 @@ The grouped layout is optional. Upgrading keeps the native tree and does not cha
 - [x] Start a terminal when an empty pane opens, not when the last terminal closes.
 - [x] Offer horizontal desktop tabs with controls at the top left and preserve the mobile switcher.
 
-## Productivity ideas — Unscheduled
+## v0.12.0 — Message bookmarks
 
-- [ ] Show active agents in the top bar and open their conversations directly.
-- [ ] Switch back and forth between the two most recently viewed conversations.
-- [ ] Add search, filters, favorites and grouping by author to the plugin manager.
+- [x] Choose the collapsible section above the question index, with explicit Question and Answer labels and no new toolbar.
+- [x] Bookmark individual messages, search their excerpts and jump to the exact entry. Store references only, with optional private sync.
+- [x] Validate the bookmark workflow manually.
+
+## Conversation reading — Next steps (version to be decided)
+
+- [ ] Resume reading where the person left off, without overriding an explicit message link.
+- [ ] Collapse and reopen a question and its replies without hiding pending requests or errors.
 
 ## v1.0.0 — Stability and portability
 
@@ -81,6 +86,7 @@ The grouped layout is optional. Upgrading keeps the native tree and does not cha
 
 ## Backlog — Unscheduled
 
+- [ ] Suggested plugin manager improvements: search, filters, favorites and grouping by author.
 - [ ] Explore optional dotfiles for versioned defaults. Define how local overrides take precedence and which settings must stay private before choosing a storage format.
 
 ## Completed milestones
@@ -89,6 +95,8 @@ See [GitHub Releases](https://github.com/edikabe/pi-roam-tuning/releases) for pu
 
 | Version | Highlights |
 | --- | --- |
+| v0.12.0 | Bookmark a question or answer, search saved excerpts in the title index and jump back to the exact message. |
+| v0.11.0 | Automatically open a terminal in an empty pane and arrange terminal tabs horizontally on desktop. |
 | v0.10.0 | Jump to questions from the conversation title, follow breadcrumbs, show timestamps and fold technical details. |
 | v0.9.0 | Group the sidebar, reorder sections, keep favorites and recent conversations, and expand or collapse a branch. |
 | v0.8.0 | Opt in to private settings sync, customize spaces and align sidebar titles across desktop and touchscreens. |

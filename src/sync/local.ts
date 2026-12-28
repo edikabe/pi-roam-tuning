@@ -4,6 +4,7 @@ import { appearance } from "../appearance/options.ts";
 import { favoriteSchema, native, organizationSchema } from "../organization/options.ts";
 import { tuning } from "../plugin.ts";
 import { type FolderStyle, folderStyle, limit, link, type Pin, widths } from "../preferences.ts";
+import { bookmarkSchema } from "../reading/bookmarks.ts";
 import { defaultReading, readingSchema } from "../reading/options.ts";
 import type { Settings } from "./profile.ts";
 
@@ -40,6 +41,10 @@ const reading = tuning.pageSlot<Settings["reading"]>("reading", {
 	initial: defaultReading,
 	stored: { version: 1, schema: readingSchema },
 });
+const bookmarks = tuning.pageSlot<Settings["bookmarks"]>("bookmarks", {
+	initial: [],
+	stored: { version: 1, schema: arr(bookmarkSchema) },
+});
 const organization = tuning.pageSlot<Settings["organization"]>("organization", {
 	initial: native,
 	stored: { version: 1, schema: organizationSchema },
@@ -60,6 +65,7 @@ export const slots: { [K in keyof Settings]: PageSlot<Settings[K]> } = {
 	alignSessions,
 	showDock,
 	reading,
+	bookmarks,
 	organization,
 	favorites,
 	shortcuts,
@@ -78,6 +84,7 @@ export function useLocalHandles() {
 		showChevrons: slotOf(host, showChevrons),
 		alignSessions: slotOf(host, alignSessions),
 		reading: slotOf(host, reading),
+		bookmarks: slotOf(host, bookmarks),
 		organization: slotOf(host, organization),
 		favorites: slotOf(host, favorites),
 		shortcuts: slotOf(host, shortcuts),
@@ -96,6 +103,7 @@ export function useLocalSettings(): Settings {
 		showChevrons: usePageSlot(showChevrons)[0],
 		alignSessions: usePageSlot(alignSessions)[0],
 		reading: usePageSlot(reading)[0],
+		bookmarks: usePageSlot(bookmarks)[0],
 		organization: usePageSlot(organization)[0],
 		favorites: usePageSlot(favorites)[0],
 		shortcuts: usePageSlot(shortcuts)[0],

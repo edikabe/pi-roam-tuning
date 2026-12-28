@@ -16,7 +16,7 @@ export type Access = Capabilities & {
 export const pinKey = (p: Pin) => `${p.type}:${p.id}`;
 export type Simple = Exclude<
 	keyof Settings,
-	"appearance" | "folders" | "shortcuts" | "organization" | "favorites" | "reading"
+	"appearance" | "folders" | "shortcuts" | "organization" | "favorites" | "reading" | "bookmarks"
 >;
 export type Change = { id: string; put: (draft: Settings) => void } & (
 	| {

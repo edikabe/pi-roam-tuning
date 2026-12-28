@@ -6,6 +6,8 @@ export const readingLabels = tuning.messages(
 			title: "Reading and navigation",
 			native: "Native",
 			outline: "Question index",
+			marks: "Message bookmarks",
+			marksHint: "Save a question or answer at the top of the index. Only references are saved, not message text.",
 			outlineHint: "Select the conversation title to find a question and jump to it without leaving the thread.",
 			breadcrumbs: "Breadcrumbs",
 			breadcrumbsHint: "Show the path from Global to the conversation.",
@@ -32,6 +34,9 @@ export const readingLabels = tuning.messages(
 			title: "Lecture et navigation",
 			native: "Natif",
 			outline: "Sommaire des questions",
+			marks: "Marque-pages",
+			marksHint:
+				"Retrouve les questions et réponses marquées en tête du sommaire. Seules les références sont enregistrées, pas le texte.",
 			outlineHint: "Clique sur le titre de la discussion pour rechercher une question et la rejoindre dans le fil.",
 			breadcrumbs: "Fil d’Ariane",
 			breadcrumbsHint: "Affiche le chemin de Global à la discussion.",

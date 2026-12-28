@@ -34,13 +34,14 @@ async function send(page: OpenedPage, question: string, reply: string) {
 		`Array.from(document.querySelectorAll('${answer} [data-transcript-markdown]')).some(e=>e.textContent.includes(${JSON.stringify(reply)}))`,
 	);
 }
-async function enable(page: OpenedPage, breadcrumbs = true) {
+async function enable(page: OpenedPage, breadcrumbs = true, marks = false) {
 	const b = page.browser;
 	await page.open(ME);
 	await go(page, "conversations");
 	await b.wait(shown('[data-tuning-status="off"]'));
 	for (const selector of [
 		"[data-tuning-reading-index]",
+		...(marks ? ["[data-tuning-reading-marks]"] : []),
 		...(breadcrumbs ? ["[data-tuning-reading-breadcrumbs]"] : []),
 		'[data-tuning-reading-times="hover"]',
 		"[data-tuning-reading-zen]",
@@ -193,7 +194,7 @@ test(
 					);
 				}
 			}, ctx);
-			await enable(page);
+			await enable(page, true, true);
 			await go(page, "sidebar");
 			await b.click('[data-tuning-mode="grouped"]');
 			await b.click("[data-tuning-apply-layout]");
@@ -222,6 +223,33 @@ test(
 			await b.click(row);
 			await b.wait(closed);
 			await b.wait(`document.querySelector('[data-reveal-entry]')?.textContent.includes('Prompt #1.')`);
+			// Save an early answer, leave the loaded page and resolve only the marked entry on reopen.
+			const firstAnswer = '[data-tuning-mark="answer"]';
+			await b.wait(shown(firstAnswer));
+			await b.click(firstAnswer);
+			await b.wait(shown(`${firstAnswer}[aria-pressed=true]`));
+			await b.reload();
+			await b.wait(shown(toggle));
+			await b.click(toggle);
+			await b.wait(shown("[data-tuning-earlier]:enabled"));
+			const mark = '[data-tuning-bookmark="answer"]';
+			await b.wait(shown(mark));
+			assert.match(await b.text(mark), /Reply #1\./);
+			assert.equal(
+				await b.evaluate(`!!document.querySelector('[data-tuning-question]')?.textContent.includes('Prompt #1.')`),
+				false,
+			);
+			await b.settled(mark);
+			await b.click(mark);
+			await b.wait(closed);
+			await b.wait(
+				`document.querySelector('[data-reveal-entry] [data-transcript-answer]')?.textContent.includes('Reply #1.')`,
+			);
+			await b.click(toggle);
+			await b.wait(shown(mark));
+			assert.equal(await b.evaluate(`!!document.querySelector('${row}[aria-current=true]')`), false);
+			await b.click("[data-tuning-earlier]");
+			await b.wait(`document.querySelector('${row}[aria-current=true]')?.textContent.includes('Prompt #1.')`);
 			assert.deepEqual(b.errors, []);
 			assert.deepEqual(page.server.errors, []);
 		} catch (error) {

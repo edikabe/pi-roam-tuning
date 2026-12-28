@@ -1,5 +1,7 @@
 import { CloseIcon, ExpandMoreIcon, Popover, useMessages, usePopup } from "@earendil-works/pi-roam/v1/web";
 import { useEffect, useMemo, useRef, useState } from "react";
+import marksStyles from "./mark-list.module.css";
+import { MarkList, type Marks, useMarkList } from "./mark-list.tsx";
 import { navigationLabels } from "./messages.ts";
 import { type IndexItem, matches } from "./navigation.ts";
 import styles from "./reader.module.css";
@@ -7,6 +9,7 @@ import styles from "./reader.module.css";
 export type Target = {
 	index: { questions: readonly IndexItem[]; more: boolean; failed: boolean; loading: boolean; load: () => void };
 	current: number;
+	marks?: Marks | undefined;
 	go: (index: number) => void;
 };
 
@@ -41,23 +44,29 @@ export function IndexTitle({ label, target }: { label: string; target: Target })
 		</Popover.Root>
 	);
 }
-function Outline({ current, index, go, close }: Target & { close: () => void }) {
+function Outline({ current, index, go, close, marks }: Target & { close: () => void }) {
 	const { t, locale } = useMessages(navigationLabels);
 	const [query, search] = useState("");
 	const entries = useMemo(() => matches(index.questions, query, locale), [index.questions, query, locale]);
+	const state = useMarkList(marks, query, locale);
+	const hint = t(marks ? "findBoth" : "search");
+	const choose = (id: number) => {
+		marks?.jump(id);
+		close();
+	};
 	const results = useRef<HTMLDivElement>(null);
 	const input = useRef<HTMLInputElement>(null);
 	const active = index.questions[current]?.id;
 
 	useEffect(() => {
 		const box = results.current;
-		if (!box || active === undefined || query) return;
+		if (!box || active === undefined || query || state.loading) return;
 		const selected = box.querySelector<HTMLElement>("[aria-current=true]");
 		if (!selected) return;
 		const gap = selected.getBoundingClientRect().top - box.getBoundingClientRect().top;
 		if (gap < 0 || gap + selected.offsetHeight > box.clientHeight)
 			box.scrollTop += gap - (box.clientHeight - selected.offsetHeight) / 2;
-	}, [active, query]);
+	}, [active, query, state.loading]);
 	return (
 		<Popover.Popup
 			className={styles.outline}
@@ -69,18 +78,25 @@ function Outline({ current, index, go, close }: Target & { close: () => void }) 
 				<input
 					type="search"
 					value={query}
-					aria-label={t("search")}
-					placeholder={t("search")}
+					aria-label={hint}
+					placeholder={hint}
 					ref={input}
 					onChange={(event) => search(event.target.value)}
 					onKeyDown={(event) => {
-						if (event.key === "Enter" && entries.length && !event.nativeEvent.isComposing) go(entries[0].index);
+						if (event.key !== "Enter" || event.nativeEvent.isComposing || state.loading) return;
+						const first = state.items.find((item) => item.title !== undefined);
+						if (first && !state.folded) choose(first.id);
+						else if (entries.length) go(entries[0].index);
 					}}
 				/>
 				<button type="button" aria-label={t("close")} title={t("close")} onClick={close}>
 					<CloseIcon />
 				</button>
 			</div>
+			{marks && <MarkList marks={marks} state={state} choose={choose} searching={!!query.trim()} />}
+			{state.items.length > 0 && entries.length > 0 && (
+				<strong className={marksStyles.heading}>{t("questions")}</strong>
+			)}
 			{(index.more || index.failed || index.loading) && (
 				<button
 					type="button"
@@ -107,7 +123,9 @@ function Outline({ current, index, go, close }: Target & { close: () => void }) 
 						<span>{question.title || t("untitled")}</span>
 					</button>
 				))}
-				{!entries.length && !index.loading && <output>{t(index.questions.length ? "none" : "empty")}</output>}
+				{!state.loading && !state.failed && !state.items.length && !entries.length && !index.loading && (
+					<output>{t(marks && query.trim() ? "noResults" : index.questions.length ? "none" : "empty")}</output>
+				)}
 			</div>
 		</Popover.Popup>
 	);

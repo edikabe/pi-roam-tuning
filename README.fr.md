@@ -12,7 +12,7 @@ Ouvre **ton nom → Vos préférences → Tuning**. Utilise les onglets ou le me
 2. Choisis **Synchroniser depuis ce navigateur** et confirme avec **Enregistrer et synchroniser**. Ouvrir une page, mettre à jour Tuning ou consulter une proposition n’envoie jamais tes réglages locaux au serveur.
 3. Sur tes autres appareils, connecte-toi au **même compte sur le même serveur Pi**. Ils récupèrent automatiquement ton profil, sans deuxième import. Le panneau indique **Synchronisé avec ton compte Pi**.
 
-L’apparence, les polices, le style des dossiers et des espaces, la largeur des discussions, les réglages de lecture, les mises en évidence, la disposition de la barre latérale, les favoris, les raccourcis et le menu de commandes se synchronisent dans les deux sens. L’affichage dépend toujours de la taille de l’écran et de tes droits. Les autorisations de l’Assistant restent propres à chaque navigateur. Les aperçus, sélections et décisions restent sur la page.
+L’apparence, les polices, le style des dossiers et des espaces, la largeur des discussions, les réglages de lecture, les mises en évidence, la disposition de la barre latérale, les favoris, les références des marque-pages, les raccourcis et le menu de commandes se synchronisent dans les deux sens. L’affichage dépend toujours de la taille de l’écran et de tes droits. Les autorisations de l’Assistant restent propres à chaque navigateur. Les aperçus, sélections et décisions restent sur la page.
 
 Attends la fin d’un enregistrement avant de modifier les réglages sur un autre appareil. Pi enregistre le profil entier : deux modifications simultanées depuis des appareils différents peuvent s’écraser. Si Pi ne confirme pas l’enregistrement, vérifie tes réglages après reconnexion et réessaie.
 
@@ -54,13 +54,17 @@ Clique sur le titre de la discussion **⌄** pour ouvrir le sommaire. Tape quelq
 
 Le sommaire reprend les messages que les personnes ont adressés à l’agent, sans les échanges entre personnes, les résultats des outils ni les rapports d’agents. Choisis **Charger les questions précédentes** pour étendre la recherche. Le sommaire est supprimé si tu perds l’accès à la discussion.
 
+Une fois le **Sommaire des questions** activé, coche **Marque-pages** et applique les réglages. Touche le signet à côté d’une question ou à côté de Copier et Citer sous une réponse terminée. Touche-le à nouveau pour le retirer. Ouvre le titre de la discussion : les **Marque-pages** précèdent les questions, avec la mention **Question** ou **Réponse** devant chaque extrait. La recherche couvre les deux listes. Choisis un extrait pour rejoindre le message exact, même sur une page plus ancienne. Tu peux replier la section, qui disparaît quand elle est vide.
+
+Désactiver les marque-pages les masque sans les effacer. Tuning ne conserve que les identifiants de session, de conversation et de message ainsi que le type de message, dans ce navigateur ou dans ton profil privé si tu as activé la synchronisation. Les extraits sont lus à l’ouverture du sommaire, selon tes droits du moment.
+
 Trois options fonctionnent indépendamment du sommaire :
 
 - **Fil d’Ariane** : suis le chemin de Pi depuis Global jusqu’à la discussion. Seuls les emplacements accessibles sont cliquables.
 - **Horodatage des messages** : garde l’affichage de Pi, choisis **Toujours** ou sélectionne **À la demande** pour voir l’heure au survol, au clavier ou au toucher.
 - **Mode Zen** : replie les étapes terminées. Ouvre les **Détails techniques** d’une ligne ou désactive Zen dans les réglages pour retrouver la vue complète. Les demandes et l’activité en cours restent accessibles.
 
-Seuls les réglages appliqués participent à la synchronisation facultative. Tuning n’enregistre ni le texte des questions, ni les recherches, ni la position de lecture. Il utilise le fil natif de Pi et n’intervient pas si un autre plugin remplace déjà cette vue.
+Tuning n’enregistre ni les extraits, ni les recherches, ni la position de lecture. Il utilise le fil natif de Pi et n’intervient pas si un autre plugin remplace déjà cette vue.
 
 ## Barre latérale
 
@@ -130,7 +134,7 @@ Essaie dans une discussion : **« Propose-moi le thème Lagon, une discussion pl
 2. **Prévisualiser** essaie les changements cochés sans les enregistrer. Modifie la sélection en direct, choisis **Quitter l’aperçu** ou **Refuser**. Un seul aperçu peut être actif par page. Il s’arrête quand la carte quitte la page.
 3. **Appliquer** enregistre uniquement ta sélection. Si la synchronisation est active, appliquer et annuler mettent à jour tous tes appareils. **Annuler** reste disponible sur la carte jusqu’à sa fermeture ou la modification d’un des groupes de réglages concernés. Un rechargement recalcule la comparaison sans reprendre ta décision.
 
-Dans **Tuning → Assistant**, les propositions d’apparence, de typographie, de dossiers et d’espaces, de discussions et de barre latérale sont autorisées par défaut. Les raccourcis, le menu de commandes et les réinitialisations demandent une activation préalable. Une réinitialisation proposée détaille chaque changement, respecte ces limites et ne modifie jamais les autorisations de l’Assistant. Le regroupement et les favoris se règlent manuellement, sans proposition de l’Assistant. La carte ne propose que les cibles et les réglages accessibles. Les restrictions liées au propriétaire et à la taille de l’écran restent valables.
+Dans **Tuning → Assistant**, les propositions d’apparence, de typographie, de dossiers et d’espaces, de discussions et de barre latérale sont autorisées par défaut. Les raccourcis, le menu de commandes et les réinitialisations demandent une activation préalable. Une réinitialisation proposée détaille chaque changement, respecte ces limites et ne modifie jamais les autorisations de l’Assistant. Le regroupement, les favoris et les marque-pages se règlent manuellement, sans proposition de l’Assistant. La carte ne propose que les cibles et les réglages accessibles. Les restrictions liées au propriétaire et à la taille de l’écran restent valables.
 
 **Discussion partagée :** tous ses lecteurs peuvent voir la proposition, y compris les identifiants fournis à l’outil. Pour une proposition sensible, utilise une discussion privée. Le navigateur de chaque lecteur calcule sa propre comparaison. Tuning ne transmet ni tes préférences actuelles, ni tes cases cochées, ni tes aperçus, ni tes décisions à l’agent ou aux autres lecteurs.
 
@@ -138,7 +142,7 @@ Les réglages d’outils des agents de l’espace contrôlent `list_themes`, `li
 
 ## Réinitialisation et mise à jour
 
-Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi le style des dossiers et des espaces, les raccourcis, le menu de commandes, la largeur des discussions, les réglages de lecture, ceux de la barre latérale, les réglages du terminal et les autorisations locales de l’Assistant. Les deux actions demandent confirmation. Si la synchronisation est active, la réinitialisation concerne tout le profil sans désactiver la synchronisation. Les réglages du terminal et les autorisations de l’Assistant sont réinitialisés uniquement dans ce navigateur. La mise à jour depuis la 0.5.0, la 0.6.0, la 0.7.0, la 0.8.0, la 0.9.0 ou la 0.10.0 conserve les réglages du navigateur.
+Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi le style des dossiers et des espaces, les raccourcis, le menu de commandes, la largeur des discussions, les réglages de lecture, les marque-pages, ceux de la barre latérale, les réglages du terminal et les autorisations locales de l’Assistant. Les deux actions demandent confirmation. Si la synchronisation est active, la réinitialisation concerne tout le profil sans désactiver la synchronisation. Les réglages du terminal et les autorisations de l’Assistant sont réinitialisés uniquement dans ce navigateur. La mise à jour depuis la 0.5.0, la 0.6.0, la 0.7.0, la 0.8.0, la 0.9.0, la 0.10.0 ou la 0.11.0 conserve les réglages du navigateur.
 
 **Mise à jour depuis la 0.4.0 :** pour éviter une erreur de l’ancienne version à sa fermeture, ferme les pages Pi Roam avant l’application de la mise à jour, puis rouvre-les. Si la page était ouverte, recharge-la après la mise à jour. La 0.5.0 corrige ce problème pour les prochains rechargements à chaud.
 

@@ -3,12 +3,14 @@ import type { TranscriptProps } from "@earendil-works/pi-roam/v1/web/transcript"
 import { type ComponentType, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Crumbs } from "./crumbs.tsx";
 import { useQuestions } from "./feed.ts";
+import { MarkButtons } from "./mark-buttons.tsx";
 import { navigationLabels } from "./messages.ts";
 import { locate, position } from "./navigation.ts";
-import { hasIndex, type Reading } from "./options.ts";
+import { hasBookmarks, hasIndex, type Reading } from "./options.ts";
 import type { Question } from "./questions.ts";
 import styles from "./reader.module.css";
 import { useJump, useList, usePosition, useTapTime } from "./rows.ts";
+import { useBookmarks } from "./use-bookmarks.ts";
 import { Details } from "./zen.tsx";
 
 type Props = { native: ComponentType<TranscriptProps>; settings: Reading; source: TranscriptProps };
@@ -18,20 +20,27 @@ export function Reader({ native: Native, source, settings }: Props) {
 	const list = useList(host);
 	const navigate = hasIndex(settings);
 	const index = useQuestions(source, navigate);
-	const { questions } = index;
+	const { questions, lookup } = index;
 	const [jump, request] = useState<Pick<Question, "id">>();
 	const [selection, select] = useState<Question["id"] | null>();
 	const addressed = source.revealEntry;
 	const manual = useRef(true);
+	const { marks, buttons } = useBookmarks(source, hasBookmarks(settings) ? lookup : undefined, (id) => {
+		manual.current = false;
+		select(undefined);
+		request({ id });
+	});
 	// A new native deep link supersedes a previous jump, including links to tools and replies.
 	useLayoutEffect(() => {
 		manual.current = true;
 		request(undefined);
 		select(navigate && addressed !== undefined ? undefined : null);
 	}, [addressed, navigate]);
-	const id =
-		selection === undefined && addressed !== undefined ? locate(questions, addressed) : (selection ?? undefined);
-	const current = position(questions, id);
+	// An old bookmark may precede the loaded questions. Do not select the newest
+	// question in its place; resolve the active question as more pages arrive.
+	const target = selection === undefined ? (jump?.id ?? addressed) : undefined;
+	const id = target === undefined ? (selection ?? undefined) : locate(questions, target);
+	const current = target !== undefined && id === undefined ? -1 : position(questions, id);
 	const track = useCallback(
 		(id: Question["id"]) => {
 			if (!manual.current) return;
@@ -73,12 +82,13 @@ export function Reader({ native: Native, source, settings }: Props) {
 				<Crumbs
 					session={source.session}
 					breadcrumbs={settings.breadcrumbs}
-					navigation={navigate ? { current, index, go } : undefined}
+					navigation={navigate ? { current, index, go, marks } : undefined}
 				/>
 			)}
 			<div className={styles.native} ref={host}>
 				<Native {...source} revealEntry={jump?.id ?? addressed} />
 			</div>
+			{list && buttons && <MarkButtons list={list} {...buttons} />}
 			{list && settings.zen && <Details list={list} />}
 			{!list && jump && (
 				<button type="button" className={styles.back} onClick={() => request(undefined)}>

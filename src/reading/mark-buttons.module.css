@@ -1,0 +1,62 @@
+.mark {
+	display: inline-grid;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--semantic-color-icon-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	opacity: var(--semantic-number-opacity-message-pending);
+	cursor: pointer;
+}
+.mark svg {
+	inline-size: var(--semantic-dimension-size-x-small);
+	block-size: var(--semantic-dimension-size-x-small);
+}
+/* Elanor's Message grid reserves column 2 beside the bubble on either side.
+   Cancel the button's intrinsic width so even a narrow bubble stays put. */
+.mark[data-tuning-mark="question"] {
+	--target: 2rem;
+	grid-area: 1 / 2;
+	justify-self: start;
+	inline-size: var(--target);
+	block-size: var(--semantic-dimension-size-small);
+	margin-inline-end: calc(-1 * var(--target));
+}
+[data-transcript-user="own"] > .mark[data-tuning-mark="question"] {
+	justify-self: end;
+	margin-inline: calc(-1 * var(--target)) 0;
+}
+/* Answer buttons already get the native size, spacing and extended touch area. */
+@media (pointer: coarse) {
+	.mark[data-tuning-mark="question"] {
+		--target: var(--semantic-dimension-size-large);
+		position: relative;
+	}
+	.mark[data-tuning-mark="question"]::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		inset-block: calc((100% - var(--target)) / 2);
+	}
+	.mark svg {
+		inline-size: var(--semantic-dimension-size-icon);
+		block-size: var(--semantic-dimension-size-icon);
+	}
+}
+.mark[aria-disabled="false"]:is(:hover, :focus-visible, :active) {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	opacity: 1;
+}
+.mark:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-halo);
+	outline-offset: -2px;
+}
+.mark[data-tuning-mark][aria-pressed="true"] {
+	color: var(--semantic-color-icon-information);
+	opacity: 1;
+}
+.mark[data-tuning-mark][aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: default;
+}

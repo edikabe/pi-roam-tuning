@@ -266,3 +266,79 @@ test("Cleanup stops late watches and prevents stale callbacks or pages after a s
 	assert.equal(feed.queries.length, 1);
 	assert.equal(feed.states.length, count);
 });
+
+const mark = {
+	session: ids.session("reader"),
+	conversation: ROOT_CONVERSATION,
+	id: ids.entry(3),
+	kind: "question" as const,
+};
+
+test("Opening bookmarks requests individual records without loading earlier pages or indexing new questions", async () => {
+	const feed = follow(view(10, input(15)), [
+		async () => ({ items: [input(3, "L’été")], more: true }),
+		async () => ({ items: [], more: false }),
+	]);
+	await setImmediate();
+	const controller = new AbortController();
+	const lookup = feed.read().lookup;
+	assert.ok(lookup);
+	const second = { ...mark, id: ids.entry(5) };
+	const result = await lookup([mark, second], controller.signal);
+	assert.deepEqual(result, [
+		{ id: 3, kind: "question", title: "L’été" },
+		{ id: 5, kind: "question", title: undefined },
+	]);
+	assert.deepEqual(feed.queries, [
+		{ minEntry: 3, maxEntry: 3, limit: 1 },
+		{ minEntry: 5, maxEntry: 5, limit: 1 },
+	]);
+	assert.deepEqual(feed.ids(), [15]);
+	assert.ok(feed.read().more);
+	controller.abort();
+	assert.equal(await lookup([mark], controller.signal), undefined);
+	assert.equal(feed.queries.length, 2);
+	feed.stop();
+});
+test("Revoked grants clear excerpts and the index; other read failures are retryable", async () => {
+	const feed = follow(view(undefined, input(3)), [
+		async () => {
+			throw new Error("unavailable");
+		},
+		async () => ({ items: [input(3)], more: false }),
+		async () => {
+			throw new ChordError({ code: "forbidden", message: "Revoked" });
+		},
+	]);
+	await setImmediate();
+	const signal = new AbortController().signal;
+	const lookup = feed.read().lookup;
+	assert.ok(lookup);
+	assert.equal(await lookup([mark], signal), undefined);
+	assert.deepEqual(feed.ids(), [3]);
+	assert.equal((await lookup([mark], signal))?.[0].title, "Question 3");
+	assert.equal(await lookup([mark], signal), undefined);
+	assert.deepEqual(feed.ids(), []);
+	assert.equal(feed.read().lookup, undefined);
+	feed.stop();
+});
+test("Late bookmark excerpts cannot cross a closed menu, session or expired Read grant", async () => {
+	for (const cause of ["menu", "session", "access"]) {
+		const pending = Promise.withResolvers<EntriesPage>();
+		const feed = follow(view(undefined, input(3)), [() => pending.promise]);
+		await setImmediate();
+		const menu = new AbortController();
+		const lookup = feed.read().lookup;
+		assert.ok(lookup);
+		const result = lookup([mark], menu.signal);
+		await setImmediate();
+		if (cause === "access") {
+			await feed.emit(null);
+			await feed.emit(view(undefined, input(7)));
+		} else if (cause === "menu") menu.abort();
+		else feed.stop();
+		pending.resolve({ items: [input(3)], more: false });
+		assert.equal(await result, undefined);
+		if (cause !== "session") feed.stop();
+	}
+});

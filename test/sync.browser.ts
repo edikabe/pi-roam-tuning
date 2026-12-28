@@ -298,7 +298,7 @@ test(
 		const second = await Browser.start();
 		try {
 			const folder = await makeProject(page, "Games");
-			const { alignSessions, showChevrons, organization, favorites, ...older } = initial;
+			const { alignSessions, showChevrons, organization, favorites, bookmarks, ...older } = initial;
 			assert.equal(alignSessions, null);
 			assert.equal(showChevrons, null);
 			const previous = { ...older, width: "wide", folders: [{ workspace: folder, symbol: "🎮", color: "mint" }] };
@@ -329,6 +329,7 @@ test(
 				...previous,
 				organization,
 				favorites,
+				bookmarks,
 				alignSessions: false,
 				showChevrons: false,
 			});
@@ -359,6 +360,7 @@ test(
 				...previous,
 				organization: { ...organization, grouped: true, indent: 11, insetFolders: false, foldResources: false },
 				favorites,
+				bookmarks,
 				alignSessions: false,
 				showChevrons: false,
 			});

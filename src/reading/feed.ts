@@ -12,10 +12,18 @@ import {
 } from "@earendil-works/pi-roam/v1/web";
 import type { TranscriptProps } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useEffect, useEffectEvent, useState } from "react";
+import { type Lookup, readMarks } from "./mark-titles.ts";
 import { nextPage, type Question, questionOf } from "./questions.ts";
 
 type Reader = Pick<Access<typeof AgentConversation, "read">, "view" | "entries">;
-type Index = { questions: readonly Question[]; more: boolean; loading: boolean; failed: boolean; load: () => void };
+type Index = {
+	lookup?: Lookup;
+	questions: readonly Question[];
+	more: boolean;
+	loading: boolean;
+	failed: boolean;
+	load: () => void;
+};
 const empty: Index = { questions: [], more: false, loading: false, failed: false, load: () => {} };
 const waiting = { ...empty, loading: true };
 
@@ -93,6 +101,20 @@ export function followQuestions(reader: Reader, run: Action["overlap"], publish:
 		current = undefined;
 		show(next);
 	}
+	const lookup: Lookup = async (refs, menu) => {
+		const target = current;
+		if (!target || signal.aborted || menu.aborted) return;
+		const combined = AbortSignal.any([signal, menu]);
+		const result = await run(async (ctx) => {
+			try {
+				return await readMarks(reader, refs, combined, ctx);
+			} catch (error) {
+				if (!isChordError(error, "forbidden")) throw error;
+				if (!combined.aborted && current === target) reset(empty);
+			}
+		});
+		if (result.kind === "done" && !combined.aborted && target === current) return result.value;
+	};
 	function receive(value: unknown) {
 		if (value == null) return reset(waiting);
 		const first = !current;
@@ -101,7 +123,7 @@ export function followQuestions(reader: Reader, run: Action["overlap"], publish:
 		const next = current.snapshot();
 		// The index can only grow during one watch. Tool commits need not repaint an unchanged list.
 		if (!first && next.questions.length === state.questions.length && next.more === state.more) return;
-		show({ ...next, load, loading: !first && state.loading, failed: !first && state.failed && next.more });
+		show({ ...next, lookup, load, loading: !first && state.loading, failed: !first && state.failed && next.more });
 	}
 	function load() {
 		const target = current;
@@ -116,7 +138,7 @@ export function followQuestions(reader: Reader, run: Action["overlap"], publish:
 			}
 		}).then((result) => {
 			if (signal.aborted || target !== current) return;
-			show({ ...target.snapshot(), load, loading: false, failed: result.kind === "failed" });
+			show({ ...target.snapshot(), lookup, load, loading: false, failed: result.kind === "failed" });
 		});
 	}
 	function retry() {
