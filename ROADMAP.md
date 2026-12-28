@@ -2,7 +2,7 @@
 
 [Latest release on GitHub](https://github.com/edikabe/pi-roam-tuning/releases/latest) · [Changelog](CHANGELOG.md)
 
-**Next milestone:** v0.10.0 — Conversation navigation. The first proposed feature is a clickable path from Global to the current conversation. Future versions are targets, not commitments.
+**Next milestone:** v0.11.0 — Productivity. The first proposed feature is a shortcut to active agents in the top bar. Future versions are targets, not commitments.
 
 Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
 
@@ -50,11 +50,14 @@ The grouped layout is optional. Upgrading keeps the native tree and does not cha
 
 ## v0.10.0 — Conversation navigation
 
-- [ ] Add clickable breadcrumbs from Global to the current conversation.
-- [ ] Show message timestamps on demand or all the time.
-- [ ] Jump to the previous or next question in a conversation.
-- [ ] Build a table of contents from the questions in the current conversation.
-- [ ] Add a Zen mode that collapses tool calls and technical details without hiding them permanently.
+- [x] Open a searchable question index from the conversation title. Keep the native thread and draft, no toolbar or persistent panel. Leave it off by default.
+- [x] Preview the same title menu in settings. Read all earlier development choices without rewriting local or synced profiles.
+- [x] Keep the title usable with or without clickable breadcrumbs. Respect ancestor access.
+- [x] Jump to a question by click, touch or Enter. Dismiss with Escape or outside press. Keep native deep links and a single destination ring on highlighted messages.
+- [x] Index committed human prompts. Load older pages on demand; keep titles and searches out of the profile.
+- [x] Provide independent timestamps and Zen mode with reversible technical disclosures. Preserve pending actions and the native steps view.
+- [x] Test both languages, narrow panes, long discussions, touch, existing v1 profiles and optional sync.
+- [x] Validate the title menu manually on iPhone, Mac and iPad.
 
 ## v0.11.0 — Productivity
 
@@ -80,6 +83,7 @@ See [GitHub Releases](https://github.com/edikabe/pi-roam-tuning/releases) for pu
 
 | Version | Highlights |
 | --- | --- |
+| v0.10.0 | Jump to questions from the conversation title, follow breadcrumbs, show timestamps and fold technical details. |
 | v0.9.0 | Group the sidebar, reorder sections, keep favorites and recent conversations, and expand or collapse a branch. |
 | v0.8.0 | Opt in to private settings sync, customize spaces and align sidebar titles across desktop and touchscreens. |
 | v0.7.0 | Tuning Assistant: review suggestions in chat, preview selected changes and apply or undo them locally. |

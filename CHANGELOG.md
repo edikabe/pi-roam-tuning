@@ -1,5 +1,12 @@
 # Tuning
 
+## [0.10.0]
+
+- **Conversations → Reading and navigation**: preview and enable a searchable **Question index** on the conversation title. Select a question to jump to it in Pi’s full thread without losing the draft. Load earlier questions on demand. Highlighted messages show a single destination ring.
+- Optional clickable breadcrumbs, on-demand or always-visible message times and Zen mode with individually expandable technical details. The optional v1 profile syncs applied settings only, never question titles or reading position.
+- **Discussions → Lecture et navigation** : essaie et active le **Sommaire des questions**, puis ouvre-le en cliquant sur le titre de la discussion. Recherche une question et rejoins-la dans le fil complet sans perdre ton brouillon. Charge les questions précédentes à la demande. Un seul contour identifie la bulle mise en évidence.
+- Fil d’Ariane cliquable, heures à la demande ou permanentes et mode Zen avec détails techniques dépliables individuellement. Le profil v1 facultatif synchronise les réglages appliqués, jamais les titres des questions ni la position de lecture.
+
 ## [0.9.0]
 
 - Right-click an expandable row or section heading to **Collapse all** or **Expand all** in just that branch, in either layout. Row actions are also available from **⋯**.

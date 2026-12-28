@@ -16,6 +16,7 @@ import { type ComponentType, useEffect, useLayoutEffect, useMemo, useRef, useSyn
 import { tuning } from "../plugin.ts";
 import { useAccount, useSetting } from "../sync/connection.ts";
 import { slots } from "../sync/local.ts";
+import type { ViewSlot } from "../views.ts";
 import { collapsed, recent } from "./device.ts";
 import { FoldProvider } from "./folds.tsx";
 import { groupMessages } from "./messages.ts";
@@ -24,8 +25,8 @@ import { changeFavorite, matches, visit } from "./options.ts";
 import { GroupedPlaces } from "./tree.tsx";
 
 type View = ComponentType<{ readonly model: RailModel }>;
-export type ViewEntry = ReturnType<typeof componentOf>;
-type Contributions = { views: Writable<readonly ViewEntry[]>; actions: Writable<readonly RailAction[]> };
+
+type Contributions = { views: ViewSlot; actions: Writable<readonly RailAction[]> };
 // Keep Coding's own header, search, pins, third-party sections and archive. Only
 // substitute the body of Places; never mount a second (hidden) tree.
 function withGroups(Native: View): View {
@@ -48,7 +49,7 @@ function withGroups(Native: View): View {
 		);
 	};
 }
-function publish<T>(out: Writable<readonly T[]>, entries: readonly T[]) {
+function publish<T>(out: Pick<Writable<readonly T[]>, "set">, entries: readonly T[]) {
 	try {
 		out.set(entries);
 	} catch (error) {

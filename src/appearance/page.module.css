@@ -225,3 +225,15 @@ body:has(.marker[data-distinguish]) [data-transcript-user="own"][data-align="end
 	background: color-mix(in srgb, var(--semantic-color-icon-information) 13%, var(--semantic-color-background-canvas));
 	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--semantic-color-icon-information) 40%, transparent);
 }
+/* Pi marks the destination across the whole row. Move that cue onto the
+   highlighted bubble instead, leaving keyboard focus and other rows alone. */
+body:has(.marker[data-distinguish]) [data-reveal-entry]
+	> [data-transcript-user="own"][data-align="end"]:not(:focus-visible) {
+	outline: none;
+
+	& > :first-child {
+		box-shadow: none;
+		outline: 2px solid var(--semantic-color-focus-halo);
+		outline-offset: -2px;
+	}
+}

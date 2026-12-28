@@ -1,0 +1,96 @@
+.choices legend {
+	padding: 0;
+	margin-block-end: 0.4rem;
+}
+.layout {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+	align-items: start;
+	gap: 0.75rem;
+}
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.45rem;
+}
+.actions .apply {
+	background: var(--tuning-accent);
+	color: var(--semantic-color-background-canvas);
+	font-weight: 600;
+}
+.actions .apply:hover {
+	box-shadow: inset 0 0 0 2px var(--tuning-line);
+}
+.sample {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.4rem;
+	padding: 0.65rem;
+	background: var(--semantic-color-background-canvas);
+	border: 1px solid var(--tuning-line);
+	border-radius: var(--semantic-dimension-radius-medium);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+.sample .path {
+	padding: 0;
+	flex-wrap: wrap;
+	gap: 0.1rem;
+	color: var(--tuning-muted);
+}
+.sample .path strong {
+	color: var(--semantic-color-text-primary);
+}
+fieldset.choices button {
+	min-height: 2.45rem;
+	overflow-wrap: anywhere;
+}
+.turn {
+	border-inline-start: 2px solid transparent;
+	padding-inline: 0.45rem;
+	padding-block: 0.25rem;
+}
+.turn[data-current] {
+	border-color: var(--tuning-accent);
+	background: color-mix(in srgb, var(--tuning-accent) 8%, transparent);
+}
+.turn details {
+	color: var(--tuning-muted);
+	padding-block: 0.2rem;
+}
+.turn summary,
+button.message {
+	cursor: pointer;
+}
+.message {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.4rem;
+	inline-size: 100%;
+	text-align: start;
+	border: 0;
+	background: transparent;
+	font: inherit;
+	color: inherit;
+	padding: 0.2rem 0;
+}
+.message:first-child {
+	font-weight: 600;
+}
+.message time {
+	color: var(--tuning-muted);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.message[aria-pressed="false"]:not(:focus-visible) time {
+	opacity: 0;
+}
+@media (hover: hover) {
+	.message[aria-pressed="false"]:hover time {
+		opacity: 1;
+	}
+}

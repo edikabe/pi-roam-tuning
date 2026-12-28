@@ -12,7 +12,7 @@ Ouvre **ton nom → Vos préférences → Tuning**. Utilise les onglets ou le me
 2. Choisis **Synchroniser depuis ce navigateur** et confirme avec **Enregistrer et synchroniser**. Ouvrir une page, mettre à jour Tuning ou consulter une proposition n’envoie jamais tes réglages locaux au serveur.
 3. Sur tes autres appareils, connecte-toi au **même compte sur le même serveur Pi**. Ils récupèrent automatiquement ton profil, sans deuxième import. Le panneau indique **Synchronisé avec ton compte Pi**.
 
-L’apparence, les polices, le style des dossiers et des espaces, la largeur des discussions, les mises en évidence, la disposition de la barre latérale, les favoris, les raccourcis et le menu de commandes se synchronisent dans les deux sens. L’affichage dépend toujours de la taille de l’écran et de tes droits. Les autorisations de l’Assistant restent propres à chaque navigateur. Les aperçus, sélections et décisions restent sur la page.
+L’apparence, les polices, le style des dossiers et des espaces, la largeur des discussions, les réglages de lecture, les mises en évidence, la disposition de la barre latérale, les favoris, les raccourcis et le menu de commandes se synchronisent dans les deux sens. L’affichage dépend toujours de la taille de l’écran et de tes droits. Les autorisations de l’Assistant restent propres à chaque navigateur. Les aperçus, sélections et décisions restent sur la page.
 
 Attends la fin d’un enregistrement avant de modifier les réglages sur un autre appareil. Pi enregistre le profil entier : deux modifications simultanées depuis des appareils différents peuvent s’écraser. Si Pi ne confirme pas l’enregistrement, vérifie tes réglages après reconnexion et réessaie.
 
@@ -45,6 +45,22 @@ Lorsque Coding est activé, règle séparément la police et la taille des messa
 
 - **Colorer mes messages** : distingue tes messages des réponses grâce à la couleur d’accent.
 - **Largeur des conversations** (ordinateur) : choisis **Étroite**, **Par défaut**, **Large** ou **Pleine largeur**. La conversation et la zone de saisie s’adaptent à l’espace disponible dans leur panneau. **Par défaut** conserve la largeur native de Pi.
+
+### Lecture et navigation
+
+Dans **Tuning → Discussions → Lecture et navigation**, active **Sommaire des questions**, essaie le titre de la discussion d’exemple puis choisis **Appliquer les réglages de lecture**. L’affichage natif de Pi reste celui par défaut.
+
+Clique sur le titre de la discussion **⌄** pour ouvrir le sommaire. Tape quelques mots et sélectionne une question, ou appuie sur **Entrée** pour choisir le premier résultat. Le sommaire se ferme et Pi rejoint le message dans le fil complet, sans perdre ton brouillon. Appuie sur **Échap** ou clique ailleurs pour fermer le sommaire sans te déplacer. Le titre reste cliquable même si le fil d’Ariane est désactivé.
+
+Le sommaire reprend les messages que les personnes ont adressés à l’agent, sans les échanges entre personnes, les résultats des outils ni les rapports d’agents. Choisis **Charger les questions précédentes** pour étendre la recherche. Le sommaire est supprimé si tu perds l’accès à la discussion.
+
+Trois options fonctionnent indépendamment du sommaire :
+
+- **Fil d’Ariane** : suis le chemin de Pi depuis Global jusqu’à la discussion. Seuls les emplacements accessibles sont cliquables.
+- **Horodatage des messages** : garde l’affichage de Pi, choisis **Toujours** ou sélectionne **À la demande** pour voir l’heure au survol, au clavier ou au toucher.
+- **Mode Zen** : replie les étapes terminées. Ouvre les **Détails techniques** d’une ligne ou désactive Zen dans les réglages pour retrouver la vue complète. Les demandes et l’activité en cours restent accessibles.
+
+Seuls les réglages appliqués participent à la synchronisation facultative. Tuning n’enregistre ni le texte des questions, ni les recherches, ni la position de lecture. Il utilise le fil natif de Pi et n’intervient pas si un autre plugin remplace déjà cette vue.
 
 ## Barre latérale
 
@@ -118,7 +134,7 @@ Les réglages d’outils des agents de l’espace contrôlent `list_themes`, `li
 
 ## Réinitialisation et mise à jour
 
-Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi le style des dossiers et des espaces, les raccourcis, le menu de commandes, la largeur des discussions, les réglages de la barre latérale et les autorisations locales de l’Assistant. Les deux actions demandent confirmation. Si la synchronisation est active, la réinitialisation concerne tout le profil sans désactiver la synchronisation. Seules les autorisations de l’Assistant de ce navigateur peuvent être réinitialisées. La mise à jour depuis la 0.5.0, la 0.6.0, la 0.7.0 ou la 0.8.0 conserve les réglages du navigateur.
+Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi le style des dossiers et des espaces, les raccourcis, le menu de commandes, la largeur des discussions, les réglages de lecture, ceux de la barre latérale et les autorisations locales de l’Assistant. Les deux actions demandent confirmation. Si la synchronisation est active, la réinitialisation concerne tout le profil sans désactiver la synchronisation. Seules les autorisations de l’Assistant de ce navigateur peuvent être réinitialisées. La mise à jour depuis la 0.5.0, la 0.6.0, la 0.7.0, la 0.8.0 ou la 0.9.0 conserve les réglages du navigateur.
 
 **Mise à jour depuis la 0.4.0 :** pour éviter une erreur de l’ancienne version à sa fermeture, ferme les pages Pi Roam avant l’application de la mise à jour, puis rouvre-les. Si la page était ouverte, recharge-la après la mise à jour. La 0.5.0 corrige ce problème pour les prochains rechargements à chaud.
 

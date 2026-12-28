@@ -1,0 +1,187 @@
+import {
+	FolderIcon,
+	MenuBookIcon,
+	RowList,
+	SwitchRow,
+	useMessages,
+	VisibilityOffIcon,
+} from "@earendil-works/pi-roam/v1/web";
+import { type ReactNode, useState } from "react";
+import panel from "../panel.module.css";
+import { useAccount, useSetting } from "../sync/connection.ts";
+import { same } from "../sync/profile.ts";
+import { IndexTitle } from "./controls.tsx";
+import crumbs from "./crumbs.module.css";
+import styles from "./editor.module.css";
+import { readingLabels } from "./labels.ts";
+import { hasIndex, type Reading, times, toggleIndex } from "./options.ts";
+
+export function ReadingEditor() {
+	const [saved, save] = useSetting("reading");
+	const { profile, saving } = useAccount();
+	// Never apply an old preview to a new profile or over another device's changes.
+	const key = [!!profile, saved.mode, saved.breadcrumbs, saved.times, saved.zen].join();
+	return (
+		<Editor
+			key={key}
+			saved={saved}
+			saving={saving}
+			apply={(options) => save((current) => (same(current, saved) ? options : current))}
+		/>
+	);
+}
+
+function Editor({ saved, saving, apply }: { saved: Reading; saving: boolean; apply: (next: Reading) => void }) {
+	const { t } = useMessages(readingLabels);
+	const [options, set] = useState(saved);
+	const change = (patch: Partial<Reading>) => set((current) => ({ ...current, ...patch }));
+	return (
+		<section data-tuning-reading-editor="">
+			<h3>{t("title")}</h3>
+			<div className={panel.editor}>
+				<fieldset className={`${panel.widths} ${styles.choices}`}>
+					<legend className={panel.hint}>{t("times")}</legend>
+					{times.map((value) => (
+						<button
+							key={value}
+							type="button"
+							data-tuning-reading-times={value}
+							aria-pressed={options.times === value}
+							onClick={() => change({ times: value })}
+						>
+							{t(value)}
+						</button>
+					))}
+				</fieldset>
+				{options.times === "hover" ? <p className={panel.hint}>{t("hoverHint")}</p> : null}
+				<div className={styles.layout}>
+					<RowList>
+						<SwitchRow
+							Icon={MenuBookIcon}
+							data={{ "data-tuning-reading-index": "" }}
+							checked={hasIndex(options)}
+							onChange={(on) => change({ mode: toggleIndex(saved, on) })}
+							label={t("outline")}
+							description={t("outlineHint")}
+						/>
+						<SwitchRow
+							Icon={FolderIcon}
+							data={{ "data-tuning-reading-breadcrumbs": "" }}
+							checked={options.breadcrumbs}
+							onChange={(breadcrumbs) => change({ breadcrumbs })}
+							label={t("breadcrumbs")}
+							description={t("breadcrumbsHint")}
+						/>
+						<SwitchRow
+							Icon={VisibilityOffIcon}
+							data={{ "data-tuning-reading-zen": "" }}
+							checked={options.zen}
+							onChange={(zen) => change({ zen })}
+							label={t("zen")}
+							description={t("zenHint")}
+						/>
+					</RowList>
+					<Preview options={options} />
+				</div>
+				{!same(saved, options) ? (
+					<div className={styles.actions}>
+						<button
+							type="button"
+							className={panel.minor}
+							data-tuning-reading-cancel=""
+							onClick={() => set(saved)}
+						>
+							{t("cancel")}
+						</button>
+						<button
+							type="button"
+							className={`${panel.minor} ${styles.apply}`}
+							data-tuning-reading-apply=""
+							disabled={saving}
+							onClick={() => apply(options)}
+						>
+							{t("apply")}
+						</button>
+					</div>
+				) : null}
+			</div>
+		</section>
+	);
+}
+
+const questions = [
+	{ question: "departure", answer: "station" },
+	{ question: "arrival", answer: "destination" },
+] as const;
+
+function Preview({ options }: { options: Reading }) {
+	const { t, locale } = useMessages(readingLabels);
+	const navigate = hasIndex(options);
+	const [current, select] = useState(0);
+	const clock = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", timeZone: "UTC" });
+	const at = (minute: number) => {
+		const time = new Date(Date.UTC(2025, 0, 1, 9, minute));
+		return <time dateTime={time.toISOString()}>{clock.format(time)}</time>;
+	};
+	return (
+		<div className={styles.sample} data-tuning-reading-preview="">
+			<div className={panel.hint}>{t("preview")}</div>
+			{(options.breadcrumbs || navigate) && (
+				<div className={`${crumbs.path} ${styles.path}`}>
+					{options.breadcrumbs && (
+						<span>
+							{t("global")} › {t("folder")} ›{" "}
+						</span>
+					)}
+					{navigate ? (
+						<IndexTitle
+							label={t("session")}
+							target={{
+								current,
+								go: select,
+								index: {
+									questions: questions.map(({ question }, id) => ({ title: t(question), id })),
+									loading: false,
+									failed: false,
+									more: false,
+									load: () => {},
+								},
+							}}
+						/>
+					) : (
+						<strong>{t("session")}</strong>
+					)}
+				</div>
+			)}
+			{questions.map(({ question, answer }, i) => (
+				<div key={question} className={styles.turn} data-current={(navigate && i === current) || undefined}>
+					<Message text={t(question)} display={options.times} time={at(2 * i)} />
+					{!i ? (
+						<details key={String(options.zen)} open={!options.zen}>
+							<summary>{t("tool")}</summary>
+							<code>{t("file")}</code>
+						</details>
+					) : null}
+					<Message text={t(answer)} display={options.times} time={at(2 * i + 1)} />
+				</div>
+			))}
+		</div>
+	);
+}
+
+function Message({ text, display, time }: { text: string; display: Reading["times"]; time: ReactNode }) {
+	const [pinned, pin] = useState(false);
+	const content = (
+		<>
+			{text}
+			{display === "native" ? null : time}
+		</>
+	);
+	return display === "hover" ? (
+		<button type="button" className={styles.message} aria-pressed={pinned} onClick={() => pin(!pinned)}>
+			{content}
+		</button>
+	) : (
+		<div className={styles.message}>{content}</div>
+	);
+}

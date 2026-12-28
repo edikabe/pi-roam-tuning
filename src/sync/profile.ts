@@ -3,6 +3,7 @@ import { readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
 import { schema as appearance, defaults } from "../appearance/values.ts";
 import { favoriteSchema, native, organizationSchema } from "../organization/options.ts";
 import { folderStyle, limit, link, widths } from "../preferences.ts";
+import { defaultReading, readingSchema } from "../reading/options.ts";
 
 // A single preference makes an Assistant selection (or a reset) one server write.
 // This allowlist deliberately excludes device permissions, preview state and decisions.
@@ -17,6 +18,7 @@ const schema = obj({
 	// The first v1 profiles predate these two switches. Their absence means automatic.
 	alignSessions: opt(nullable(bool())),
 	showChevrons: opt(nullable(bool())),
+	reading: opt(readingSchema),
 	organization: opt(organizationSchema),
 	favorites: opt(arr(favoriteSchema)),
 	shortcuts: nullable(arr(link, { max: limit })),
@@ -34,6 +36,7 @@ export const initial: Settings = {
 	alignSessions: null,
 	showChevrons: null,
 	shortcuts: null,
+	reading: defaultReading,
 	organization: native,
 	favorites: [],
 };
@@ -54,6 +57,7 @@ export function decodeProfile(wire?: { version: number; value: unknown }): Setti
 	// Normalize only on read. Loading a profile never writes it back to Pi.
 	return {
 		...value,
+		reading: value.reading ?? defaultReading,
 		organization: value.organization ?? native,
 		favorites: value.favorites ?? [],
 		alignSessions: value.alignSessions ?? null,

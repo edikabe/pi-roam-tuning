@@ -28,16 +28,21 @@ import { DockSection } from "./dock.tsx";
 import { folderActions, folderRows } from "./folders.tsx";
 import { messages } from "./messages.ts";
 import { groupMessages } from "./organization/messages.ts";
-import { Organization, type ViewEntry } from "./organization/register.tsx";
+import { Organization } from "./organization/register.tsx";
 import { paletteMessages } from "./palette.ts";
 import { Panel, SidebarSetting } from "./panel.tsx";
 import { section, tuning } from "./plugin.ts";
 import { branchMenus } from "./rail/branches.ts";
 import { collapseAll } from "./rail/collapse.ts";
 import { RailLayout } from "./rail/layout.tsx";
+import { readingLabels } from "./reading/labels.ts";
+import { navigationLabels } from "./reading/messages.ts";
+import { pathLabels } from "./reading/path-labels.ts";
+import { ReadingView } from "./reading/register.tsx";
 import { AppSidebar } from "./sidebar.tsx";
 import { ProfileConnection, useSetting } from "./sync/connection.ts";
 import { syncMessages } from "./sync/messages.ts";
+import { type ViewEntry, viewSlots } from "./views.ts";
 import { WidthMarker } from "./width.tsx";
 
 function TuningIcon() {
@@ -78,6 +83,9 @@ export default defineFacet((host, self) => {
 		...words.translations,
 		...syncMessages.translations,
 		...groupMessages.translations,
+		...readingLabels.translations,
+		...navigationLabels.translations,
+		...pathLabels.translations,
 	]);
 	registerAssistant(self);
 	command(self, collapseAll);
@@ -115,9 +123,11 @@ export default defineFacet((host, self) => {
 		pageHold(live, ProfileConnection);
 		const views = live.writable<readonly ViewEntry[]>([]);
 		const actions = live.writable<readonly RailAction[]>([]);
+		const slots = viewSlots(views);
 		live.contribute(Components, views);
+		pageHold(live, () => <ReadingView views={slots.transcript} />);
 		live.contribute(CodingRailActions, actions);
-		pageHold(live, () => <Organization views={views} actions={actions} />);
+		pageHold(live, () => <Organization views={slots.rail} actions={actions} />);
 		pageHold(live, Tuning);
 		pageHold(live, WidthMarker);
 		pageHold(live, AppearanceMarker);

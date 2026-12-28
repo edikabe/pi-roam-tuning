@@ -23,6 +23,7 @@ const first: FolderStyle = { workspace: home, symbol: "🖨️", color: "mint" }
 const second: FolderStyle = { workspace: work, symbol: "💻", color: "iris" };
 const pin = { type: "thing", id: ids.thing("visible") } as const;
 const base: Settings = {
+	reading: initial.reading,
 	organization: initial.organization,
 	favorites: [],
 	appearance: defaults,
@@ -278,6 +279,7 @@ function store(current: Settings, notReady?: keyof Settings, full?: keyof Settin
 		};
 	}
 	const handles: Handles = {
+		reading: handle("reading"),
 		organization: handle("organization"),
 		favorites: handle("favorites"),
 		appearance: handle("appearance"),

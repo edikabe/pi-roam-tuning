@@ -6,9 +6,21 @@ import { words } from "../src/assistant/messages.ts";
 import { messages } from "../src/messages.ts";
 import { groupMessages } from "../src/organization/messages.ts";
 import { paletteMessages } from "../src/palette.ts";
+import { readingLabels } from "../src/reading/labels.ts";
+import { navigationLabels } from "../src/reading/messages.ts";
+import { pathLabels } from "../src/reading/path-labels.ts";
 import { syncMessages } from "../src/sync/messages.ts";
 
-for (const source of [messages, paletteMessages, words, syncMessages, groupMessages])
+for (const source of [
+	messages,
+	paletteMessages,
+	words,
+	syncMessages,
+	groupMessages,
+	readingLabels,
+	navigationLabels,
+	pathLabels,
+])
 	test(`${source.namespace}: English and French have matching keys and signatures`, () => {
 		const catalogs = source.translations;
 		assert.deepEqual(
@@ -55,6 +67,8 @@ test("Both guides name the actual sync and space controls, optional companion an
 		const t = syncMessages.reading(() => lang);
 		const panel = messages.reading(() => lang);
 		const groups = groupMessages.reading(() => lang);
+		const reading = readingLabels.reading(() => lang);
+		const navigation = navigationLabels.reading(() => lang);
 		const doc = readFileSync(new URL(locale === "en" ? "../README.md" : "../README.fr.md", import.meta.url), "utf8");
 		for (const text of [
 			`Tuning → ${panel("sync")}`,
@@ -62,6 +76,14 @@ test("Both guides name the actual sync and space controls, optional companion an
 			t("save"),
 			t("on"),
 			t("stop"),
+			reading("title"),
+			reading("outline"),
+			reading("apply"),
+			reading("zen"),
+			reading("times"),
+			reading("breadcrumbs"),
+			navigation("earlier"),
+			navigation("details"),
 			groups("title"),
 			groups("collapseAll"),
 			groups("collapseBranch"),

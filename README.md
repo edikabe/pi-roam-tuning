@@ -12,7 +12,7 @@ Open **your name → Your preferences → Tuning**. Use the tabs or the section 
 2. Choose **Start sync from this browser** and confirm **Save and sync**. Opening a page, upgrading Tuning or viewing a suggestion never uploads local preferences.
 3. Sign in to the **same account on the same Pi server** on your other devices. They follow your profile automatically; no second import is needed. Look for **Synced with your Pi account**.
 
-Appearance, fonts, folder and space styles, conversation width, highlights, sidebar layout, favorites, shortcuts and the command menu sync in both directions. The layout still depends on screen size and access. Assistant permissions stay in each browser; previews, selections and decisions stay on the page.
+Appearance, fonts, folder and space styles, conversation width, reading settings, highlights, sidebar layout, favorites, shortcuts and the command menu sync in both directions. The layout still depends on screen size and access. Assistant permissions stay in each browser; previews, selections and decisions stay on the page.
 
 Wait for a save to finish before editing on another device. Pi saves the whole profile; simultaneous writes from two devices can overwrite one another. If a save isn’t confirmed, check your settings after reconnecting and retry.
 
@@ -45,6 +45,22 @@ With Coding enabled, set separate fonts and sizes for conversation messages and 
 
 - **Tint my messages**: distinguish your messages from replies using the accent color.
 - **Conversation width** (desktop): choose **Narrow**, **Default**, **Wide** or **Full width**. The conversation and composer share the available space in their pane. **Default** leaves Pi’s width untouched.
+
+### Reading and navigation
+
+In **Tuning → Conversations → Reading and navigation**, enable **Question index**, try the title in the sample conversation, then choose **Apply reading settings**. Pi’s native view remains the default.
+
+Select the conversation title **⌄** to open the index. Search by typing a few words, then select a question or press **Enter** for the first match. The index closes and Pi jumps to that message in the full thread, keeping your draft. Press **Escape** or click outside to dismiss it without moving. The title still works with breadcrumbs off.
+
+The index lists messages people sent to the agent, not chat between people, tool output or agent reports. Choose **Load earlier questions** to search further back. If a conversation is no longer readable, its index is discarded.
+
+Three options work independently of the index:
+
+- **Breadcrumbs**: follow Pi’s path from Global to the conversation. Only accessible places are links.
+- **Message timestamps**: keep Pi’s display, choose **Always**, or use **On demand** to see a time on hover, keyboard focus or tap.
+- **Zen mode**: fold settled activity. Open **Technical details** on a row or switch off Zen in settings to restore the full view. Requests and ongoing activity stay accessible.
+
+Only applied settings participate in optional sync. Tuning does not save question text, searches or reading position. It uses Pi’s own transcript; if another plugin already replaces that view, Tuning leaves it alone.
 
 ## Sidebar
 
@@ -118,7 +134,7 @@ The workspace’s agent tool settings control `list_themes`, `list_colors`, `lis
 
 ## Reset and upgrade
 
-In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder and space styles, shortcuts, command menu, conversation width, sidebar preferences and local Assistant permissions. Both require confirmation. With sync on, resets affect the whole profile without turning sync off. Only this browser’s Assistant permissions can be reset. Upgrading from 0.5.0, 0.6.0, 0.7.0 or 0.8.0 keeps your previous browser settings.
+In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder and space styles, shortcuts, command menu, conversation width, reading settings, sidebar preferences and local Assistant permissions. Both require confirmation. With sync on, resets affect the whole profile without turning sync off. Only this browser’s Assistant permissions can be reset. Upgrading from 0.5.0, 0.6.0, 0.7.0, 0.8.0 or 0.9.0 keeps your previous browser settings.
 
 **Upgrading from 0.4.0:** to avoid an error when the old version shuts down, close Pi Roam pages before applying, then reopen them. If a page was open, refresh it after the update. Version 0.5.0 fixes this for future hot reloads.
 

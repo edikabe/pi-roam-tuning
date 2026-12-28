@@ -25,6 +25,7 @@ import { OrganizationEditor } from "./organization/editor.tsx";
 import styles from "./panel.module.css";
 import { usePlaces } from "./places.ts";
 import { RailOptions } from "./rail/options.tsx";
+import { ReadingEditor } from "./reading/editor.tsx";
 import { useReset } from "./settings.ts";
 import { useAccount, useSetting } from "./sync/connection.ts";
 import { SyncEditor, SyncStatus } from "./sync/editor.tsx";
@@ -91,6 +92,8 @@ function Preferences({
 	const me = useMe();
 	const owner = me?.kind === "person" && me.owner;
 	const { profile, status, saving } = useAccount();
+	// Reset also discards a pending preview when the saved settings are already native.
+	const [readingPreview, discardPreview] = useState(0);
 	const { available, active, project } = navigation(piece, coding, owner, root !== undefined);
 	// A row's direct link should show its palette immediately, including in the phone sheet.
 	const palette = root ? <PlacesEditor root={root} selected={project} key={project} dock={false} /> : null;
@@ -150,6 +153,7 @@ function Preferences({
 					<>
 						<WidthEditor />
 						<Highlight area="conversations" />
+						<ReadingEditor key={readingPreview} />
 					</>
 				) : null}
 				{active === "sidebar" ? (
@@ -176,6 +180,7 @@ function Preferences({
 			{active !== "sync" ? (
 				<Restore
 					key={`reset-${active}-${!!profile}`}
+					onReset={() => discardPreview((current) => current + 1)}
 					disabled={status !== "ready" || saving}
 					showLook={active === "appearance" || active === "typography"}
 				/>
@@ -200,7 +205,7 @@ function PlacesEditor({ root, selected, dock }: { root: WorkspaceId; selected?: 
 	);
 }
 
-function Restore({ showLook, disabled }: { showLook: boolean; disabled: boolean }) {
+function Restore({ showLook, disabled, onReset }: { showLook: boolean; disabled: boolean; onReset: () => void }) {
 	const { profile } = useAccount();
 	const { t: sync } = useMessages(syncMessages);
 	const { t } = useMessages(messages);
@@ -228,7 +233,10 @@ function Restore({ showLook, disabled }: { showLook: boolean; disabled: boolean 
 						disabled={disabled}
 						onClick={() => {
 							if (ask === "look") setLook(defaults);
-							else void reset();
+							else {
+								onReset();
+								void reset();
+							}
 							setAsk(null);
 						}}
 					>

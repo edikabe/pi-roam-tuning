@@ -1,0 +1,45 @@
+/* No disclosure if a tool has its own output card, is running, or failed.
+   In particular, never fold a permission request. If Pi changes the structure,
+   the toggle stays hidden and the native content stays visible. */
+.toggle {
+	display: none;
+	align-items: center;
+	gap: 0.32rem;
+	padding: 0.25rem 0.4rem;
+	border: 0;
+	border-radius: 0.42rem;
+	background: transparent;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+.toggle:is(:hover, :focus-visible) {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+.toggle svg {
+	width: 0.9rem;
+	height: 0.9rem;
+}
+.toggle[aria-expanded="true"] svg {
+	transform: rotate(90deg);
+}
+[data-row-key]:has(
+		:is([data-transcript-activity], [data-transcript-thought-row], [data-transcript-step-row][data-status="done"])
+	):not(
+		:has(
+				[data-transcript-working],
+				[data-transcript-entry],
+				[data-transcript-results],
+				[data-status="error"],
+				[data-semantic="negative"],
+				[role="alert"]
+			)
+	) {
+	& > .toggle {
+		display: inline-flex;
+	}
+	&:has(> .toggle[aria-expanded="false"]) > :not(.toggle) {
+		display: none;
+	}
+}
