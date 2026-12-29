@@ -108,6 +108,7 @@ See [GitHub Releases](https://github.com/edikabe/pi-roam-tuning/releases) for pu
 
 | Version | Highlights |
 | --- | --- |
+| v0.14.0 | Mark conversations as unread in the sidebar and clear local markers manually or by reopening the conversation. |
 | v0.13.0 | Resume reading locally or with private sync. Explore the illustrated English and French guides. |
 | v0.12.0 | Bookmark a question or answer, search saved excerpts in the title index and jump back to the exact message. |
 | v0.11.0 | Automatically open a terminal in an empty pane and arrange terminal tabs horizontally on desktop. |

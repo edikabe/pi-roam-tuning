@@ -68,6 +68,12 @@ Ces options fonctionnent sans le sommaire. Applique les changements après modif
 
 Active **Mettre en évidence la discussion active** pour colorer la ligne sélectionnée. Sur ordinateur, les propriétaires peuvent activer **Garder la barre latérale dans toutes les applications** pour retrouver la barre de Coding ailleurs.
 
+### Marquer une discussion comme non lue
+
+Active **Marquage manuel des discussions non lues** (désactivé par défaut). Dans la barre latérale, choisis **⋯ → Marquer comme non lue** sur une discussion. Un point et un titre en gras la signalent, même si tu es encore en train de la lire. Ouvre une autre discussion puis reviens pour effacer le repère, ou choisis **⋯ → Retirer le repère non lu** sans ouvrir la discussion.
+
+Les 500 derniers repères restent dans ce navigateur, même avec la synchronisation privée. Ils ne modifient ni les notifications de Pi ni ta position de lecture.
+
 ### Groupes et favoris
 
 Dans **Organisation de la barre latérale**, choisis **Regrouper par type**. Coche les sections à afficher, déplace-les par glisser-déposer ou avec les flèches, puis choisis **Appliquer la disposition**. Pour revenir à l’arborescence de Pi, applique **Native**.

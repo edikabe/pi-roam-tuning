@@ -1,5 +1,10 @@
 # Tuning
 
+## [0.14.0]
+
+- **Sidebar → Manual unread markers**: use a conversation’s ⋯ menu to mark it as unread. A dot and bold title stay visible until you reopen the conversation or remove the marker. Off by default. Up to 500 markers stay in this browser without changing Pi notifications, reading positions or existing sync profiles.
+- **Barre latérale → Marquage manuel des discussions non lues** : marque une discussion comme non lue depuis son menu ⋯. Un point et un titre en gras la signalent jusqu’à sa prochaine ouverture ou au retrait du repère. Désactivée par défaut, cette option conserve jusqu’à 500 repères dans ce navigateur sans modifier les notifications de Pi, les positions de lecture ni les profils synchronisés.
+
 ## [0.13.0]
 
 - **Conversations → Remember reading position**: return to the last passage you read, locally or across devices with private sync. Off by default. Direct links, bookmarks and Back take priority. Existing v1 profiles remain compatible. Tuning stores up to 100 positions without message text.

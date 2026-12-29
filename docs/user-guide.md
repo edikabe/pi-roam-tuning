@@ -68,6 +68,12 @@ These work without the index. Apply your changes after editing.
 
 **Highlight the current conversation** tints the selected row. **Keep the sidebar in all apps** keeps Coding’s sidebar visible for owners on desktop.
 
+### Mark a conversation as unread
+
+Turn on **Manual unread markers** (off by default). In the sidebar, choose **⋯ → Mark as unread** on a conversation. A dot and bold title identify it even if you are still reading it. Switch to another conversation and return to clear the marker, or choose **⋯ → Remove unread marker** without opening it.
+
+The last 500 markers stay in this browser, even with private sync enabled. Markers do not change Pi notifications or your reading position.
+
 ### Groups and favorites
 
 In **Sidebar organization**, choose **Group by type**. Check the sections to display, reorder them by dragging or using the arrows, then select **Apply layout**. Apply **Native** to restore Pi’s tree.
