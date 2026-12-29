@@ -8,12 +8,14 @@ import {
 	slotOf,
 	useComponent,
 	useHost,
+	usePageSlot,
 	usePageView,
 	useRegistry,
 } from "@earendil-works/pi-roam/v1/web";
 import { type RailAction, type RailModel, RailView } from "@earendil-works/pi-roam/v1/web/coding";
 import { type ComponentType, useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { tuning } from "../plugin.ts";
+import { changeUnread, manualUnread, unreadActions, unreadIds } from "../rail/unread.ts";
 import { useAccount, useSetting } from "../sync/connection.ts";
 import { slots } from "../sync/local.ts";
 import type { ViewSlot } from "../views.ts";
@@ -81,7 +83,7 @@ export function Organization({ views, actions }: Contributions) {
 	const ours = !!active?.replaces && view === own.current;
 	return (
 		<>
-			<FavoriteActions
+			<RowActions
 				actions={actions}
 				on={enabled && ours && !options.hidden.includes("favorites") && status === "ready"}
 			/>
@@ -94,7 +96,11 @@ export function Organization({ views, actions }: Contributions) {
 		</>
 	);
 }
-function FavoriteActions({ actions, on }: { actions: Contributions["actions"]; on: boolean }) {
+function RowActions({ actions, on }: { actions: Contributions["actions"]; on: boolean }) {
+	const [manual] = usePageSlot(manualUnread);
+	const [ids] = usePageSlot(unreadIds);
+	const marks = slotOf(useHost(), unreadIds);
+	const ready = useSyncExternalStore(marks.subscribe, marks.ready);
 	const [favorites, save] = useSetting("favorites");
 	const update = useRef(save);
 	useLayoutEffect(() => {
@@ -114,8 +120,11 @@ function FavoriteActions({ actions, on }: { actions: Contributions["actions"]; o
 				if (item) update.current((list) => changeFavorite(list, item, add));
 			},
 		}));
-		publish(actions, on ? entries : []);
-	}, [on, favorites, actions]);
+		publish(actions, [
+			...(on ? entries : []),
+			...(manual && ready ? unreadActions(ids, (update) => marks.set(update)) : []),
+		]);
+	}, [on, favorites, actions, manual, ready, ids, marks]);
 	return null;
 }
 function History({
@@ -131,6 +140,9 @@ function History({
 }) {
 	const host = useHost();
 	const page = usePageView();
+	const marks = slotOf(host, unreadIds);
+	const [manual] = usePageSlot(manualUnread);
+	const marksReady = useSyncExternalStore(marks.subscribe, marks.ready);
 	const history = slotOf(host, recent);
 	const ready = useSyncExternalStore(history.subscribe, history.ready);
 	const folds = slotOf(host, collapsed);
@@ -143,6 +155,10 @@ function History({
 			? page.path.at(-1)
 			: undefined;
 	const id = last?.present && last.kind === SessionWorkspace.name ? last.workspace : undefined;
+	useEffect(() => {
+		// Only clear on entry, never in response to marking the open conversation.
+		if (manual && marksReady && id && marks.read().includes(id)) marks.set((list) => changeUnread(list, id, false));
+	}, [manual, marksReady, marks, id]);
 	useEffect(() => {
 		if (!ready || !settled) return;
 		if (!track) {

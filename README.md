@@ -66,6 +66,8 @@ Tuning does not save excerpts or searches. It uses Pi’s own transcript; if ano
 
 ## Sidebar
 
+Enable **Manual unread markers**, then choose **Mark as unread** from a conversation’s ⋯ menu. A dot and bold title mark the conversation until you reopen it or choose **Remove unread marker**. This option and the last 500 markers stay in this browser even with sync enabled. They do not change Pi notifications or your reading position.
+
 - **Highlight the current conversation**: add an accent stripe and a tinted background to its row.
 - **Keep the sidebar in all apps** (owners, desktop): jump between Home, [Tasks](https://github.com/edikabe/pi-roam-tasks), [Agent activity](https://github.com/edikabe/pi-roam-agents-activity), Plugins, standalone resources and settings with Coding’s sidebar on the left. Resize or collapse it manually and jump back to a session. Coding keeps the width and collapse state. Turning this off restores each app’s layout without hiding Coding’s own sidebar. The former Plugins switch keeps your choice and is also in **Global settings → This Pi**.
 - **Project folders**: open **… → Customize folder…** on a project or pick one in Tuning.

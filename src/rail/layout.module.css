@@ -35,3 +35,21 @@
 		}
 	}
 }
+
+/* Keep the native status slot (including errors and running tasks) intact. */
+[data-coding-rail]:has(.marker) [data-coding-row-name][data-tuning-unread] {
+	position: relative;
+	padding-inline-end: 1rem;
+	font-weight: 600;
+	&::after {
+		content: "" / attr(data-tuning-unread);
+		position: absolute;
+		inset-inline-end: 0.125rem;
+		inset-block-start: 50%;
+		transform: translateY(-50%);
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		border-radius: 50%;
+		background: var(--semantic-color-icon-information);
+	}
+}

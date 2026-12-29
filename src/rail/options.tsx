@@ -1,9 +1,18 @@
-import { ChevronRightIcon, ForumIcon, RowList, SwitchRow, useMessages } from "@earendil-works/pi-roam/v1/web";
+import {
+	ChevronRightIcon,
+	ForumIcon,
+	RowList,
+	SwitchRow,
+	useMessages,
+	usePageSlot,
+} from "@earendil-works/pi-roam/v1/web";
 import { messages } from "../messages.ts";
 import { useRailToggle } from "../settings.ts";
+import { manualUnread } from "./unread.ts";
 
 export function RailOptions() {
 	const { t } = useMessages(messages);
+	const [manual, setManual] = usePageSlot(manualUnread);
 	const [arrows, setArrows] = useRailToggle("showChevrons");
 	const [align, setAlign] = useRailToggle("alignSessions");
 	return (
@@ -23,6 +32,14 @@ export function RailOptions() {
 				description={t("alignHint")}
 				checked={align}
 				onChange={setAlign}
+			/>
+			<SwitchRow
+				Icon={ForumIcon}
+				data={{ "data-tuning-manual-unread": "" }}
+				label={t("manualUnread")}
+				description={t("unreadHint")}
+				checked={manual}
+				onChange={setManual}
 			/>
 		</RowList>
 	);

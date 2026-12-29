@@ -5,6 +5,7 @@ import { checkValue, epochOf, type KindName, kindNameOf } from "@earendil-works/
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { ids } from "@earendil-works/pi-roam/v1/testing";
+import { CheckIcon, InboxIcon } from "@earendil-works/pi-roam/v1/web";
 import type { RailRow } from "@earendil-works/pi-roam/v1/web/coding";
 import { clockWidth } from "../src/organization/clock.ts";
 import { collapsed, recent } from "../src/organization/device.ts";
@@ -21,6 +22,8 @@ import {
 	toggle,
 	visit,
 } from "../src/organization/options.ts";
+import { changeUnread, manualUnread, unreadActions, unreadIds } from "../src/rail/unread.ts";
+import { markedRow } from "../src/rail/unread-labels.ts";
 import { decodeProfile, initial } from "../src/sync/profile.ts";
 import { Sample } from "./fixture/contract.ts";
 import { Space } from "./space-fixture/contract.ts";
@@ -301,4 +304,39 @@ test("Folder inset applies once; changing depth cannot resize the conversation i
 		tree,
 		/pi\.coding\.archive-section[^{}]+\{\s*margin-block-start: calc\(var\(--tuning-section-gap\) - var\(--semantic-dimension-space-gap-small\)\)/,
 	);
+});
+
+test("Manual reminders are opt-in, local, bounded and idempotent", () => {
+	assert.equal(manualUnread.initial, false);
+	assert.ok(unreadIds.stored?.schema);
+	const list = Array.from({ length: 500 }, (_, i) => ids.workspace(`visit${i}`));
+	const next = changeUnread(list, session.workspace, true);
+	assert.deepEqual(next, [...list.slice(1), session.workspace]);
+	assert.equal(changeUnread(next, session.workspace, true), next);
+	assert.equal(changeUnread(list, session.workspace, false), list);
+	assert.deepEqual(changeUnread(next, session.workspace, false), list.slice(1));
+	assert.equal(checkValue(unreadIds.stored.schema, next), undefined);
+	assert.ok(checkValue(unreadIds.stored.schema, [...list, session.workspace]));
+	assert.ok(checkValue(unreadIds.stored.schema, [null]));
+});
+test("Only a present conversation offers exactly one reminder action", () => {
+	for (const marked of [false, true]) {
+		const actions = unreadActions(marked ? [session.workspace] : [], () => assert.fail());
+		assert.equal(actions[0]?.icon, InboxIcon);
+		assert.equal(actions[1]?.icon, CheckIcon);
+		assert.deepEqual(
+			actions.map((action) => action.appliesTo?.(session)),
+			[!marked, marked],
+		);
+		for (const other of [project, space, resource, { ...session, presence: { kind: "inert" } } as const])
+			assert.ok(actions.every((action) => !action.appliesTo?.(other)));
+	}
+});
+test("Unread styling follows the exact conversation and its shortcuts, not enclosing rows", () => {
+	const ids = new Set(["a"]);
+	assert.ok(markedRow({ codingRow: "a" }, ids));
+	assert.ok(markedRow({ tuningBookmark: "a", tuningBookmarkSession: "true" }, ids));
+	assert.ok(!markedRow({ tuningBookmark: "a" }, ids));
+	assert.ok(!markedRow({ codingRow: "b" }, ids));
+	assert.ok(!markedRow({ codingThing: "a" }, ids));
 });

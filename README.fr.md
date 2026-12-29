@@ -66,6 +66,8 @@ Tuning n’enregistre ni les extraits ni les recherches. Il utilise le fil natif
 
 ## Barre latérale
 
+Active **Marquage manuel des discussions non lues**, puis choisis **Marquer comme non lue** dans le menu ⋯ d’une discussion. Un point et un titre en gras la signalent jusqu’à sa prochaine ouverture. Tu peux aussi choisir **Retirer le repère non lu**. Ce réglage et les 500 derniers repères restent dans ce navigateur, même avec la synchronisation active. Ils ne modifient ni les notifications de Pi ni ta position de lecture.
+
 - **Mettre en évidence la discussion active** : ajoute un trait et un fond teinté à sa ligne.
 - **Garder la barre latérale dans toutes les applications** (propriétaires, ordinateur) : passe de l’accueil à [Tasks](https://github.com/edikabe/pi-roam-tasks/blob/main/README.fr.md), à [Activité des agents](https://github.com/edikabe/pi-roam-agents-activity/blob/main/README.fr.md), à Plugins, aux ressources autonomes ou aux réglages en gardant la barre de Coding à gauche. Tu peux la redimensionner, la réduire manuellement et revenir à une discussion. Coding mémorise sa largeur et son état réduit ou déployé. Désactiver l’option rétablit la disposition de chaque application sans masquer la barre native de Coding. L’ancien interrupteur de Plugins conserve ton choix et reste accessible dans **Réglages de Global → Ce Pi**.
 - **Dossiers de projets** : ouvre **… → Personnaliser le dossier…** sur un projet ou sélectionne-le dans Tuning.
