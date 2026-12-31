@@ -68,6 +68,8 @@ if (pulse)
 				await b.click(toggle);
 				await b.wait(shown(option("shape")));
 				assert.match(await b.text(option("shape")), /Count.*Dot/);
+				await select(page, option("position"), "after");
+				await b.wait(`!!document.querySelector('a[data-coding-row] > ${badge}') && ${left(badge)}>${left(name)}`);
 				await select(page, option("position"), "before");
 				await b.wait(`${left(badge)}<${left(name)}`);
 				await select(page, option("color"), "iris");
@@ -99,7 +101,7 @@ if (pulse)
 				await b.wait("document.querySelectorAll('[data-pulse-count]').length===2");
 				await b.click(toggle);
 				for (const [key, value] of [
-					["position", "after"],
+					["position", "end"],
 					["shape", "count"],
 					["color", "plain"],
 				])

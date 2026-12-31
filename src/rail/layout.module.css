@@ -53,3 +53,34 @@
 		background: var(--semantic-color-icon-information);
 	}
 }
+
+/* Use the native status slot in the tree. Other shortcuts retain their own
+ * presentation. Keep the localized manual label available to screen readers. */
+[data-coding-rail]:has(.marker) [data-coding-item] > :has(> a [data-tuning-unread]):has([data-coding-status]) {
+	& [data-coding-row-name][data-tuning-unread] {
+		padding-inline-end: 0;
+	}
+	& [data-tuning-unread]::after,
+	& [data-coding-status]:empty + :is(span) {
+		position: absolute;
+		inline-size: 1px;
+		min-inline-size: 0;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	& [data-coding-status]:empty {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		min-inline-size: var(--semantic-dimension-size-icon);
+		&::before {
+			content: "";
+			inline-size: 0.5rem;
+			block-size: 0.5rem;
+			border-radius: 50%;
+			background: var(--semantic-color-icon-information);
+		}
+	}
+}

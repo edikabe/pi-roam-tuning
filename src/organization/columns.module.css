@@ -17,7 +17,8 @@
 			text-align: end;
 		}
 		/* Keep the mark centered in Pi's icon box just as on rows without a lock. */
-		& > [data-coding-status]:not(:empty) {
+		& > [data-coding-status]:not(:empty),
+		& > [data-coding-status]:empty:where([data-coding-row]:has([data-tuning-unread]) + span *) {
 			margin-inline-start: calc(var(--tuning-time-space) - var(--semantic-dimension-size-icon));
 		}
 	}
@@ -104,4 +105,36 @@
 	block-size: var(--semantic-dimension-size-icon);
 	background: var(--semantic-color-icon-secondary);
 	mask: url("./bubble.svg") center / 100% no-repeat;
+}
+
+/* Coding overlays the desktop menu on the status icon. Tablets keep the
+ * compact button beside it, phones use a separate full-size touch target. */
+[data-coding-rail]:has(.columns) {
+	--tuning-status-inset: calc(var(--semantic-dimension-size-icon) / 2);
+	@media (hover: none) and (width >= 48rem) {
+		--tuning-status-inset: calc(
+			var(--semantic-dimension-size-icon) +
+			var(--semantic-dimension-size-small) /
+			2 +
+			0.375rem
+		);
+	}
+	@media (width < 48rem) {
+		--tuning-status-inset: calc(
+			var(--semantic-dimension-size-icon) /
+			2 +
+			var(--semantic-dimension-size-x-large) +
+			0.375rem -
+			var(--rail-row-end)
+		);
+	}
+	& :is([data-tuning-group] > button > small, [data-pulse-label] + span:last-child, [data-tuning-archive-count]) {
+		/* Center the pill, not its right edge. Keep unusually wide totals inside the button. */
+		margin-inline-end: var(--tuning-status-inset);
+		--tuning-count-shift: min(50%, var(--tuning-status-inset) + var(--rail-row-end));
+		translate: var(--tuning-count-shift);
+		&:dir(rtl) {
+			translate: calc(-1 * var(--tuning-count-shift));
+		}
+	}
 }

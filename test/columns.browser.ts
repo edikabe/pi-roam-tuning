@@ -274,9 +274,17 @@ if (pulse)
 					// With an unread mark instead of a time the lock stays in its own column.
 					const original = `[data-coding-item="${id}"]`;
 					assert.equal((await b.box(`${original} ${accessOf(id)}`)).x, (await b.box(accessOf(project))).x);
-					assert.equal(
-						(await b.box(`${original} [data-session-mark]`)).x,
-						(await b.box(`[data-pulse-row="${id}"] [data-session-mark]`)).x,
+					const mark = await b.box(`${original} [data-session-mark]`);
+					assert.ok(mark.width > 0, "The tree mark stays visible");
+					// Compact Pulse hides redundant shortcut marks. Older versions show them on the same axis.
+					const shortcut = `[data-pulse-row="${id}"] [data-coding-status]`;
+					if (await b.evaluate(shown(shortcut))) {
+						assert.equal(mark.x, (await b.box(`${shortcut} [data-session-mark]`)).x);
+					}
+					const total = await b.box(`${heading} small`);
+					assert.ok(
+						Math.abs(total.x + total.width / 2 - mark.x - mark.width / 2) < 1,
+						`Header and status centers at ${viewport.width}px`,
 					);
 					await shot(page, `pulse-${viewport.width}`);
 					for (const status of ["working", "unread", "failed"]) {

@@ -37,28 +37,22 @@
 	line-height: 1.125rem;
 }
 /* Target the optional badge only, never individual session dots or group counts. */
-[data-coding-rail]:has(.marker[data-tuning-pulse-tint]) [data-coding-places] a[data-coding-row] > [data-pulse-count],
+[data-coding-rail]:has(.marker[data-tuning-pulse-tint]) [data-coding-places] [data-pulse-count],
 .preview[data-tuning-pulse-tint] .sample {
 	color: var(--tuning-pulse-color);
 	background: color-mix(in srgb, currentColor 14%, transparent);
 }
-[data-coding-rail]:has(.marker[data-tuning-pulse-shape="dot"])
-	[data-coding-places]
-	a[data-coding-row]
-	> [data-pulse-count],
+[data-coding-rail]:has(.marker[data-tuning-pulse-shape="dot"]) [data-coding-places] [data-pulse-count],
 .preview[data-tuning-pulse-shape="dot"] .sample {
-	inline-size: 0.55rem;
+	inline-size: 0.5rem;
 	min-inline-size: 0;
-	block-size: 0.55rem;
+	block-size: 0.5rem;
 	padding: 0;
 	font-size: 0;
 	overflow: hidden;
 	background: currentColor;
 }
-[data-coding-rail]:has(.marker[data-tuning-pulse-position="before"])
-	[data-coding-places]
-	a[data-coding-row]
-	> [data-pulse-count],
+[data-coding-rail]:has(.marker[data-tuning-pulse-position="before"]) [data-coding-places] [data-pulse-count],
 .preview[data-tuning-pulse-position="before"] .sample {
 	order: -1;
 }

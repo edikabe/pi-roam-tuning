@@ -50,6 +50,12 @@ test("Native sidebar: mark, remove and revisit a conversation", { skip: BROWSER_
 		const absent = `!document.querySelector('${mark}')`;
 		await action(first, "edikabe.tuning.mark-unread");
 		await b.wait(shown(mark));
+		assert.equal(
+			await b.evaluate(
+				`getComputedStyle(document.querySelector('${item(first)} [data-coding-status]'),'::before').width`,
+			),
+			"8px",
+		);
 		assert.notEqual(
 			await b.evaluate(`getComputedStyle(document.querySelector('${mark}'),'::after').content`),
 			"none",

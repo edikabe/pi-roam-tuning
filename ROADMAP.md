@@ -10,6 +10,8 @@ Each customization should have its own switch and respect Pi Roam permissions. I
 
 - [x] Customize the shape, colour and placement of Pulse project and space badges without owning counts or changing read state.
 - [x] Verify native and grouped trees, languages, device-local reset and rollback before manual testing.
+- [x] Align manual unread dots with project and space counts throughout the tree.
+- [x] Center group, archive and Pulse totals on the same axis as session status marks.
 - [x] Confirm the appearance and immediate return to native Pulse counts with Julien.
 
 ## v0.8.0 — Private settings sync

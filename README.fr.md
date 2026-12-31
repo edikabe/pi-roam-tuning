@@ -66,7 +66,7 @@ Tuning n’enregistre ni les extraits ni les recherches. Il utilise le fil natif
 
 ## Barre latérale
 
-Si ta version de Pulse affiche les compteurs par projet, active **Personnaliser les indicateurs de non-lus de Pulse**. Choisis **Compteur** ou **Pastille**, la couleur du thème ou l’une des 31 couleurs, puis **Avant le nom**, **Après le nom** ou **En fin de ligne**. L’aperçu montre un exemple. Les projets et espaces changent immédiatement. Désactive l’option pour retrouver l’affichage de Pulse. Les choix restent dans ce navigateur même si la synchronisation est active. Pulse continue de gérer le décompte, les marques et le délai de lecture.
+Si ta version de Pulse affiche les compteurs par projet, active **Personnaliser les indicateurs de non-lus de Pulse**. Choisis **Compteur** ou **Pastille**, la couleur du thème ou l’une des 31 couleurs, puis **Avant le nom**, **Après le nom** ou **En fin de ligne** (par défaut, dans la colonne des pastilles de non-lus). L’aperçu montre un exemple. Les projets et espaces changent immédiatement. Désactive l’option pour retrouver l’affichage de Pulse. Les choix restent dans ce navigateur même si la synchronisation est active. Pulse continue de gérer le décompte, les marques et le délai de lecture.
 
 Active **Marquage manuel des discussions non lues**, puis choisis **Marquer comme non lue** dans le menu ⋯ d’une discussion. Un point et un titre en gras la signalent jusqu’à sa prochaine ouverture. Tu peux aussi choisir **Retirer le repère non lu**. Ce réglage et les 500 derniers repères restent dans ce navigateur, même avec la synchronisation active. Ils ne modifient ni les notifications de Pi ni ta position de lecture.
 

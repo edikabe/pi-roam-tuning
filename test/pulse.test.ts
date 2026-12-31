@@ -11,7 +11,7 @@ test("Only the Pulse activity contribution enables the optional editor", () => {
 });
 test("A separate browser slot defaults to no override, including after switching off", () => {
 	assert.equal(pulseBadges.stored?.version, 1);
-	assert.deepEqual(pulseBadges.initial, { enabled: false, shape: "count", color: "plain", position: "after" });
+	assert.deepEqual(pulseBadges.initial, { enabled: false, shape: "count", color: "plain", position: "end" });
 	assert.deepEqual(badgeAttributes({ ...pulseBadges.initial, shape: "dot", color: "iris", position: "end" }), {});
 });
 test("All shape, position and tint combinations have a closed schema with no count or id", () => {

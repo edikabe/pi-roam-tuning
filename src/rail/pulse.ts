@@ -12,7 +12,7 @@ const schema = obj({
 });
 type Appearance = Static<typeof schema>;
 export const pulseBadges = tuning.pageSlot<Appearance>("pulse-badges", {
-	initial: { enabled: false, shape: "count", position: "after", color: "plain" },
+	initial: { enabled: false, shape: "count", position: "end", color: "plain" },
 	stored: { version: 1, schema },
 });
 
