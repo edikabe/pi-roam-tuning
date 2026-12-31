@@ -1,5 +1,10 @@
 # Tuning
 
+## Unreleased
+
+- **Sidebar → Customize Pulse unread indicators**: choose a count or dot, its color and placement on projects and spaces. Optional and local to this browser. Pulse keeps handling unread state.
+- **Barre latérale → Personnaliser les indicateurs de non-lus de Pulse** : choisis un compteur ou une pastille, sa couleur et sa position sur les projets et espaces. Option locale au navigateur, désactivée par défaut. Pulse conserve la gestion des non-lus.
+
 ## [0.14.0]
 
 - **Sidebar → Manual unread markers**: use a conversation’s ⋯ menu to mark it as unread. A dot and bold title stay visible until you reopen the conversation or remove the marker. Off by default. Up to 500 markers stay in this browser without changing Pi notifications, reading positions or existing sync profiles.

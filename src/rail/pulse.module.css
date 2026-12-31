@@ -1,0 +1,77 @@
+.controls {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+	gap: 0.65rem;
+}
+.controls label {
+	display: grid;
+	gap: 0.3rem;
+	font: var(--semantic-typography-ui-secondary);
+}
+.preview {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem;
+	border-radius: 0.5rem;
+	background: var(--tuning-hover);
+	--tuning-pulse-color: var(--tuning-tint);
+}
+.preview svg {
+	order: -2;
+	width: 1rem;
+	height: 1rem;
+}
+.sample {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	box-sizing: border-box;
+	min-inline-size: 1.125rem;
+	padding-inline: 0.3rem;
+	border-radius: 1rem;
+	color: var(--semantic-color-text-link);
+	background: var(--semantic-color-background-fill-secondary-information);
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.125rem;
+}
+/* Target the optional badge only, never individual session dots or group counts. */
+[data-coding-rail]:has(.marker[data-tuning-pulse-tint]) [data-coding-places] a[data-coding-row] > [data-pulse-count],
+.preview[data-tuning-pulse-tint] .sample {
+	color: var(--tuning-pulse-color);
+	background: color-mix(in srgb, currentColor 14%, transparent);
+}
+[data-coding-rail]:has(.marker[data-tuning-pulse-shape="dot"])
+	[data-coding-places]
+	a[data-coding-row]
+	> [data-pulse-count],
+.preview[data-tuning-pulse-shape="dot"] .sample {
+	inline-size: 0.55rem;
+	min-inline-size: 0;
+	block-size: 0.55rem;
+	padding: 0;
+	font-size: 0;
+	overflow: hidden;
+	background: currentColor;
+}
+[data-coding-rail]:has(.marker[data-tuning-pulse-position="before"])
+	[data-coding-places]
+	a[data-coding-row]
+	> [data-pulse-count],
+.preview[data-tuning-pulse-position="before"] .sample {
+	order: -1;
+}
+[data-coding-rail]:has(.marker[data-tuning-pulse-position="end"])
+	[data-coding-places]
+	a[data-coding-row]:has(> [data-pulse-count]) {
+	justify-self: stretch;
+	inline-size: 100%;
+}
+[data-coding-rail]:has(.marker[data-tuning-pulse-position="end"])
+	[data-coding-places]
+	a[data-coding-row]
+	> [data-pulse-count],
+.preview[data-tuning-pulse-position="end"] .sample {
+	margin-inline-start: auto;
+}

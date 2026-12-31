@@ -74,6 +74,10 @@ Turn on **Manual unread markers** (off by default). In the sidebar, choose **⋯
 
 The last 500 markers stay in this browser, even with private sync enabled. Markers do not change Pi notifications or your reading position.
 
+### Pulse unread indicators
+
+With project counts available in Pulse, turn on **Customize Pulse unread indicators**. Choose **Count** or **Dot**, the theme color or one of 31 colors, and **Before the name**, **After the name** or **End of row**. The preview uses an example. Projects and spaces update immediately. Turn the switch off to restore Pulse’s own display. Choices stay in this browser even with sync on. Pulse still handles counting, read marks and the reading delay.
+
 ### Groups and favorites
 
 In **Sidebar organization**, choose **Group by type**. Check the sections to display, reorder them by dragging or using the arrows, then select **Apply layout**. Apply **Native** to restore Pi’s tree.

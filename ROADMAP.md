@@ -6,6 +6,12 @@
 
 Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
 
+## v0.16.0 — Optional Pulse appearance (validated locally)
+
+- [x] Customize the shape, colour and placement of Pulse project and space badges without owning counts or changing read state.
+- [x] Verify native and grouped trees, languages, device-local reset and rollback before manual testing.
+- [x] Confirm the appearance and immediate return to native Pulse counts with Julien.
+
 ## v0.8.0 — Private settings sync
 
 Validated on Mac and iPad. The settings profile is optional; upgrading does not start sync.

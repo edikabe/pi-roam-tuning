@@ -74,6 +74,10 @@ Active **Marquage manuel des discussions non lues** (désactivé par défaut). D
 
 Les 500 derniers repères restent dans ce navigateur, même avec la synchronisation privée. Ils ne modifient ni les notifications de Pi ni ta position de lecture.
 
+### Indicateurs de non-lus de Pulse
+
+Si ta version de Pulse affiche les compteurs par projet, active **Personnaliser les indicateurs de non-lus de Pulse**. Choisis **Compteur** ou **Pastille**, la couleur du thème ou l’une des 31 couleurs, puis **Avant le nom**, **Après le nom** ou **En fin de ligne**. L’aperçu montre un exemple. Les projets et espaces changent immédiatement. Désactive l’option pour retrouver l’affichage de Pulse. Les choix restent dans ce navigateur même si la synchronisation est active. Pulse continue de gérer le décompte, les marques et le délai de lecture.
+
 ### Groupes et favoris
 
 Dans **Organisation de la barre latérale**, choisis **Regrouper par type**. Coche les sections à afficher, déplace-les par glisser-déposer ou avec les flèches, puis choisis **Appliquer la disposition**. Pour revenir à l’arborescence de Pi, applique **Native**.

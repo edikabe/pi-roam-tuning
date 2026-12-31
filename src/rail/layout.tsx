@@ -8,6 +8,8 @@ import type { BindRail } from "./branches.ts";
 import { watchLabels } from "./labels.ts";
 import styles from "./layout.module.css";
 import { railMode } from "./mode.ts";
+import { hasPulse } from "./pulse.ts";
+import { PulseMarker } from "./pulse-view.tsx";
 import { manualUnread, unreadIds } from "./unread.ts";
 import { watchUnread } from "./unread-labels.ts";
 
@@ -47,6 +49,7 @@ export function RailLayout({ model, bind }: { model: RailModel; bind: BindRail }
 				data-tuning-align-sessions={align || undefined}
 				data-tuning-arrows={arrows}
 			/>
+			{hasPulse(model.sections) && <PulseMarker />}
 			<BranchMenu marker={ref} model={model} bind={bind} />
 		</>
 	);

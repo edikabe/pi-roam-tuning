@@ -59,6 +59,12 @@ for (const locale of ["en", "fr"] as const) {
 		const sync = syncMessages.reading(() => lang);
 		const guide = read(guides[locale]);
 		for (const label of [
+			t("pulseStyle"),
+			t("count"),
+			t("dot"),
+			t("before"),
+			t("after"),
+			t("end"),
 			...tabs.map((key) => t(key === "dock" ? "shortcuts" : key)),
 			...[...corners, ...fonts, ...sizes, ...widths].map((key) => t(key)),
 			t("themeAll"),

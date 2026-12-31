@@ -25,6 +25,7 @@ import { OrganizationEditor } from "./organization/editor.tsx";
 import styles from "./panel.module.css";
 import { usePlaces } from "./places.ts";
 import { RailOptions } from "./rail/options.tsx";
+import { PulseOptions } from "./rail/pulse-view.tsx";
 import { ReadingEditor } from "./reading/editor.tsx";
 import { useReset } from "./settings.ts";
 import { useAccount, useSetting } from "./sync/connection.ts";
@@ -168,6 +169,7 @@ function Preferences({
 						) : null}
 						<Highlight area="sidebar" />
 						<RailOptions />
+						<PulseOptions />
 						<OrganizationEditor />
 						{!project ? palette : null}
 					</>

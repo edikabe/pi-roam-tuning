@@ -2,6 +2,7 @@ import { slotOf, useHost, useMe } from "@earendil-works/pi-roam/v1/web";
 import { preview, useShown } from "./assistant/overlay.ts";
 import { policy } from "./assistant/policy.ts";
 import { collapsed, recent } from "./organization/device.ts";
+import { pulseBadges } from "./rail/pulse.ts";
 import { manualUnread, unreadIds } from "./rail/unread.ts";
 import { useAccount, useSetting } from "./sync/connection.ts";
 import { useLocalHandles } from "./sync/local.ts";
@@ -30,6 +31,7 @@ export function useReset() {
 		slotOf(host, collapsed).remove();
 		slotOf(host, recent).remove();
 		slotOf(host, manualUnread).remove();
+		slotOf(host, pulseBadges).remove();
 		slotOf(host, unreadIds).remove();
 		slotOf(host, autoTerminal).remove();
 		slotOf(host, terminalTabs).remove();

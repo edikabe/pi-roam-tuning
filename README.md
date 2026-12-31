@@ -66,6 +66,8 @@ Tuning does not save excerpts or searches. It uses Pi’s own transcript; if ano
 
 ## Sidebar
 
+With project counts available in Pulse, turn on **Customize Pulse unread indicators**. Choose **Count** or **Dot**, the theme color or one of 31 colors, and **Before the name**, **After the name** or **End of row**. The preview uses an example. Projects and spaces update immediately. Turn the switch off to restore Pulse’s own display. Choices stay in this browser even with sync on. Pulse still handles counting, read marks and the reading delay.
+
 Enable **Manual unread markers**, then choose **Mark as unread** from a conversation’s ⋯ menu. A dot and bold title mark the conversation until you reopen it or choose **Remove unread marker**. This option and the last 500 markers stay in this browser even with sync enabled. They do not change Pi notifications or your reading position.
 
 - **Highlight the current conversation**: add an accent stripe and a tinted background to its row.

@@ -100,6 +100,7 @@ test("Both guides name the actual sync and space controls, optional companion an
 			groups("insetFolders"),
 			groups("add"),
 			groups("remove"),
+			panel("pulseStyle"),
 			panel("showChevrons"),
 			panel("alignSessions"),
 			panel("editSpace"),
