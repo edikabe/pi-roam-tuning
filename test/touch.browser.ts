@@ -6,7 +6,7 @@ import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/ser
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { BROWSER_SKIP, openPage, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
 import { Sample } from "./fixture/contract.ts";
-import { go, ME, makeProject, openDrawer, plugins, railTextX, select, shot, shown } from "./page.ts";
+import { expandSettings, go, ME, makeProject, openDrawer, plugins, railTextX, select, shot, shown } from "./page.ts";
 
 const portrait = { width: 820, height: 1180, phone: true };
 const landscape = { width: 1180, height: 820, phone: true };
@@ -37,7 +37,8 @@ test(
 					nested: await session("Puttmare", folder),
 				};
 			}, ctx);
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-status="off"]'));
 			await select(page, "[data-tuning-collection]", "themeWarm");
 			await b.click('[data-skin="cherry"]');

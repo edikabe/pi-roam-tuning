@@ -2,6 +2,10 @@
 
 Ouvre **ton nom → Vos préférences → Tuning**. Sur petit écran, un menu remplace les onglets. Tes réglages ne changent pas l’interface des autres utilisateurs.
 
+À la première ouverture, seules les catégories et la recherche apparaissent. **Par rubrique** ouvre directement les réglages de la carte choisie. Le navigateur retient la dernière rubrique, sans synchroniser ce choix. Utilise le chevron à gauche du titre ou **Retour aux catégories** en bas du volet pour changer de rubrique ou explorer **Par besoin**. Avec Pulse actif, essaie « pastille » ou **Par besoin → Repérer les non-lus**. Choisis un résultat pour rejoindre le contrôle surligné sans le modifier. Si une option dépend d’une autre, commence par le réglage indiqué. **Retour aux résultats** conserve la recherche.
+
+Dans **Apparence**, **Typographie**, **Discussions** et **Barre latérale**, ouvre les groupes utiles ou choisis **Tout déplier**. **Tout replier** agit uniquement sur la rubrique affichée. Les groupes ouverts sont mémorisés dans ce navigateur. Le champ près du titre cherche dans tout Tuning, en présentant la rubrique actuelle en premier. Dans les deux champs de recherche, ↑ et ↓ parcourent les résultats sans quitter la saisie. Entrée ouvre le résultat sélectionné (ou le premier par défaut) et Échap efface la recherche. La recherche déplie le bon groupe sans fermer les autres. Pour Pulse, ouvre **Barre latérale → Non-lus et activité**.
+
 [English](user-guide.md) · [Référence détaillée](../README.fr.md)
 
 ## Sommaire
@@ -66,17 +70,17 @@ Ces options fonctionnent sans le sommaire. Applique les changements après modif
 
 ## Barre latérale
 
-Active **Mettre en évidence la discussion active** pour colorer la ligne sélectionnée. Sur ordinateur, les propriétaires peuvent activer **Garder la barre latérale dans toutes les applications** pour retrouver la barre de Coding ailleurs.
+Active **Discussion active** pour colorer la ligne sélectionnée. Sur ordinateur, les propriétaires peuvent activer **Garder la barre latérale dans toutes les applications** pour retrouver la barre de Coding ailleurs.
 
 ### Marquer une discussion comme non lue
 
-Active **Marquage manuel des discussions non lues** (désactivé par défaut). Dans la barre latérale, choisis **⋯ → Marquer comme non lue** sur une discussion. Un point et un titre en gras la signalent, même si tu es encore en train de la lire. Ouvre une autre discussion puis reviens pour effacer le repère, ou choisis **⋯ → Retirer le repère non lu** sans ouvrir la discussion.
+Active **Marquage manuel** (désactivé par défaut). Dans la barre latérale, choisis **⋯ → Marquer comme non lue** sur une discussion. Un point et un titre en gras la signalent, même si tu es encore en train de la lire. Ouvre une autre discussion puis reviens pour effacer le repère, ou choisis **⋯ → Retirer le repère non lu** sans ouvrir la discussion.
 
 Les 500 derniers repères restent dans ce navigateur, même avec la synchronisation privée. Ils ne modifient ni les notifications de Pi ni ta position de lecture.
 
 ### Indicateurs de non-lus de Pulse
 
-Si ta version de Pulse affiche les compteurs par projet, active **Personnaliser les indicateurs de non-lus de Pulse**. Choisis **Compteur** ou **Pastille**, la couleur du thème ou l’une des 31 couleurs, puis **Avant le nom**, **Après le nom** ou **En fin de ligne**. L’aperçu montre un exemple. Les projets et espaces changent immédiatement. Désactive l’option pour retrouver l’affichage de Pulse. Les choix restent dans ce navigateur même si la synchronisation est active. Pulse continue de gérer le décompte, les marques et le délai de lecture.
+Si ta version de Pulse affiche les compteurs par projet, active **Non-lus de Pulse**. Choisis **Compteur** ou **Pastille**, la couleur du thème ou l’une des 31 couleurs, puis **Avant le nom**, **Après le nom** ou **En fin de ligne**. L’aperçu montre un exemple. Les projets et espaces changent immédiatement. Désactive l’option pour retrouver l’affichage de Pulse. Les choix restent dans ce navigateur même si la synchronisation est active. Pulse continue de gérer le décompte, les marques et le délai de lecture.
 
 ### Groupes et favoris
 

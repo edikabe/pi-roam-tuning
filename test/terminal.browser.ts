@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { go, language, ME, plugins, shown } from "./page.ts";
+import { expandSettings, go, language, ME, plugins, shown } from "./page.ts";
 
 test(
 	"Terminal switch: native markup, delayed access, kept tab and reset without launching a shell",
@@ -12,6 +12,7 @@ test(
 		const toggle = "[data-tuning-auto-terminal]";
 		try {
 			await page.open(`${ME}/conversations`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-section="conversations"]'));
 			await b.wait(`!document.querySelector('${toggle}')`);
 			await go(page, "tweaks");

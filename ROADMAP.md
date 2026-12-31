@@ -6,13 +6,24 @@
 
 Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
 
-## v0.16.0 — Optional Pulse appearance (validated locally)
+## v0.16.0 — Optional Pulse appearance (validated locally, included in v0.17.0)
 
 - [x] Customize the shape, colour and placement of Pulse project and space badges without owning counts or changing read state.
 - [x] Verify native and grouped trees, languages, device-local reset and rollback before manual testing.
 - [x] Align manual unread dots with project and space counts throughout the tree.
 - [x] Center group, archive and Pulse totals on the same axis as session status marks.
 - [x] Confirm the appearance and immediate return to native Pulse counts with Julien.
+
+## v0.17.0 — Settings discovery (validated locally)
+
+- [x] Browse by section or goal and search across accessible settings in both languages.
+- [x] Separate the category home from the selected editor, remember the last section locally and make the way back prominent.
+- [x] Group dense settings into independent collapsible blocks with local memory, bulk expansion and search reveal.
+- [x] Keep the section title prominent with compact, neutral return controls at both ends.
+- [x] Add compact cross-section search beside the current section title.
+- [x] Navigate global and compact search results with the keyboard while keeping focus in the field.
+- [x] Show isolated switches directly, without a redundant heading and disclosure.
+- [x] Validate the settings layout and navigation with Julien.
 
 ## v0.8.0 — Private settings sync
 

@@ -4,7 +4,7 @@ import { BACKGROUND_CONTEXT as ctx, MyMarks, type WorkspaceId } from "@earendil-
 import { makeWorkspace, setRowFacts, Things } from "@earendil-works/pi-roam/v1/server";
 import { ReadAt, ROOT_MAIN, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { BROWSER_SKIP, DESKTOP, type OpenedPage, openPage, owner } from "@earendil-works/pi-roam/v1/testing";
-import { language, ME, makeProject, plugins, select, shown } from "./page.ts";
+import { expandSettings, language, ME, makeProject, plugins, select, shown } from "./page.ts";
 import { companion, makeSpace } from "./space.ts";
 
 const toggle = "[data-tuning-pulse]";
@@ -14,6 +14,7 @@ test("Without Pulse the sidebar has no Pulse controls", { skip: BROWSER_SKIP }, 
 	const page = await openPage({ plugins, as: owner, viewport: DESKTOP }, ctx);
 	try {
 		await page.open(settings);
+		await expandSettings(page.browser);
 		await page.browser.wait(shown("[data-tuning-manual-unread]"));
 		assert.equal(await page.browser.evaluate(shown(toggle)), false);
 	} finally {
@@ -58,6 +59,7 @@ if (pulse)
 				await unread(page, space);
 				await language(page, "en");
 				await page.open(settings);
+				await expandSettings(page.browser);
 				await b.wait(shown(`${toggle}[aria-checked=false]`));
 				await b.wait("document.querySelectorAll('[data-pulse-count]').length===2");
 				const badge = `[data-pulse-count="${project}"]`;
@@ -97,6 +99,7 @@ if (pulse)
 				await b.wait(`${css("fontSize")}==='0px'`);
 				await b.click("[data-tuning-reset]");
 				await b.click("[data-tuning-confirm]");
+				await expandSettings(b);
 				await b.wait(shown(`${toggle}[aria-checked=false]`));
 				await b.wait("document.querySelectorAll('[data-pulse-count]').length===2");
 				await b.click(toggle);

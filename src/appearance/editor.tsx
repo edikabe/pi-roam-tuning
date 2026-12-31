@@ -8,6 +8,7 @@ import {
 	VisibilityIcon,
 } from "@earendil-works/pi-roam/v1/web";
 import { useId } from "react";
+import { Groups } from "../finder/groups.tsx";
 import { messages } from "../messages.ts";
 import { paletteMessages } from "../palette.ts";
 import panel from "../panel.module.css";
@@ -24,73 +25,95 @@ export function AppearanceEditor() {
 	const cornerHint = useId();
 	const [look, set] = useSetting("appearance");
 	return (
-		<>
-			<ThemeGallery />
-			<section>
-				<h3>
-					{t("accent")}
-					<span className={panel.hint}>{look.accent === "auto" ? t("auto") : color(look.accent)}</span>
-				</h3>
-				<fieldset className={`${styles.choices} ${styles.accents}`} aria-label={t("accent")}>
-					{accents.map((accent) => {
-						const label = accent === "auto" ? t("auto") : color(accent);
-						return (
-							<button
-								type="button"
-								className={page.chip}
-								key={accent}
-								data-swatch={accent}
-								aria-label={label}
-								title={label}
-								aria-pressed={look.accent === accent}
-								onClick={() => set((prev) => ({ ...prev, accent }))}
-							>
-								<span>
-									{accent === "auto" ? <AutoAwesomeIcon /> : look.accent === accent ? <CheckIcon /> : null}
-								</span>
-							</button>
-						);
-					})}
-				</fieldset>
-			</section>
-			<section>
-				<h3>{t("corners")}</h3>
-				<p id={cornerHint} data-tuning-corner-hint="" className={panel.hint}>
-					{t("cornerHint")}
-				</p>
-				<fieldset
-					className={`${styles.choices} ${styles.corners}`}
-					aria-label={t("corners")}
-					aria-describedby={cornerHint}
-				>
-					{corners.map((value) => (
-						<button
-							type="button"
-							className={page.cornerChoice}
-							data-corner={value}
-							key={value}
-							aria-pressed={look.corners === value}
-							onClick={() => set((prev) => ({ ...prev, corners: value }))}
-						>
-							<span aria-hidden="true" className={styles.buttonSample}>
-								{t("sampleButton")}
-							</span>
-							{t(value)}
-						</button>
-					))}
-				</fieldset>
-			</section>
-			<RowList>
-				<SwitchRow
-					data={{ "data-tuning-motion": "" }}
-					Icon={AutoAwesomeIcon}
-					label={t("reduceMotion")}
-					description={t("motionHint")}
-					checked={look.reduceMotion}
-					onChange={(reduceMotion) => set((prev) => ({ ...prev, reduceMotion }))}
-				/>
-			</RowList>
-		</>
+		<Groups
+			items={[
+				{ id: "themes", title: t("theme"), hint: t("themeSummary"), body: <ThemeGallery /> },
+				{
+					id: "colors",
+					title: t("accent"),
+					hint: t("accentSummary"),
+					body: (
+						<section>
+							<h3>
+								{t("accent")}
+								<span className={panel.hint}>{look.accent === "auto" ? t("auto") : color(look.accent)}</span>
+							</h3>
+							<fieldset className={`${styles.choices} ${styles.accents}`} aria-label={t("accent")}>
+								{accents.map((accent) => {
+									const label = accent === "auto" ? t("auto") : color(accent);
+									return (
+										<button
+											type="button"
+											className={page.chip}
+											key={accent}
+											data-swatch={accent}
+											aria-label={label}
+											title={label}
+											aria-pressed={look.accent === accent}
+											onClick={() => set((prev) => ({ ...prev, accent }))}
+										>
+											<span>
+												{accent === "auto" ? (
+													<AutoAwesomeIcon />
+												) : look.accent === accent ? (
+													<CheckIcon />
+												) : null}
+											</span>
+										</button>
+									);
+								})}
+							</fieldset>
+						</section>
+					),
+				},
+				{
+					id: "shape",
+					title: t("shapeGroup"),
+					hint: t("shapeSummary"),
+					body: (
+						<>
+							<section>
+								<h3>{t("corners")}</h3>
+								<p id={cornerHint} data-tuning-corner-hint="" className={panel.hint}>
+									{t("cornerHint")}
+								</p>
+								<fieldset
+									className={`${styles.choices} ${styles.corners}`}
+									aria-label={t("corners")}
+									aria-describedby={cornerHint}
+								>
+									{corners.map((value) => (
+										<button
+											type="button"
+											className={page.cornerChoice}
+											data-corner={value}
+											key={value}
+											aria-pressed={look.corners === value}
+											onClick={() => set((prev) => ({ ...prev, corners: value }))}
+										>
+											<span aria-hidden="true" className={styles.buttonSample}>
+												{t("sampleButton")}
+											</span>
+											{t(value)}
+										</button>
+									))}
+								</fieldset>
+							</section>
+							<RowList>
+								<SwitchRow
+									data={{ "data-tuning-motion": "" }}
+									Icon={AutoAwesomeIcon}
+									label={t("reduceMotion")}
+									description={t("motionHint")}
+									checked={look.reduceMotion}
+									onChange={(reduceMotion) => set((prev) => ({ ...prev, reduceMotion }))}
+								/>
+							</RowList>
+						</>
+					),
+				},
+			]}
+		/>
 	);
 }
 
@@ -155,11 +178,23 @@ function TypeEditor({ area }: { area: TextArea }) {
 	);
 }
 export function TypographyEditor({ coding }: { coding: boolean }) {
+	const { t } = useMessages(messages);
 	return (
-		<>
-			{textAreas.map((area) => (coding || area === "docs" ? <TypeEditor key={area} area={area} /> : null))}
-			{coding ? <Preview /> : null}
-		</>
+		<Groups
+			items={textAreas
+				.filter((area) => coding || area === "docs")
+				.map((area) => ({
+					id: area,
+					title: t(area === "docs" ? "docsTitle" : area === "chat" ? "conversations" : "sidebar"),
+					hint: t(area === "docs" ? "docsHint" : "fontSummary"),
+					body: (
+						<>
+							<TypeEditor area={area} />
+							{area !== "docs" && <Preview only={area === "chat" ? "conversations" : "sidebar"} />}
+						</>
+					),
+				}))}
+		/>
 	);
 }
 

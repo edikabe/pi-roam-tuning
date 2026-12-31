@@ -11,7 +11,20 @@ import {
 	PHONE,
 	person,
 } from "@earendil-works/pi-roam/v1/testing";
-import { go, language, ME, makeDocument, makeProject, offer, plugins, scheme, shot, shown, signIn } from "./page.ts";
+import {
+	expandSettings,
+	go,
+	language,
+	ME,
+	makeDocument,
+	makeProject,
+	offer,
+	plugins,
+	scheme,
+	shot,
+	shown,
+	signIn,
+} from "./page.ts";
 
 const card = "[data-tuning-review]";
 const preview = "[data-tuning-try]";
@@ -198,7 +211,8 @@ test(
 		const b = page.browser;
 		try {
 			await language(page, "en");
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-skin="midnight"]'));
 			await b.click('[data-skin="midnight"]');
 			await b.click('[data-corner="square"]');
@@ -289,7 +303,8 @@ test(
 		try {
 			const folder = await makeProject(page, "Private folder");
 			await language(page, "en");
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await b.click('[data-skin="midnight"]');
 			await b.wait(marker("midnight"));
 			await go(page, "sync");
@@ -343,7 +358,8 @@ test(
 		const pad = await Browser.start();
 		try {
 			await language(page, "en");
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-status="off"]'));
 			await b.click('[data-skin="midnight"]');
 			await go(page, "sync");
@@ -351,7 +367,8 @@ test(
 			await b.click("[data-sync-confirm]");
 			await b.wait(shown('[data-tuning-status="on"]'));
 			await signIn(page, pad, page.as, { width: 820, height: 1180, phone: true });
-			await pad.open(`${page.origin}${ME}`);
+			await pad.open(`${page.origin}${ME}/appearance`);
+			await expandSettings(pad);
 			await pad.wait(shown('[data-tuning-status="on"]'));
 			await pad.wait(marker("midnight"));
 			await offer(

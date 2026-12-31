@@ -2,6 +2,10 @@
 
 Open **your name → Your preferences → Tuning**. On smaller screens, a menu replaces the tabs. Your changes don’t affect anyone else’s interface.
 
+On first use, only categories and search appear. **By section** opens the selected settings directly. This browser remembers your last section without syncing it. Use the chevron beside the title or **Back to categories** at the bottom of the panel to switch sections or browse **By goal**. With Pulse active, try “badge” or **By goal → Spot unread items**. Select a result to highlight the control without changing it. If a setting depends on another, start with the indicated prerequisite. **Back to results** keeps your search.
+
+In **Appearance**, **Typography**, **Conversations** and **Sidebar**, open individual groups or choose **Expand all**. **Collapse all** affects only the current section. This browser remembers open groups. The search field beside the title searches all of Tuning, showing the current section first. In either search field, ↑ and ↓ move through results without leaving the field. Enter opens the selected result (or the first by default) and Escape clears the search. Search opens the relevant group without closing others. For Pulse, go to **Sidebar → Unread and activity**.
+
 [Français](guide-utilisateur.md) · [Settings reference](../README.md)
 
 ## Contents
@@ -66,7 +70,7 @@ These work without the index. Apply your changes after editing.
 
 ## Sidebar
 
-**Highlight the current conversation** tints the selected row. **Keep the sidebar in all apps** keeps Coding’s sidebar visible for owners on desktop.
+**Current conversation** tints the selected row. **Keep the sidebar in all apps** keeps Coding’s sidebar visible for owners on desktop.
 
 ### Mark a conversation as unread
 
@@ -76,7 +80,7 @@ The last 500 markers stay in this browser, even with private sync enabled. Marke
 
 ### Pulse unread indicators
 
-With project counts available in Pulse, turn on **Customize Pulse unread indicators**. Choose **Count** or **Dot**, the theme color or one of 31 colors, and **Before the name**, **After the name** or **End of row**. The preview uses an example. Projects and spaces update immediately. Turn the switch off to restore Pulse’s own display. Choices stay in this browser even with sync on. Pulse still handles counting, read marks and the reading delay.
+With project counts available in Pulse, turn on **Pulse unread badges**. Choose **Count** or **Dot**, the theme color or one of 31 colors, and **Before the name**, **After the name** or **End of row**. The preview uses an example. Projects and spaces update immediately. Turn the switch off to restore Pulse’s own display. Choices stay in this browser even with sync on. Pulse still handles counting, read marks and the reading delay.
 
 ### Groups and favorites
 

@@ -18,6 +18,7 @@ import {
 import { Sample } from "./fixture/contract.ts";
 import {
 	commandMenu,
+	expandSettings,
 	go,
 	language,
 	ME,
@@ -570,6 +571,7 @@ test(
 			await b.click("[data-tuning-confirm]");
 			await b.wait(shown(PLUGIN_LINK));
 			await b.reload();
+			await expandSettings(b);
 			await b.wait(shown('[data-width-option="normal"][aria-pressed="true"]'));
 			await go(page, "dock");
 			await b.wait(shown('[data-tuning-commands][aria-checked="true"]'));

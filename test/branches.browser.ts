@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, type Browser, DESKTOP, openPage, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
 import {
+	expandSettings,
 	language,
 	ME,
 	makeDocument,
@@ -50,6 +51,7 @@ test(
 			for (const id of [project, space, studio, nested, sibling]) await makeDocument(page, id);
 			await language(page, "fr");
 			await page.open(`${ME}/sidebar`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-status="off"]'));
 			await b.click('[data-tuning-mode="grouped"]');
 			await b.click("[data-tuning-apply-layout]");
@@ -188,6 +190,7 @@ test(
 			await makeDocument(page, project);
 			await language(page, "fr");
 			await page.open(`${ME}/sidebar`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-status="off"]'));
 			await b.click('[data-tuning-mode="grouped"]');
 			await b.click('[data-tuning-layout="remember"]');

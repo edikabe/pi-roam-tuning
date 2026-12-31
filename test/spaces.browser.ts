@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, Browser, DESKTOP, openPage, owner, PHONE, person } from "@earendil-works/pi-roam/v1/testing";
 import {
+	expandSettings,
 	go,
 	language,
 	ME,
@@ -37,6 +38,7 @@ test(
 			const project = await makeProject(page, "Domotique");
 			const space = await makeSpace(page, "Espace de test");
 			await page.open(`${ME}/sidebar`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-status="off"]'));
 			await select(page, selector, project);
 			await b.click('[data-tuning-icon="🏠"]');
@@ -130,7 +132,12 @@ test("Spaces: touch menu, subspaces, native reset and sync in both directions", 
 		await b.click(action);
 		await b.wait(shown(selector));
 		await b.wait(`document.querySelector('${selector}').value==='${space}'`);
-		assert.ok((await b.box(selector)).y < (await b.box("[data-tuning-chevrons]")).y);
+		assert.equal(
+			await b.evaluate("document.querySelector('[data-settings-group]')?.dataset.settingsGroup"),
+			"folders",
+		);
+		assert.ok(await b.evaluate(shown("[data-settings-toggle=folders][aria-expanded=true]")));
+		assert.ok((await b.box(selector)).y < (await b.box("[data-settings-toggle=alignment]")).y);
 		assert.match(await b.text(`${selector} option[value="${nested}"]`), /Espace · Espace de test › Archives/);
 		assert.equal(await b.evaluate(`document.querySelector('[data-tuning-icon=""] svg').innerHTML`), native);
 		await b.click('button[data-tuning-color="iris"]');
@@ -154,6 +161,7 @@ test("Spaces: touch menu, subspaces, native reset and sync in both directions", 
 		await shot(page, "space-nested");
 		await signIn(page, mac, page.as, { ...tablet, phone: false });
 		await mac.open(`${page.origin}${ME}/sidebar`);
+		await expandSettings(mac);
 		await mac.wait(shown(saved));
 		await mac.wait(`document.querySelector('${spaceGlyph(space)}')?.textContent==='🎮'`);
 		await selectIn(mac, selector, nested);
@@ -209,6 +217,7 @@ test(
 			await b.wait(shown(glyph));
 			assert.equal(await b.text(glyph), "⭐");
 			await guest.open(`${page.origin}${ME}/sidebar`);
+			await expandSettings(guest);
 			await guest.wait(shown(`${glyph} svg`));
 			await guest.wait(shown(selector));
 			assert.equal(await guest.evaluate(`document.querySelector('${selector}').value`), shared);

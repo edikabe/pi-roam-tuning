@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { Things } from "@earendil-works/pi-roam/v1/server";
 import { BROWSER_SKIP, DESKTOP, openPage, owner } from "@earendil-works/pi-roam/v1/testing";
-import { go, language, ME, makeDocument, makeProject, plugins, shot, shown } from "./page.ts";
+import { expandSettings, go, language, ME, makeDocument, makeProject, plugins, shot, shown } from "./page.ts";
 import { companion, makeSpace } from "./space.ts";
 
 const setting = '[data-tuning-layout="foldResources"]';
@@ -46,6 +46,7 @@ test(
 			};
 			await language(page, "fr");
 			await page.open(`${ME}/sidebar`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-status="off"]'));
 			await b.click('[data-tuning-mode="grouped"]');
 			await b.wait(shown(`${setting}:checked`));

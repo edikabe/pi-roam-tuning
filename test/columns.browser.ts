@@ -25,6 +25,7 @@ import {
 } from "@earendil-works/pi-roam/v1/testing";
 import {
 	commandMenu,
+	expandSettings,
 	go,
 	language,
 	ME,
@@ -169,6 +170,7 @@ test(
 			assert.equal(await b.evaluate(shown(archived(plain))), false);
 			await b.size(DESKTOP);
 			await page.open(`${ME}/sidebar`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-mode="native"]'));
 			for (const expected of [false, true]) {
 				await b.click('[data-tuning-layout="counts"]');

@@ -8,6 +8,10 @@ Tuning customizes Pi Roam’s appearance, conversation reading, sidebar and shor
 
 Open **your name → Your preferences → Tuning**. Use the tabs or the section menu on a small screen. Your settings stay in this browser unless you start sync for your Pi account.
 
+On first use, only categories and search appear. **By section** opens the selected settings directly. This browser remembers your last section without syncing it. Use the chevron beside the title or **Back to categories** at the bottom of the panel to switch sections or browse **By goal**. With Pulse active, try “badge” or **By goal → Spot unread items**. Select a result to highlight the control without changing it. If a setting depends on another, start with the indicated prerequisite. **Back to results** keeps your search.
+
+In **Appearance**, **Typography**, **Conversations** and **Sidebar**, open individual groups or choose **Expand all**. **Collapse all** affects only the current section. This browser remembers open groups. The search field beside the title searches all of Tuning, showing the current section first. In either search field, ↑ and ↓ move through results without leaving the field. Enter opens the selected result (or the first by default) and Escape clears the search. Search opens the relevant group without closing others. For Pulse, go to **Sidebar → Unread and activity**.
+
 **Jump to** · [Appearance](#appearance) · [Typography](#typography) · [Conversations](#conversations) · [Sidebar](#sidebar) · [Shortcuts](#shortcuts) · [Tweaks](#tweaks) · [Assistant](#tuning-assistant) · [Sync](#sync-across-devices) · [Reset](#reset-and-upgrade)
 
 [![View the Tuning settings panel: Lavender theme, accent colors and corner rounding.](docs/screenshots/settings-en.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/settings-en.png)
@@ -66,11 +70,11 @@ Tuning does not save excerpts or searches. It uses Pi’s own transcript; if ano
 
 ## Sidebar
 
-With project counts available in Pulse, turn on **Customize Pulse unread indicators**. Choose **Count** or **Dot**, the theme color or one of 31 colors, and **Before the name**, **After the name** or **End of row** (default, aligned with unread session dots). The preview uses an example. Projects and spaces update immediately. Turn the switch off to restore Pulse’s own display. Choices stay in this browser even with sync on. Pulse still handles counting, read marks and the reading delay.
+With project counts available in Pulse, turn on **Pulse unread badges**. Choose **Count** or **Dot**, the theme color or one of 31 colors, and **Before the name**, **After the name** or **End of row** (default, aligned with unread session dots). The preview uses an example. Projects and spaces update immediately. Turn the switch off to restore Pulse’s own display. Choices stay in this browser even with sync on. Pulse still handles counting, read marks and the reading delay.
 
 Enable **Manual unread markers**, then choose **Mark as unread** from a conversation’s ⋯ menu. A dot and bold title mark the conversation until you reopen it or choose **Remove unread marker**. This option and the last 500 markers stay in this browser even with sync enabled. They do not change Pi notifications or your reading position.
 
-- **Highlight the current conversation**: add an accent stripe and a tinted background to its row.
+- **Current conversation**: add an accent stripe and a tinted background to its row.
 - **Keep the sidebar in all apps** (owners, desktop): jump between Home, [Tasks](https://github.com/edikabe/pi-roam-tasks), [Agent activity](https://github.com/edikabe/pi-roam-agents-activity), Plugins, standalone resources and settings with Coding’s sidebar on the left. Resize or collapse it manually and jump back to a session. Coding keeps the width and collapse state. Turning this off restores each app’s layout without hiding Coding’s own sidebar. The former Plugins switch keeps your choice and is also in **Global settings → This Pi**.
 - **Project folders**: open **… → Customize folder…** on a project or pick one in Tuning.
 - **Spaces and subspaces**: if you use the optional [Spaces](#spaces) plugin (`edikabe.spaces`), open **… → Customize space…**. In Tuning, look for **Space ·** followed by the path. **Reset this space’s style** restores the original icon without changing its subspaces.

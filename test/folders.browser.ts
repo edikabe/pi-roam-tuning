@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, openPage, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { go, ME, makeProject, openDrawer, plugins, select, shot, shown } from "./page.ts";
+import { expandSettings, go, ME, makeProject, openDrawer, plugins, select, shot, shown } from "./page.ts";
 
 const portrait = { width: 820, height: 1180, phone: true };
 const landscape = { width: 1180, height: 820, phone: true };
@@ -64,6 +64,7 @@ test(
 				assert.ok(badge.width <= icon.width && badge.height <= icon.height);
 			}
 			await page.open(`${ME}/sidebar`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-status="off"]'));
 			await b.wait(shown(label(plain)));
 			const nativeText = await b.box(label(plain));
@@ -116,6 +117,7 @@ test(
 			assert.equal(await b.evaluate(shown(glyph(emoji))), false);
 			await b.size(portrait);
 			await page.open(`${ME}/sidebar`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-status="off"]'));
 			await b.click("[data-tuning-folders]");
 			await b.click("[data-me-close]");

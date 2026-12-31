@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
 import { themes } from "../src/appearance/themes.ts";
-import { css, language, ME, plugins, scheme, select, shot, shown } from "./page.ts";
+import { css, expandSettings, language, ME, plugins, scheme, select, shot, shown } from "./page.ts";
 
 const marker = "[data-tuning-appearance]";
 const filter = "[data-tuning-collection]";
@@ -23,7 +23,8 @@ test(
 				mobile: false,
 			});
 			await language(page, "en");
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await scheme(page, "dark");
 			await b.wait(shown(`${filter}[aria-label="Theme collection"]`));
 			await select(page, filter, "themeCreative");
@@ -55,6 +56,7 @@ test(
 			assert.equal(await css(page, '[data-tuning-tab="appearance"]', "color"), "rgb(61, 228, 211)");
 			await b.size(PHONE);
 			// Pi mounts new controls for its phone dialog. Don't select on the outgoing desktop one.
+			await b.wait(shown("[data-tuning-jump]"));
 			await b.settled("[data-tuning-jump]");
 			await b.settled(filter);
 			assert.equal(await b.text(currentTheme), "Lagon");
@@ -87,7 +89,8 @@ test("Gallery: every custom palette matches its thumbnail in light and dark mode
 	const b = page.browser;
 	try {
 		await language(page, "fr");
-		await page.open(ME);
+		await page.open(`${ME}/appearance`);
+		await expandSettings(page.browser);
 		await select(page, filter, "themeAll");
 		await b.wait(shown('[data-skin="terminal"]'));
 		for (const mode of ["dark", "light"] as const) {

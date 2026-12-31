@@ -1,0 +1,65 @@
+.groups,
+.content:not([hidden]) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75rem;
+}
+.groups button.bulk,
+.groups button.toggle {
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	border: 0;
+	text-align: start;
+}
+.groups button.bulk {
+	justify-self: end;
+	padding: 0.4rem 0.65rem;
+	color: var(--tuning-accent);
+	font: var(--semantic-typography-ui-secondary);
+	border-radius: 0.5rem;
+}
+.block {
+	min-width: 0;
+	border: 1px solid var(--tuning-line);
+	border-radius: 0.85rem;
+}
+.block:has(.toggle[aria-expanded="true"]) {
+	border-color: color-mix(in srgb, var(--tuning-accent) 60%, var(--tuning-line));
+}
+.groups .block > h3 {
+	margin: 0;
+}
+.groups button.toggle {
+	display: flex;
+	width: 100%;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.8rem;
+	padding: 0.9rem 1rem;
+	border-radius: 0.8rem;
+}
+.groups button.toggle[aria-expanded="true"] {
+	background: color-mix(in srgb, var(--tuning-accent) 8%, transparent);
+	border-radius: 0.8rem 0.8rem 0 0;
+}
+.groups button.toggle:hover,
+.groups button.bulk:hover {
+	background: var(--tuning-hover);
+}
+.toggle small {
+	display: block;
+	color: var(--tuning-muted);
+	font: var(--semantic-typography-ui-secondary);
+	margin-top: 0.2rem;
+}
+.toggle span:last-child {
+	font-size: 1.35rem;
+	color: var(--tuning-accent);
+}
+.content {
+	padding: clamp(0.65rem, 2cqw, 1rem);
+	min-width: 0;
+	border-top: 1px solid var(--tuning-line);
+}

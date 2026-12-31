@@ -6,7 +6,19 @@ import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/ser
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { BROWSER_SKIP, DESKTOP, openPage, owner } from "@earendil-works/pi-roam/v1/testing";
 import { Sample } from "./fixture/contract.ts";
-import { go, language, ME, makeProject, offer, plugins, railTextX, select, shot, shown } from "./page.ts";
+import {
+	expandSettings,
+	go,
+	language,
+	ME,
+	makeProject,
+	offer,
+	plugins,
+	railTextX,
+	select,
+	shot,
+	shown,
+} from "./page.ts";
 import { companion, makeSpace } from "./space.ts";
 
 const name = (id: string) => `[data-coding-row="${id}"] [data-coding-row-name]`;
@@ -49,7 +61,8 @@ test(
 				};
 			}, ctx);
 			await language(page, "fr");
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await b.wait(shown("[data-tuning-collection]"));
 			await select(page, "[data-tuning-collection]", "themeWarm");
 			await b.click('[data-skin="cherry"]');

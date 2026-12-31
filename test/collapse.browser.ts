@@ -2,7 +2,19 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, type Browser, DESKTOP, openPage, owner } from "@earendil-works/pi-roam/v1/testing";
-import { commandMenu, go, language, ME, makeDocument, makeProject, makeSession, plugins, shot, shown } from "./page.ts";
+import {
+	commandMenu,
+	expandSettings,
+	go,
+	language,
+	ME,
+	makeDocument,
+	makeProject,
+	makeSession,
+	plugins,
+	shot,
+	shown,
+} from "./page.ts";
 import { companion, makeSpace } from "./space.ts";
 
 const id = "edikabe.tuning.collapse-all";
@@ -162,6 +174,7 @@ test(
 			await b.click(fold(project));
 			await b.wait(shown(closed(inherited)));
 			await page.open(`${ME}/sidebar`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-status="off"]'));
 			await b.click('[data-tuning-mode="grouped"]');
 			await b.click('[data-tuning-layout="remember"]');

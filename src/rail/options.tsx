@@ -12,7 +12,7 @@ import { manualUnread } from "./unread.ts";
 
 export function RailOptions() {
 	const { t } = useMessages(messages);
-	const [manual, setManual] = usePageSlot(manualUnread);
+
 	const [arrows, setArrows] = useRailToggle("showChevrons");
 	const [align, setAlign] = useRailToggle("alignSessions");
 	return (
@@ -33,6 +33,14 @@ export function RailOptions() {
 				checked={align}
 				onChange={setAlign}
 			/>
+		</RowList>
+	);
+}
+export function ManualUnreadOption() {
+	const { t } = useMessages(messages);
+	const [manual, setManual] = usePageSlot(manualUnread);
+	return (
+		<RowList>
 			<SwitchRow
 				Icon={ForumIcon}
 				data={{ "data-tuning-manual-unread": "" }}

@@ -148,12 +148,21 @@ export async function selectIn(b: Browser, selector: string, value: string) {
 	);
 }
 
+export async function expandSettings(b: Browser) {
+	await b.wait(shown("[data-tuning-section]"));
+	if (await b.evaluate(shown("[data-settings-bulk=open]"))) {
+		await b.click("[data-settings-bulk=open]");
+		await b.wait(shown("[data-settings-bulk=close]"));
+	}
+}
 export async function go(page: OpenedPage, tab: Tab) {
 	const b = page.browser;
 	await b.wait(shown(PANEL_READY));
-	if (await b.evaluate(shown("[data-tuning-jump]"))) await select(page, "[data-tuning-jump]", tab);
+	if (await b.evaluate(shown(`[data-finder-card="${tab}"]`))) await b.click(`[data-finder-card="${tab}"]`);
+	else if (await b.evaluate(shown("[data-tuning-jump]"))) await select(page, "[data-tuning-jump]", tab);
 	else await b.click(`[data-tuning-tab="${tab}"]`);
 	await b.wait(shown(`[data-tuning-section="${tab}"]`));
+	await expandSettings(b);
 }
 export { ROOT, plugins, sourceOnly, ME, PANEL_READY, shown, makeSession, language, select };
 

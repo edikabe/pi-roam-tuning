@@ -4,7 +4,21 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, DESKTOP, openPage, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
-import { css, go, language, ME, makeSession, PANEL_READY, plugins, ROOT, scheme, select, shot, shown } from "./page.ts";
+import {
+	css,
+	expandSettings,
+	go,
+	language,
+	ME,
+	makeSession,
+	PANEL_READY,
+	plugins,
+	ROOT,
+	scheme,
+	select,
+	shot,
+	shown,
+} from "./page.ts";
 
 const marker = "[data-tuning-appearance]";
 const plugin = "/-/plugin/edikabe.tuning?app=pi.chrome.plugins";
@@ -17,7 +31,8 @@ test(
 		const b = page.browser;
 		try {
 			await language(page, "fr");
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await scheme(page, "dark");
 			await b.wait(shown('[data-tuning-tab="appearance"][aria-current="page"]'));
 			assert.equal(await b.evaluate(`document.querySelectorAll('[data-tuning-tab]').length`), 8);
@@ -174,7 +189,8 @@ test(
 			assert.equal(await css(page, answer, "font-size"), await css(page, own, "font-size"));
 			assert.equal(await css(page, answer, "box-shadow"), "none");
 			assert.doesNotMatch(await css(page, "[data-message]", "font-family"), /Niphra Serif/);
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await b.click("[data-tuning-reset]");
 			await b.click("[data-tuning-confirm]");
 			await b.wait(
@@ -201,7 +217,8 @@ test(
 			// A plugin supplied in openPage's plugins array is required, not switchable.
 			await cp(ROOT, join(page.server.userRoot, "tuning"), { recursive: true });
 			await page.server.apply(ctx);
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-skin="oled"]'));
 			const base = await css(page, "html", "--semantic-color-background-canvas");
 			for (const name of ["graphite", "midnight", "nord", "oled"]) {
@@ -238,7 +255,8 @@ test(
 		const radii = `[...document.querySelectorAll('[data-corner] > span')].map(el=>getComputedStyle(el).borderTopLeftRadius)`;
 		try {
 			await language(page, "fr");
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await b.wait(shown(hint));
 			await b.wait(shown(`${group}[aria-label="Arrondi des coins"]`));
 			assert.ok(

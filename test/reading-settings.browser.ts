@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { BACKGROUND_CONTEXT as ctx } from "@earendil-works/pi-roam/v1";
 import { BROWSER_SKIP, Browser, DESKTOP, openPage, owner, PHONE } from "@earendil-works/pi-roam/v1/testing";
 import { defaultReading, type Reading } from "../src/reading/options.ts";
-import { css, go, language, ME, plugins, shot, shown, signIn } from "./page.ts";
+import { css, expandSettings, go, language, ME, plugins, shot, shown, signIn } from "./page.ts";
 
 const path = `${ME}/conversations`;
 const index = "[data-tuning-reading-index]";
@@ -18,6 +18,7 @@ const on = '[data-tuning-status="on"]';
 const off = '[data-tuning-status="off"]';
 
 async function checkSaved(b: Browser, options = defaultReading) {
+	await expandSettings(b);
 	await b.wait(shown(`${index}[aria-checked="${options.mode !== "native"}"]`));
 	await b.wait(shown(`${times(options.times)}[aria-pressed="true"]`));
 	await b.wait(shown(`${breadcrumbs}[aria-checked="${options.breadcrumbs}"]`));
@@ -118,6 +119,7 @@ test(
 		try {
 			await page.open(path);
 			await first.wait(shown(off));
+			await expandSettings(first);
 			await first.click(index);
 			await first.click(apply);
 			const local: Reading = { ...defaultReading, mode: "outline" };
@@ -152,6 +154,7 @@ test(
 			await first.click('[data-sync-action="stop"]');
 			await first.click("[data-sync-confirm]");
 			await first.wait(shown(off));
+			await expandSettings(first);
 			await second.wait(shown(off));
 			await go(page, "conversations");
 			await checkSaved(first, local);

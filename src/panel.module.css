@@ -336,6 +336,10 @@ body:has(.marker[data-tuning-width="full"])
 	container-type: inline-size;
 }
 .section {
+	border: 1px solid var(--tuning-line);
+	border-radius: 0.85rem;
+	padding: clamp(0.55rem, 2cqw, 1rem);
+	min-width: 0;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 1.15rem;
@@ -387,4 +391,27 @@ body:has(.marker[data-tuning-width="full"])
 .reset svg {
 	inline-size: 1rem;
 	block-size: 1rem;
+}
+.panel [data-tuning-found] {
+	outline: 2px solid var(--tuning-accent);
+	outline-offset: 2px;
+	background-color: var(--tuning-hover);
+}
+.section:has(> [data-settings-groups]) {
+	gap: 0.75rem;
+	padding: 0;
+	border: 0;
+}
+.single {
+	min-width: 0;
+	padding: 0.3rem 0.6rem;
+	border: 1px solid var(--tuning-line);
+	border-radius: 0.85rem;
+}
+.single > ul {
+	border-block: 0;
+}
+.section[data-tuning-section="dock"] > .single {
+	border: 0;
+	padding: 0;
 }

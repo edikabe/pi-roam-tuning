@@ -14,7 +14,7 @@ import {
 	within,
 } from "@earendil-works/pi-roam/v1/testing";
 import { decodeProfile, profile } from "../src/sync/profile.ts";
-import { go, ME, makeSession, plugins, shown, signIn } from "./page.ts";
+import { expandSettings, go, ME, makeSession, plugins, shown, signIn } from "./page.ts";
 
 const scroll = `document.querySelector('[data-transcript-scroller]')`;
 const answer = '[data-transcript-answer="final"]';
@@ -94,6 +94,7 @@ test(
 			await move(b, 0.51);
 			await b.wait(`${saved}.length===1`);
 			await page.open(`${ME}/conversations`);
+			await expandSettings(page.browser);
 			await b.wait(shown('[data-tuning-status="off"]'));
 			await b.click("[data-tuning-reset]");
 			await b.click("[data-tuning-confirm]");

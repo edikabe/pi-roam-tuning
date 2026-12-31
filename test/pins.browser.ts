@@ -6,7 +6,7 @@ import { makeThing, makeWorkspace, Things } from "@earendil-works/pi-roam/v1/ser
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { BROWSER_SKIP, DESKTOP, openPage, owner } from "@earendil-works/pi-roam/v1/testing";
 import { Sample } from "./fixture/contract.ts";
-import { go, language, ME, plugins, railTextX, scheme, select, shot, shown } from "./page.ts";
+import { expandSettings, go, language, ME, plugins, railTextX, scheme, select, shot, shown } from "./page.ts";
 
 const row = (id: string) => `[data-coding-row="${id}"]`;
 const label = (id: string) => `${row(id)} [data-coding-row-name]`;
@@ -44,7 +44,8 @@ test(
 				};
 			}, ctx);
 			await language(page, "en");
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await scheme(page, "dark");
 			await select(page, "[data-tuning-collection]", "themeCreative");
 			await b.click('[data-skin="synthwave"]');

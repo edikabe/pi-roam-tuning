@@ -16,7 +16,20 @@ import {
 	person,
 } from "@earendil-works/pi-roam/v1/testing";
 import { initial, profile } from "../src/sync/profile.ts";
-import { go, language, ME, makeProject, plugins, ROOT, setIndent, shot, shown, signIn, sourceOnly } from "./page.ts";
+import {
+	expandSettings,
+	go,
+	language,
+	ME,
+	makeProject,
+	plugins,
+	ROOT,
+	setIndent,
+	shot,
+	shown,
+	signIn,
+	sourceOnly,
+} from "./page.ts";
 
 const tablet = { width: 820, height: 1180, phone: true };
 const start = '[data-sync-action="start"]';
@@ -53,7 +66,8 @@ test(
 			await pad.wait(shown(start));
 			assert.ok(await pad.evaluate(`document.querySelector('${start}').disabled`));
 			assert.equal(await read(page), null);
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await mac.wait(shown(off));
 			await mac.click('[data-skin="midnight"]');
 			await mac.click('[data-corner="soft"]');
@@ -98,7 +112,12 @@ test(
 			await pad.open(`${page.origin}${ME}/assistant`);
 			await pad.wait(shown(on));
 			await pad.wait(shown('[data-tuning-allow="links"][aria-checked="false"]'));
-			await pad.open(`${page.origin}${ME}`);
+			await pad.open(`${page.origin}${ME}/appearance`);
+			await expandSettings(pad);
+			const padLocal = await pad.evaluate<[string, number, string[]][]>(local);
+			assert.equal(padLocal.length, 1);
+			assert.match(padLocal[0][0], /:edikabe\.tuning\.settings-groups:/);
+			assert.deepEqual(padLocal[0].slice(1), [1, ["themes", "colors", "shape"]]);
 			await pad.wait(shown(on));
 			await pad.wait(shown('[data-skin="midnight"][aria-pressed="true"]'));
 			await go(page, "appearance");
@@ -126,7 +145,7 @@ test(
 			await pad.wait(shown(off));
 			assert.equal(await read(page), null);
 			assert.deepEqual(await mac.evaluate(local), prior);
-			assert.deepEqual(await pad.evaluate(local), []);
+			assert.deepEqual(await pad.evaluate(local), padLocal);
 			assert.deepEqual(mac.errors, []);
 			assert.deepEqual(pad.errors, []);
 			assert.deepEqual(page.server.errors, []);
@@ -146,7 +165,8 @@ test(
 		const pad = await Browser.start();
 		try {
 			await language(page, "en");
-			await page.open(ME);
+			await page.open(`${ME}/appearance`);
+			await expandSettings(page.browser);
 			await b.wait(shown(off));
 			await b.click('[data-skin="midnight"]');
 			await go(page, "assistant");
@@ -309,9 +329,11 @@ test(
 				ctx,
 			);
 			await page.open(`${ME}/sidebar`);
+			await expandSettings(page.browser);
 			await b.wait(shown(on));
 			await signIn(page, second, page.as, tablet);
 			await second.open(`${page.origin}${ME}/sidebar`);
+			await expandSettings(second);
 			await second.wait(shown(on));
 			const arrows = "[data-tuning-chevrons]";
 			const align = "[data-tuning-align]";

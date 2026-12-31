@@ -1,9 +1,14 @@
 # Tuning
 
-## Unreleased
+## [0.17.0]
 
-- **Sidebar → Customize Pulse unread indicators**: choose a count or dot, its color and placement on projects and spaces. Optional and local to this browser. Pulse keeps handling unread state.
-- **Barre latérale → Personnaliser les indicateurs de non-lus de Pulse** : choisis un compteur ou une pastille, sa couleur et sa position sur les projets et espaces. Option locale au navigateur, désactivée par défaut. Pulse conserve la gestion des non-lus.
+- **Find settings** by section or goal. Search from the home screen or any section, use ↑/↓ and Enter to jump to a setting without changing it, or Escape to clear the search. Return to results with your query intact.
+- **Browse compact sections** with collapsible groups and direct access to standalone switches. The last section and open groups stay in this browser, outside the sync profile.
+- **Retrouve les réglages** par rubrique ou par besoin. Depuis l’accueil ou une rubrique, utilise ↑/↓ et Entrée pour atteindre un réglage sans le modifier, ou Échap pour effacer la recherche. Le retour aux résultats conserve ta saisie.
+- **Parcours des rubriques plus compactes** avec des groupes repliables et des interrupteurs isolés directement accessibles. La dernière rubrique et les groupes ouverts restent dans ce navigateur, hors du profil synchronisé.
+
+- **Sidebar → Unread and activity → Pulse unread badges**: choose a count or dot, its color and placement on projects and spaces. Optional and local to this browser. Pulse keeps handling unread state.
+- **Barre latérale → Non-lus et activité → Non-lus de Pulse** : choisis un compteur ou une pastille, sa couleur et sa position sur les projets et espaces. Option locale au navigateur, désactivée par défaut. Pulse conserve la gestion des non-lus.
 
 ## [0.14.0]
 
