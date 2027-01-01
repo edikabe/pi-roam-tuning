@@ -1,6 +1,6 @@
 import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { join } from "node:path";
 import { after, before } from "node:test";
 import { BACKGROUND_CONTEXT as ctx, SIGN_IN_STORAGE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
@@ -20,14 +20,13 @@ import {
 	type Viewport,
 } from "@earendil-works/pi-roam/v1/testing";
 import type { Tab } from "../src/navigation.ts";
+import { sourceOnly } from "./source-only.ts";
 
 // Test the folder source like production: contracts belong to the host, not the plugin's dev dependencies.
 let ROOT: string;
 const plugins = [TEST_MODEL_PROVIDER];
 // Tuning has no npm runtime dependencies. Stage only the plugin; a development manifest change
 // would require a full npm install and global Apply instead of a targeted Check again.
-const sourceOnly = (path: string) =>
-	![".git", "node_modules", "test", "package.json", "package-lock.json"].includes(basename(path));
 before(async () => {
 	ROOT = await mkdtemp(join(tmpdir(), "tuning-page-"));
 	await cp(join(import.meta.dirname, ".."), ROOT, {
