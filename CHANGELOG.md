@@ -4,6 +4,12 @@
 
 - **Sidebar**: **Pin sidebar actions** and **Pin the shortcut dock** are on by default in this browser. Turn either off to let that row scroll with the list. On desktop, the dock includes its settings button. Pulse scrolls with the conversations. If the window is too short, the sidebar returns to normal scrolling.
 - **Barre latérale** : **Épingler les commandes** et **Épingler le dock de raccourcis** sont activés par défaut dans ce navigateur. Désactive l’une ou l’autre option pour faire défiler la rangée correspondante avec la liste. Sur ordinateur, le bouton de réglages reste avec le dock. Pulse défile avec les discussions. Si la fenêtre est trop basse, le défilement normal reprend.
+- **Desktop**: dock apps also appear in the title bar by default. The command menu stays vertically centered while filtering.
+- **Links**: enable the enhanced context menu in Coding to open or copy web links and discover actions from compatible plugins. The setting is off by default and local to this browser.
+- **Icons**: find 💓 in the picker or ask the Assistant for a project or space icon. Review the suggestion before applying it without renaming anything.
+- **Ordinateur** : les apps du dock apparaissent aussi dans le bandeau par défaut. Le menu de commandes reste centré verticalement pendant le filtrage.
+- **Liens** : active le menu contextuel enrichi dans Coding pour ouvrir ou copier des liens web et accéder aux actions des plugins compatibles. Ce réglage est désactivé par défaut et propre à ce navigateur.
+- **Icônes** : retrouve 💓 dans la palette ou demande à l’Assistant de proposer une icône de projet ou d’espace. Vérifie la carte avant de l’appliquer, sans changer le nom.
 
 ## [0.20.0]
 

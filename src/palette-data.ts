@@ -61,6 +61,7 @@ export const groups = {
 		["🧭", "Compass", "Boussole"],
 		["🌱", "Seedling", "Pousse"],
 		["❤️", "Heart", "Cœur"],
+		["💓", "Beating heart", "Cœur qui bat"],
 	],
 	tinted: [
 		["line-code", "Code", "Code"],

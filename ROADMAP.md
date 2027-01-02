@@ -6,10 +6,14 @@
 
 Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
 
-## v0.21.0 — Sidebar controls (validated locally)
+## v0.21.0 — Sidebar, commands and links (validated locally)
 
 - [x] Pin actions and the desktop shortcut dock independently by default, keeping Pulse in the scrolling list.
 - [x] Validate the transparent header and subtle scroll shadow with Julien.
+- [x] Mirror desktop dock apps in the title bar and keep the command menu vertically centered.
+- [x] Add an optional Coding link menu with browser, copy and compatible plugin actions.
+- [x] Add 💓 and guide project and space icon requests to a review card.
+- [x] Validate the combined changes with Julien on the integration branch.
 
 ## v0.20.0 — Sidebar activity and locks (released)
 

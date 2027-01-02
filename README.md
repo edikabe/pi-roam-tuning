@@ -87,7 +87,7 @@ Enable **Manual unread markers**, then choose **Mark as unread** from a conversa
 - **Project folders**: open **… → Customize folder…** on a project or pick one in Tuning.
 - **Spaces and subspaces**: if you use the optional [Spaces](#spaces) plugin (`edikabe.spaces`), open **… → Customize space…**. In Tuning, look for **Space ·** followed by the path. **Reset this space’s style** restores the original icon without changing its subspaces.
 
-Both use the same palette: 31 colors, 32 tintable icons and 240 emoji. Browse 11 categories or search by English or French name, with or without accents. Arrow keys move through the grid; Enter or Space selects an item. Keep the original icon with just a tint, or turn off styling without losing your choices. Your choices never rename a folder or space or change what other people see.
+Both use the same palette: 31 colors, 32 tintable icons and 241 emoji. Browse 11 categories or search by English or French name, with or without accents. Arrow keys move through the grid; Enter or Space selects an item. Keep the original icon with just a tint, or turn off styling without losing your choices. Your choices never rename a folder or space or change what other people see.
 
 ### Spaces
 
@@ -133,7 +133,8 @@ On touchscreens without hover, grouped mode keeps folder icons beside their chev
 
 ## Shortcuts
 
-- **Command menu** (owners): press **⌘K** or **Ctrl+K**. Search by plugin name, original title or ID (for example `edikabe.tasks`), or type **My plugins** to browse the list. This works independently of the dock. Turn off **Show my plugins in the command menu** to remove these commands.
+- **Command menu** (owners): press **⌘K** or **Ctrl+K**. Search by plugin name, original title or ID (for example `edikabe.tasks`), or type **My plugins** to browse the list. This works independently of the dock. Turn off **Show my plugins in the command menu** to remove these commands. On desktop, the command menu stays vertically centered as you filter results. On phones, it still opens in a drawer.
+- **Show dock apps in the title bar** (on by default in this browser): when the desktop dock is on, its apps also appear in the title bar or **⋯**. Agent activity and Routines keep their own session buttons. Resources stay in the sidebar.
 - **Shortcut dock** (desktop): use the gear above the folders to select a source (Global or a project) and add an app or a resource with a view. Reorder or remove up to eight shortcuts. A missing resource disappears from the dock but stays removable in Tuning. An empty list stays empty. Turning the dock off keeps the list.
 
 The dock starts on for owners only, with [Tasks](https://github.com/edikabe/pi-roam-tasks), [Agent activity](https://github.com/edikabe/pi-roam-agents-activity) and Plugins when available. In a session, Tasks and Agent activity open in their registered side panes; elsewhere they open as full apps. Plugins is owner-only. The dock, width and extra sidebar are inactive below 48rem.
@@ -142,9 +143,12 @@ The command menu follows active plugins in **Yours**, including installed plugin
 
 ## Tweaks
 
+- **Links** (this browser only): turn on **Enhanced link menu** for web links in Coding. Open normally, use the default browser or copy the link address. Compatible plugins can add actions without replacing the pane layout.
 - **Terminal** (this browser only): optionally start a terminal when the pane opens empty. Closing the last terminal leaves the pane empty until reopened. A separate switch replaces the side list with horizontal tabs on wide screens. With one terminal, look for **+ New terminal** at the top left above the terminal if you have permission to create terminals. With multiple terminals, **+** stays to the left of the tabs. Turn off **Hide the tab for a single terminal** to always show its name.
 
 ## Tuning Assistant
+
+Ask **“Find an icon for the Vite project.”** Tuning can suggest a catalog icon for a project or space without changing its name or the conversation title. Review the card before applying it.
 
 Try asking in a conversation: **“Suggest the Lagoon theme, a wider conversation and a violet network icon for my Homelab folder.”** The agent can look up themes, colors and icons for folders and spaces, then post a suggestion. It cannot apply it.
 
@@ -174,7 +178,7 @@ Wait for a save to finish before editing on another device. Pi saves the whole p
 
 ## Reset and upgrade
 
-In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder and space styles, shortcuts, command menu, conversation width, reading settings, bookmarks, reading positions, sidebar preferences, terminal tweaks and local Assistant permissions. Both require confirmation. With sync on, resets affect the whole profile without turning sync off. Terminal tweaks and Assistant permissions are reset only in this browser. Upgrading from 0.5.0, 0.6.0, 0.7.0, 0.8.0, 0.9.0, 0.10.0, 0.11.0 or 0.12.0 keeps your previous browser settings.
+In Appearance or Typography, **Restore appearance defaults** resets themes, typography, corners, motion and both highlights only. **Reset all Tuning settings** also resets your folder and space styles, shortcuts, command menu, conversation width, reading settings, bookmarks, reading positions, sidebar preferences, terminal and link tweaks and local Assistant permissions. Both require confirmation. With sync on, resets affect the whole profile without turning sync off. Terminal and link tweaks and Assistant permissions are reset only in this browser. Upgrading from 0.5.0, 0.6.0, 0.7.0, 0.8.0, 0.9.0, 0.10.0, 0.11.0 or 0.12.0 keeps your previous browser settings.
 
 **Upgrading from 0.4.0:** to avoid an error when the old version shuts down, close Pi Roam pages before applying, then reopen them. If a page was open, refresh it after the update. Version 0.5.0 fixes this for future hot reloads.
 

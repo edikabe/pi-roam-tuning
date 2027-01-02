@@ -39,3 +39,9 @@
 		}
 	}
 }
+
+/* The phone drawer shares the menu marker. Keep its positioning and the desktop popup's scale animation. */
+[data-command-menu]:not(:has(> [data-command-handle])) {
+	inset-block-start: 50%;
+	translate: 0 -50%;
+}

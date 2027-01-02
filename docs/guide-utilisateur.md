@@ -16,7 +16,7 @@ Dans **Apparence**, **Typographie**, **Discussions** et **Barre latérale**, ouv
 4. [Barre latérale](#barre-latérale)
 5. [Dossiers et espaces](#dossiers-et-espaces)
 6. [Raccourcis](#raccourcis)
-7. [Terminal](#terminal)
+7. [Terminal et liens](#terminal-et-liens)
 8. [Assistant](#assistant)
 9. [Synchro](#synchro)
 10. [Revenir en arrière](#revenir-en-arrière)
@@ -111,7 +111,9 @@ Pour une branche : clic droit ou **⋯ → Réduire tout / Développer tout**. P
 
 ## Dossiers et espaces
 
-Dans **Barre latérale → Couleurs et icônes des dossiers** ou **⋯ → Personnaliser le dossier…**, choisis parmi 31 couleurs, 32 icônes teintables et 240 emoji. La recherche accepte le français et l’anglais, avec ou sans accents.
+Dans **Barre latérale → Couleurs et icônes des dossiers** ou **⋯ → Personnaliser le dossier…**, choisis parmi 31 couleurs, 32 icônes teintables et 241 emoji. La recherche accepte le français et l’anglais, avec ou sans accents.
+
+Cherche « cœur » pour trouver 💓. Tu peux aussi demander une icône à l’Assistant : vérifie sa proposition sur la carte avant de l’appliquer. Le nom reste inchangé.
 
 [![Palette du projet Studio : Violet et la fusée sont sélectionnés, avec le champ de recherche et les catégories.](screenshots/folder-fr.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/folder-fr.png)
 
@@ -127,9 +129,24 @@ Depuis une discussion, [Tasks](https://github.com/edikabe/pi-roam-tasks/blob/mai
 
 [![Dock : le document Roadmap du projet Studio précède Plugins. Le menu de commandes est activé séparément.](screenshots/dock-fr.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/dock-fr.png)
 
+**Afficher les apps du dock dans le bandeau** (activé par défaut dans ce navigateur) : quand le dock est actif sur ordinateur, ses applications apparaissent aussi dans le bandeau ou dans **⋯**. Agents et Routines gardent leurs propres boutons en discussion. Les ressources restent dans la barre latérale.
+
+Sur ordinateur, le menu de commandes reste centré verticalement quand tu filtres les résultats. Sur téléphone, il reste dans le tiroir.
+
 **Afficher mes plugins dans le menu de commandes** (propriétaires) fonctionne sans le dock. Ouvre **⌘K** ou **Ctrl+K** et recherche **Mes plugins**, un nom ou un identifiant.
 
-## Terminal
+## Terminal et liens
+
+### Liens
+
+Dans **Tweaks → Liens**, active **Menu contextuel enrichi** (désactivé par défaut). Fais un clic droit sur un lien HTTP ou HTTPS externe dans une discussion de Coding. **Ouvrir normalement** active le lien d’origine sans intervention des plugins compatibles. **Ouvrir dans le navigateur par défaut** demande une ouverture externe (dans un navigateur, cela peut ouvrir un nouvel onglet). **Copier l’adresse du lien** copie l’URL complète, paramètres et ancre compris. En cas d’échec, vérifie les permissions du presse-papiers. Les téléchargements, les éditeurs et les liens internes de Pi gardent leur propre menu.
+
+- **Afficher les actions des plugins** ajoute les choix disponibles : **Ouvrir dans Vite** pour un aperçu local accessible, ou les placements de Prism avec les îlots activés sur ordinateur. Si la cible disparaît, rouvre le menu. Les anciennes versions peuvent encore intercepter le clic normal ou ne pas proposer ces actions.
+- **Privilégier les plugins compatibles** règle séparément le clic simple. Désactive cette option pour laisser Pi ou Prism gérer le lien comme d’habitude sans ouvrir un plugin comme Vite. Les clics avec une touche conservent leurs raccourcis.
+
+Ces réglages restent dans ce navigateur. Désactive le menu pour retrouver le menu contextuel précédent. [Contrat facultatif des plugins](link-actions.fr.md).
+
+### Terminal
 
 Dans **Tweaks**, ces options restent propres à ce navigateur :
 
@@ -164,6 +181,6 @@ Le profil privé conserve les réglages, les favoris, les raccourcis et les réf
 
 - **Rétablir l’apparence par défaut** : réinitialise uniquement le thème, l’accent, les coins, les animations, la typographie et les deux mises en évidence.
 - **Arrêter la synchronisation partout → Supprimer le profil synchronisé** : restaure les anciens réglages locaux disponibles. Les changements propres au profil synchronisé sont perdus.
-- **Réinitialiser tout Tuning** : rétablit les valeurs par défaut et efface notamment favoris, marque-pages et positions. Le profil synchronisé est réinitialisé partout sans couper la synchro. Le terminal et les autorisations de l’Assistant ne sont réinitialisés que dans ce navigateur.
+- **Réinitialiser tout Tuning** : rétablit les valeurs par défaut et efface notamment favoris, marque-pages et positions. Le profil synchronisé est réinitialisé partout sans couper la synchro. Les réglages du terminal et des liens et les autorisations de l’Assistant ne sont réinitialisés que dans ce navigateur.
 
 [Retour au sommaire](#sommaire) · [Compatibilité et confidentialité](../README.fr.md#compatibilité-et-confidentialité) · [Autres plugins Pi Roam](https://edikabe.github.io/pi-roam-plugins/)

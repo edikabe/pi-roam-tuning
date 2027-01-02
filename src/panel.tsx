@@ -26,6 +26,7 @@ import { openFolds } from "./finder/folds.ts";
 import { Groups } from "./finder/groups.tsx";
 import { lastSection, remembered } from "./finder/location.ts";
 import { FolderEditor } from "./folders.tsx";
+import { LinkSettings } from "./links/settings-view.tsx";
 import { messages } from "./messages.ts";
 import { navigation } from "./navigation.ts";
 import { OrganizationEditor } from "./organization/editor.tsx";
@@ -264,7 +265,12 @@ function Preferences({
 								</RowList>
 							</div>
 						)}
-						{active === "tweaks" ? <TerminalSetting /> : null}
+						{active === "tweaks" ? (
+							<>
+								<TerminalSetting />
+								<LinkSettings />
+							</>
+						) : null}
 						{active === "dock" ? (
 							<>
 								{root ? <PlacesEditor root={root} dock /> : null}

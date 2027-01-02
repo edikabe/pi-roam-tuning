@@ -28,7 +28,7 @@ import { messages } from "./messages.ts";
 import panel from "./panel.module.css";
 import type { Place } from "./places.ts";
 import { section } from "./plugin.ts";
-import { dockPlacement, pinActions, pinDock } from "./rail/pin.ts";
+import { bannerApps, dockPlacement, pinActions, pinDock } from "./rail/pin.ts";
 import { limit, type Pin, useRailToggle } from "./settings.ts";
 import { useSetting } from "./sync/connection.ts";
 
@@ -107,6 +107,7 @@ function Dock() {
 export function DockEditor({ sources }: { sources: Place[] }) {
 	const { t } = useMessages(messages);
 	const [on, set] = useRailToggle("showDock");
+	const [banner, setBanner] = usePageSlot(bannerApps);
 	return (
 		<section>
 			<RowList>
@@ -117,6 +118,13 @@ export function DockEditor({ sources }: { sources: Place[] }) {
 					description={t("dockHint")}
 					checked={on}
 					onChange={set}
+				/>
+				<SwitchRow
+					data={{ "data-tuning-banner-apps": "" }}
+					label={t("bannerApps")}
+					description={t("bannerHint")}
+					checked={banner}
+					onChange={setBanner}
 				/>
 			</RowList>
 			{on ? <Shortcuts sources={sources} /> : null}

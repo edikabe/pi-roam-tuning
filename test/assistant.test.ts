@@ -11,7 +11,7 @@ import { type Access, pinKey, plan, type Settings, selectChanges } from "../src/
 import { controlName, initialPolicy, policy } from "../src/assistant/policy.ts";
 import { type Proposal, problem, validProposal } from "../src/assistant/proposal.ts";
 import { replay } from "../src/assistant/replay.ts";
-import { tool, verbs } from "../src/assistant/tools.ts";
+import { guidance, tool, verbs } from "../src/assistant/tools.ts";
 import { type Handles, write } from "../src/assistant/transaction.ts";
 import { colors, lineIcons, symbols } from "../src/palette.ts";
 import type { FolderStyle } from "../src/preferences.ts";
@@ -89,6 +89,9 @@ test("Agent catalog IDs match the web palette, with accent insensitive search, e
 		iconResults("tinted").map((i) => i.id),
 		[...lineIcons.keys()],
 	);
+	for (const query of ["💓", "Cœur qui bat", "beating heart"]) {
+		assert.deepEqual(iconResults("all", query), [{ id: "💓", en: "Beating heart", fr: "Cœur qui bat" }]);
+	}
 	assert.deepEqual(colorResults("  EMERAUDE "), [{ id: "emerald", en: "Emerald", fr: "Émeraude" }]);
 	assert.deepEqual(iconResults("tinted", "RESEAU"), [
 		{ id: "line-neurology", en: "Neural network", fr: "Réseau neuronal" },
@@ -444,4 +447,18 @@ test("The two desktop layout options follow the layout permission, selection and
 	assert.deepEqual(accept({ reset: "all" }, {}, state), { ...base, folders: [] });
 	assert.equal(validProposal({ showChevrons: 1 }), false);
 	assert.equal(validProposal({ alignSessions: "yes" }), false);
+});
+
+test("icon discovery names the targets before truncation and routes through a review card", () => {
+	assert.match(guidance.description.slice(0, 60), /project and space icons/);
+	assert.match(guidance.instructions, /Never rename or recreate/);
+	assert.match(guidance.instructions, /not the conversation/);
+	assert.ok(guidance.instructions.includes(tool("list_icons")));
+	assert.ok(guidance.instructions.includes(`${tool("propose")}({folders:[{workspace,symbol}]})`));
+	assert.match(guidance.instructions, /review the card/);
+	for (const query of ["éclair", "lightning", "⚡"]) {
+		const symbol = iconResults(undefined, query).find((entry) => entry.id === "⚡")?.id;
+		assert.equal(symbol, "⚡");
+		assert.ok(validProposal({ folders: [{ workspace: home, symbol }] }));
+	}
 });

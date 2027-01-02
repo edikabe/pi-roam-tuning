@@ -2,7 +2,7 @@ import { arr, defineFacet, obj, oneOf, opt, str } from "@earendil-works/pi-roam/
 import { answered, defineTool, switchedTools, switchesTools } from "@earendil-works/pi-roam/v1/worker/harness";
 import { colorResults, iconResults, themeResults } from "./assistant/catalog.ts";
 import { problem, proposal } from "./assistant/proposal.ts";
-import { kind, tool, verbs } from "./assistant/tools.ts";
+import { guidance, kind, tool, verbs } from "./assistant/tools.ts";
 import { categories } from "./palette-data.ts";
 
 const query = opt(str({ max: 80 }));
@@ -27,7 +27,7 @@ const colorsTool = defineTool({
 const iconsTool = defineTool({
 	name: tool("list_icons"),
 	description:
-		"Find folder and space icon IDs by English/French keywords, emoji or group. Use tinted for line icons, an empty symbol to clear. Emoji keep their colors.",
+		"Find project, folder and space icon IDs by English/French keywords, emoji or group. Use tinted for line icons, an empty symbol to clear. Emoji keep their colors.",
 	parameters: obj({ query, group: opt(oneOf(...categories)) }),
 	structuredOutputSchema: obj({ icons: entries }),
 	replay: "safe",
@@ -47,9 +47,7 @@ const proposeTool = defineTool({
 export default defineFacet((_host, self) => {
 	switchedTools(self, kind, [themesTool, colorsTool, iconsTool, proposeTool]);
 	switchesTools(self, kind, {
-		description: "Tuning: suggest personal themes, typography, sidebar, folder and space icons, and shortcuts.",
-		instructions:
-			"Suggestions are visible to everyone in the conversation. Use only permitted project, space and resource IDs. Ask the person to review the card; never claim it was applied. No tool can read or write personal settings. Use a single proposal where possible. If status is not proposed, correct the input.",
+		...guidance,
 		names: verbs,
 		seed: "Tuning",
 	});

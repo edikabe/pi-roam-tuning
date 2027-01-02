@@ -76,7 +76,7 @@ test("The extended palette keeps all old folder styles and only accepts known ID
 });
 test("Each swatch, line icon and emoji has a unique ID and two labels", () => {
 	assert.equal(colors.length, 32);
-	assert.equal(symbols.length, 273);
+	assert.equal(symbols.length, 274);
 	assert.equal(lineIcons.size, 32);
 	const keys = [...colors.slice(1), ...symbols.slice(1)];
 	assert.equal(new Set(keys).size, keys.length);
@@ -88,6 +88,8 @@ test("Each swatch, line icon and emoji has a unique ID and two labels", () => {
 });
 test("Icon filters match both languages, emoji and accents within their category", () => {
 	assert.equal(categories.length, 11);
+	assert.deepEqual(matchingSymbols("essentials", "qui bat"), ["💓"]);
+	assert.deepEqual(matchingSymbols("animals", "💓"), []);
 	assert.deepEqual(matchingSymbols("all", ""), symbols.slice(1));
 	assert.deepEqual(matchingSymbols("animals", "RenArd"), ["🦊"]);
 	assert.deepEqual(matchingSymbols("animals", "fox"), ["🦊"]);

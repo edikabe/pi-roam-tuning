@@ -87,7 +87,7 @@ Active **Marquage manuel**, puis choisis **Marquer comme non lue** dans le menu 
 - **Dossiers de projets** : ouvre **… → Personnaliser le dossier…** sur un projet ou sélectionne-le dans Tuning.
 - **Espaces et sous-espaces** : si tu utilises le plugin facultatif [Spaces](#spaces) (`edikabe.spaces`), ouvre **… → Personnaliser l’espace…**. Dans Tuning, repère la mention **Espace ·** suivie du chemin. **Réinitialiser le style de cet espace** rétablit l’icône d’origine sans modifier les sous-espaces.
 
-La palette est la même pour les deux : 31 couleurs, 32 icônes teintables et 240 emoji. Parcours les 11 catégories ou cherche par nom en français ou en anglais, avec ou sans accents. Les flèches permettent de parcourir la grille ; Entrée ou Espace valide le choix. Tu peux teinter l’icône d’origine ou désactiver la personnalisation sans perdre tes choix. Ni les noms ni l’affichage des autres utilisateurs ne changent.
+La palette est la même pour les deux : 31 couleurs, 32 icônes teintables et 241 emoji. Parcours les 11 catégories ou cherche par nom en français ou en anglais, avec ou sans accents. Les flèches permettent de parcourir la grille ; Entrée ou Espace valide le choix. Tu peux teinter l’icône d’origine ou désactiver la personnalisation sans perdre tes choix. Ni les noms ni l’affichage des autres utilisateurs ne changent.
 
 ### Spaces
 
@@ -133,7 +133,8 @@ Sur écran tactile sans survol, le mode regroupé conserve les icônes des dossi
 
 ## Raccourcis
 
-- **Menu de commandes** (propriétaires) : appuie sur **⌘K** ou **Ctrl+K**. Recherche un plugin par nom, titre d’origine ou identifiant (par exemple `edikabe.tasks`), ou saisis **Mes plugins** pour parcourir la liste. Le dock n’est pas nécessaire. Désactive **Afficher mes plugins dans le menu de commandes** pour retirer ces commandes.
+- **Menu de commandes** (propriétaires) : appuie sur **⌘K** ou **Ctrl+K**. Recherche un plugin par nom, titre d’origine ou identifiant (par exemple `edikabe.tasks`), ou saisis **Mes plugins** pour parcourir la liste. Le dock n’est pas nécessaire. Désactive **Afficher mes plugins dans le menu de commandes** pour retirer ces commandes. Sur ordinateur, le menu de commandes reste centré verticalement quand tu filtres les résultats. Sur téléphone, il reste dans le tiroir.
+- **Afficher les apps du dock dans le bandeau** (activé par défaut dans ce navigateur) : quand le dock est actif sur ordinateur, ses applications apparaissent aussi dans le bandeau ou dans **⋯**. Agents et Routines gardent leurs propres boutons en discussion. Les ressources restent dans la barre latérale.
 - **Dock de raccourcis** (ordinateur) : clique sur l’engrenage au-dessus des dossiers, sélectionne une source (Global ou un projet) et ajoute une application ou une ressource disposant d’une vue. Tu peux réordonner ou retirer jusqu’à huit raccourcis. Une ressource indisponible disparaît du dock mais reste retirable dans Tuning. Une liste vidée reste vide. Désactiver le dock conserve la liste.
 
 Par défaut, le dock est activé uniquement pour les propriétaires, avec [Tasks](https://github.com/edikabe/pi-roam-tasks/blob/main/README.fr.md), [Activité des agents](https://github.com/edikabe/pi-roam-agents-activity/blob/main/README.fr.md) et Plugins si disponibles. Dans une discussion, Tasks et l’activité des agents s’ouvrent dans leurs panneaux latéraux s’ils sont disponibles ; ailleurs, les applications s’ouvrent en pleine page. Plugins est réservé aux propriétaires. Le dock, le réglage de largeur et la barre ajoutée sont inactifs sous 48 rem.
@@ -142,9 +143,12 @@ Le menu suit les plugins personnels actifs, y compris les plugins installés, ma
 
 ## Tweaks
 
+- **Liens** (ce navigateur uniquement) : active **Menu contextuel enrichi** pour les liens web de Coding. Ouvre le lien normalement, utilise le navigateur par défaut ou copie son adresse. Les plugins compatibles peuvent ajouter des actions sans remplacer la disposition des panneaux.
 - **Terminal** (ce navigateur uniquement) : active séparément la création automatique à l’ouverture du panneau vide et les onglets horizontaux sur grand écran. Fermer le dernier terminal laisse le panneau vide jusqu’à sa réouverture. Avec les onglets, l’onglet du terminal unique est masqué par défaut : le bouton **+ Nouveau terminal** se trouve alors en haut à gauche, au-dessus du terminal, si tu as les droits de création. Avec plusieurs terminaux, le **+** reste à gauche des onglets. Désactive **Masquer l’onglet du terminal unique** pour toujours afficher son nom.
 
 ## Tuning Assistant
+
+Demande **« Trouve une icône pour le projet Vite. »** Tuning peut proposer une icône du catalogue pour un projet ou un espace sans modifier son nom ni le titre de la discussion. Vérifie la carte avant d’appliquer la proposition.
 
 Essaie dans une discussion : **« Propose-moi le thème Lagon, une discussion plus large et une icône réseau violette pour mon dossier Homelab. »** L’agent peut chercher des thèmes, des couleurs et des icônes pour les dossiers et les espaces, puis afficher une proposition. Il ne peut pas l’appliquer.
 
@@ -174,7 +178,7 @@ Attends la fin d’un enregistrement avant de modifier les réglages sur un autr
 
 ## Réinitialisation et mise à jour
 
-Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi le style des dossiers et des espaces, les raccourcis, le menu de commandes, la largeur des discussions, les réglages de lecture, les marque-pages, les positions de lecture, les réglages de la barre latérale, les réglages du terminal et les autorisations locales de l’Assistant. Les deux actions demandent confirmation. Si la synchronisation est active, la réinitialisation concerne tout le profil sans désactiver la synchronisation. Les réglages du terminal et les autorisations de l’Assistant sont réinitialisés uniquement dans ce navigateur. La mise à jour depuis la 0.5.0, la 0.6.0, la 0.7.0, la 0.8.0, la 0.9.0, la 0.10.0, la 0.11.0 ou la 0.12.0 conserve les réglages du navigateur.
+Dans Apparence ou Typographie, **Rétablir l’apparence par défaut** réinitialise uniquement le thème, l’accent, la typographie, l’arrondi des coins, les animations et les deux mises en évidence. **Réinitialiser tout Tuning** réinitialise aussi le style des dossiers et des espaces, les raccourcis, le menu de commandes, la largeur des discussions, les réglages de lecture, les marque-pages, les positions de lecture, les réglages de la barre latérale, les réglages du terminal et des liens et les autorisations locales de l’Assistant. Les deux actions demandent confirmation. Si la synchronisation est active, la réinitialisation concerne tout le profil sans désactiver la synchronisation. Les réglages du terminal et des liens et les autorisations de l’Assistant sont réinitialisés uniquement dans ce navigateur. La mise à jour depuis la 0.5.0, la 0.6.0, la 0.7.0, la 0.8.0, la 0.9.0, la 0.10.0, la 0.11.0 ou la 0.12.0 conserve les réglages du navigateur.
 
 **Mise à jour depuis la 0.4.0 :** pour éviter une erreur de l’ancienne version à sa fermeture, ferme les pages Pi Roam avant l’application de la mise à jour, puis rouvre-les. Si la page était ouverte, recharge-la après la mise à jour. La 0.5.0 corrige ce problème pour les prochains rechargements à chaud.
 

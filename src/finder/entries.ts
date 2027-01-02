@@ -84,8 +84,21 @@ export function useEntries(caps: Capabilities, available: Tab[]) {
 			"[data-tuning-mode=grouped]",
 		);
 	}
-	if (caps.rootVisible) links("toolsGoal", t("dock"), "[data-tuning-show-dock]");
+	if (caps.rootVisible) {
+		links("toolsGoal", t("dock"), "[data-tuning-show-dock]");
+		links("toolsGoal", t("bannerApps"), "[data-tuning-banner-apps]");
+	}
 	if (caps.owner) links("toolsGoal", t("commandMenu"), "[data-tuning-commands]", t("showCommands"));
+	terminal("toolsGoal", t("linkMenu"), "[data-tuning-link-menu]", t("linkTerms"));
+	terminal("toolsGoal", t("preferHandlers"), "[data-tuning-prefer-handlers]", t("preferHint"));
+	terminal(
+		"toolsGoal",
+		t("showActions"),
+		"[data-tuning-show-actions]",
+		t("actionsHint"),
+		t("linkMenu"),
+		"[data-tuning-link-menu]",
+	);
 	terminal("toolsGoal", t("autoTerminal"), "[data-tuning-auto-terminal]");
 	terminal("toolsGoal", t("terminalTabs"), "[data-tuning-terminal-tabs]");
 	terminal(

@@ -15,6 +15,7 @@ import {
 	PHONE,
 	person,
 } from "@earendil-works/pi-roam/v1/testing";
+import { entries } from "../src/palette-data.ts";
 import { Sample } from "./fixture/contract.ts";
 import {
 	commandMenu,
@@ -328,7 +329,8 @@ test(
 			await page.open(ME);
 			await go(page, "sidebar");
 			await b.wait(shown(search));
-			assert.equal(await b.evaluate(buttonCount), 272);
+			assert.equal(await b.evaluate(buttonCount), entries.length);
+			assert.ok(await b.evaluate(shown(icon("💓"))));
 			await b.click('button[data-tuning-color="emerald"]');
 			await b.wait(shown(glyph));
 			// The layout switches above the palette can put the search field below the fold.

@@ -1,6 +1,10 @@
 import { bool } from "@earendil-works/pi-roam/v1";
 import { tuning } from "../plugin.ts";
 
+export const bannerApps = tuning.pageSlot<boolean>("banner-apps", {
+	initial: true,
+	stored: { version: 1, schema: bool() },
+});
 export const pinActions = tuning.pageSlot<boolean>("pin-actions", {
 	initial: true,
 	stored: { version: 1, schema: bool() },

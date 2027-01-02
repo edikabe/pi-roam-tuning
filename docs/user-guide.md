@@ -16,7 +16,7 @@ In **Appearance**, **Typography**, **Conversations** and **Sidebar**, open indiv
 4. [Sidebar](#sidebar)
 5. [Folders and spaces](#folders-and-spaces)
 6. [Shortcuts](#shortcuts)
-7. [Terminal](#terminal)
+7. [Terminal and links](#terminal-and-links)
 8. [Assistant](#assistant)
 9. [Sync](#sync)
 10. [Undo changes](#undo-changes)
@@ -111,7 +111,9 @@ For one branch, right-click or use **⋯ → Collapse all / Expand all**. For th
 
 ## Folders and spaces
 
-In **Sidebar → Folder colors and icons** or **⋯ → Customize folder…**, choose from 31 colors, 32 tintable icons and 240 emoji. Search in English or French, with or without accents.
+In **Sidebar → Folder colors and icons** or **⋯ → Customize folder…**, choose from 31 colors, 32 tintable icons and 241 emoji. Search in English or French, with or without accents.
+
+Search for “heart” to find 💓. You can also ask the Assistant for an icon. Review the card before applying it. The name stays unchanged.
 
 [![Studio palette with Violet and the rocket selected, plus the search field and category picker.](screenshots/folder-en.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/folder-en.png)
 
@@ -127,9 +129,24 @@ In a conversation, [Tasks](https://github.com/edikabe/pi-roam-tasks) and [Agent 
 
 [![Dock: Studio’s Roadmap document comes before Plugins. The command menu is enabled separately.](screenshots/dock-en.png)](https://github.com/edikabe/pi-roam-tuning/blob/main/docs/screenshots/dock-en.png)
 
+**Show dock apps in the title bar** (on by default in this browser): when the desktop dock is on, its apps also appear in the title bar or **⋯**. Agent activity and Routines keep their own session buttons. Resources stay in the sidebar.
+
+On desktop, the command menu stays vertically centered as you filter results. On phones, it still opens in a drawer.
+
 **Show my plugins in the command menu** (owners) works without the dock. Press **⌘K** or **Ctrl+K** and search for **My plugins**, a name or an ID.
 
-## Terminal
+## Terminal and links
+
+### Links
+
+In **Tweaks → Links**, turn on **Enhanced link menu** (off by default). Right-click an external HTTP or HTTPS link in a Coding conversation. **Open normally** activates the original link without a compatible plugin taking over. **Open in default browser** asks the host to open it externally (in a browser this can mean a new tab). **Copy link address** copies the full URL, including its query and fragment. If clipboard access fails, check your browser permissions. Downloads, editors and internal Pi links keep their own menus.
+
+- **Show plugin actions** adds choices when supported: **Open in Vite** for an accessible local preview, or Prism placements with desktop Islands enabled. If a target disappears, reopen the menu. Older plugin versions may still intercept normal clicks or lack these actions.
+- **Prefer compatible plugins** controls simple clicks independently. Turn it off to let the usual Pi or Prism behavior handle the link without routing to a plugin like Vite. Modified clicks keep their shortcuts.
+
+These settings are local to this browser. Turn off the menu to restore the previous context menu. [Optional plugin contract](link-actions.md).
+
+### Terminal
 
 In **Tweaks**, these options apply only to this browser:
 
@@ -164,6 +181,6 @@ Your private profile stores settings, favorites, shortcuts, bookmark references 
 
 - **Restore appearance defaults**: reset only the theme, accent, corners, motion, typography and both highlights.
 - **Stop sync everywhere → Remove synced profile**: restore previous local settings where available. Changes made only in the synced profile are lost.
-- **Reset all Tuning settings**: restore defaults and clear favorites, bookmarks and reading positions. Synced profiles reset across devices without stopping sync. Terminal settings and Assistant permissions reset only in this browser.
+- **Reset all Tuning settings**: restore defaults and clear favorites, bookmarks and reading positions. Synced profiles reset across devices without stopping sync. Terminal and link settings and Assistant permissions reset only in this browser.
 
 [Back to contents](#contents) · [Compatibility and privacy](../README.md#compatibility-and-privacy) · [More Pi Roam plugins](https://edikabe.github.io/pi-roam-plugins/)
