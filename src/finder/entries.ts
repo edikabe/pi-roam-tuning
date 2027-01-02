@@ -50,6 +50,7 @@ export function useEntries(caps: Capabilities, available: Tab[]) {
 	);
 	for (const key of ["resume", "breadcrumbs", "times", "zen"] as const)
 		chat(key === "zen" ? "readGoal" : "resumeGoal", r(key), `[data-tuning-reading-${key}]`);
+	rail("unreadGoal", t("treeActivity"), "[data-tuning-tree-activity]", t("activityGroup"));
 	if (pulse) rail("unreadGoal", t("pulseStyle"), "[data-tuning-pulse]", t("badgeTerms"));
 	rail("unreadGoal", t("manualUnread"), "[data-tuning-manual-unread]", `${t("markUnread")} ${t("unreadGoal")}`);
 	if (caps.rootVisible) rail("sortGoal", t("placeStyles"), "[data-tuning-folders]", t("folderTerms"));
@@ -57,6 +58,7 @@ export function useEntries(caps: Capabilities, available: Tab[]) {
 	rail("resumeGoal", t("highlight"), "[data-tuning-highlight=sidebar]");
 	if (caps.owner) rail("toolsGoal", t("label"), "[data-tuning-setting=plugins-sidebar]");
 	rail("sortGoal", t("showChevrons"), "[data-tuning-chevrons]");
+	rail("sortGoal", t("hideLocks"), "[data-tuning-locks]");
 	rail("sortGoal", t("alignSessions"), "[data-tuning-align]");
 	for (const key of [
 		"recent",

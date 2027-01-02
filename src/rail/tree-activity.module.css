@@ -1,0 +1,14 @@
+/* Keep the mark in the native icon column regardless of Pulse's mount order. */
+[data-coding-rail] span:has(> .mark) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+.mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	order: 1;
+	min-inline-size: var(--semantic-dimension-size-icon);
+}

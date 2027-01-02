@@ -1,6 +1,7 @@
 import {
 	ChevronRightIcon,
 	ForumIcon,
+	LockIcon,
 	RowList,
 	SwitchRow,
 	useMessages,
@@ -8,12 +9,14 @@ import {
 } from "@earendil-works/pi-roam/v1/web";
 import { messages } from "../messages.ts";
 import { useRailToggle } from "../settings.ts";
+import { hideLocks } from "./locks.ts";
 import { manualUnread } from "./unread.ts";
 
 export function RailOptions() {
 	const { t } = useMessages(messages);
 
 	const [arrows, setArrows] = useRailToggle("showChevrons");
+	const [hidden, setHidden] = usePageSlot(hideLocks);
 	const [align, setAlign] = useRailToggle("alignSessions");
 	return (
 		<RowList>
@@ -32,6 +35,14 @@ export function RailOptions() {
 				description={t("alignHint")}
 				checked={align}
 				onChange={setAlign}
+			/>
+			<SwitchRow
+				Icon={LockIcon}
+				data={{ "data-tuning-locks": "" }}
+				label={t("hideLocks")}
+				description={t("locksHint")}
+				checked={hidden}
+				onChange={setHidden}
 			/>
 		</RowList>
 	);

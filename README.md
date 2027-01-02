@@ -72,6 +72,10 @@ Tuning does not save excerpts or searches. It uses Pi’s own transcript; if ano
 
 ## Sidebar
 
+Under **Sidebar → Unread and activity**, turn on **Project and space activity** in this browser. Each ancestor shows the native working indicator until the last accessible session stops, even when collapsed. The indicator aligns with session marks on the right. When Tempo is enabled, it automatically follows Tempo’s sidebar animation. Pulse is optional; unread counts stay separate.
+
+**Hide locks on conversations, projects and spaces** is off by default. Turn it on to hide these icons in this browser only. Sharing and permissions stay the same.
+
 With project counts available in Pulse, turn on **Pulse unread badges**. Choose **Count** or **Dot**, the theme color or one of 31 colors, and **Before the name**, **After the name** or **End of row** (default, aligned with unread session dots). The preview uses an example. Projects and spaces update immediately. Turn the switch off to restore Pulse’s own display. Choices stay in this browser even with sync on. Pulse still handles counting, read marks and the reading delay.
 
 Enable **Manual unread markers**, then choose **Mark as unread** from a conversation’s ⋯ menu. A dot and bold title mark the conversation until you reopen it or choose **Remove unread marker**. This option and the last 500 markers stay in this browser even with sync enabled. They do not change Pi notifications or your reading position.

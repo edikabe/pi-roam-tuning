@@ -84,3 +84,18 @@
 		}
 	}
 }
+
+/* A private mark can contain a bolt before the lock. Keep the bolt and
+   the native accessible label on conversations, projects and spaces. */
+[data-coding-rail]:has(.marker[data-tuning-hide-locks]) a[data-coding-row] + span > [data-coding-access="private"] {
+	&:not([data-coding-access-elevated]):has(> svg:only-child) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		clip-path: inset(50%);
+		overflow: hidden;
+	}
+	&[data-coding-access-elevated] > svg:first-child + svg:last-child {
+		display: none;
+	}
+}

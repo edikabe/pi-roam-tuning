@@ -1,5 +1,12 @@
 # Tuning
 
+## [0.20.0]
+
+- Under **Sidebar → Unread and activity**, turn on **Project and space activity** in this browser. Each ancestor shows the native working indicator until the last accessible session stops, even when collapsed. The indicator aligns with session marks on the right. When Tempo is enabled, it automatically follows Tempo’s sidebar animation. Pulse is optional; unread counts stay separate.
+- **Hide locks on conversations, projects and spaces** is off by default. Turn it on to hide these icons in this browser only. Sharing and permissions stay the same.
+- Dans **Barre latérale → Non-lus et activité**, active **Activité des projets et espaces** dans ce navigateur. Chaque parent affiche l’indicateur natif jusqu’à la fin de la dernière discussion active accessible, même si la branche est repliée. L’indicateur s’aligne à droite avec celui des discussions. Si Tempo est actif, il reprend automatiquement son animation de barre latérale. Pulse est facultatif et les compteurs de non-lus restent indépendants.
+- **Masquer les cadenas des discussions, projets et espaces** est désactivé par défaut. Active cette option pour masquer ces icônes uniquement dans ce navigateur. Le partage et les autorisations restent inchangés.
+
 ## [0.19.0]
 
 - **Conversations → Keep reading position**: reduce jumps when older messages load, their height changes shortly afterwards, or a draft grows onto more lines. Use the down arrow to follow the latest messages again. Off by default and local to this device, independent of **Remember reading position**.

@@ -34,6 +34,7 @@ import { usePlaces } from "./places.ts";
 import { ManualUnreadOption, RailOptions } from "./rail/options.tsx";
 import { hasPulse } from "./rail/pulse.ts";
 import { PulseOptions } from "./rail/pulse-view.tsx";
+import { ActivityOption } from "./rail/tree-activity.tsx";
 import { ReadingEditor } from "./reading/editor.tsx";
 import { useReset } from "./settings.ts";
 import { useAccount, useSetting } from "./sync/connection.ts";
@@ -228,6 +229,7 @@ function Preferences({
 										hint: t(pulse ? "pulseSummary" : "activitySummary"),
 										body: (
 											<>
+												<ActivityOption />
 												<PulseOptions />
 												<ManualUnreadOption />
 												<Highlight area="sidebar" />

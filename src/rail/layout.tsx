@@ -7,9 +7,11 @@ import { BranchMenu } from "./branch-menu.tsx";
 import type { BindRail } from "./branches.ts";
 import { watchLabels } from "./labels.ts";
 import styles from "./layout.module.css";
+import { hideLocks } from "./locks.ts";
 import { railMode } from "./mode.ts";
 import { hasPulse } from "./pulse.ts";
 import { PulseMarker } from "./pulse-view.tsx";
+import { TreeActivity } from "./tree-activity.tsx";
 import { manualUnread, unreadIds } from "./unread.ts";
 import { watchUnread } from "./unread-labels.ts";
 
@@ -17,6 +19,7 @@ import { watchUnread } from "./unread-labels.ts";
 // replace RailRowView: Pi owns navigation, native tooltips, folds, marks and menus.
 export function RailLayout({ model, bind }: { model: RailModel; bind: BindRail }) {
 	const ref = useRef<HTMLSpanElement>(null);
+	const [hidden] = usePageSlot(hideLocks);
 	const [manual] = usePageSlot(manualUnread);
 	const [ids] = usePageSlot(unreadIds);
 	const label = useMessages(messages).t("unreadLabel");
@@ -47,8 +50,10 @@ export function RailLayout({ model, bind }: { model: RailModel; bind: BindRail }
 				ref={ref}
 				className={styles.marker}
 				data-tuning-align-sessions={align || undefined}
+				data-tuning-hide-locks={hidden || undefined}
 				data-tuning-arrows={arrows}
 			/>
+			<TreeActivity root={model.root} marker={ref} />
 			{hasPulse(model.sections) && <PulseMarker />}
 			<BranchMenu marker={ref} model={model} bind={bind} />
 		</>

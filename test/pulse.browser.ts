@@ -57,14 +57,35 @@ if (pulse)
 				const space = await makeSpace(page, "Studio");
 				await unread(page, project);
 				await unread(page, space);
+				await page.server.host.root(async (host) => {
+					const things = await host.get(Things, {});
+					const { workspace: row } = await makeWorkspace(
+						things,
+						SessionWorkspace,
+						{ workspace: project, name: "Running", input: {}, by: { kind: "person", person: page.as.person } },
+						host,
+					);
+					await setRowFacts(things, SessionWorkspace, { row, attention: "working" }, host);
+				}, ctx);
 				await language(page, "en");
 				await page.open(settings);
 				await expandSettings(page.browser);
 				await b.wait(shown(`${toggle}[aria-checked=false]`));
 				await b.wait("document.querySelectorAll('[data-pulse-count]').length===2");
+				const activity = "[data-tuning-tree-activity]";
+				await b.click(activity);
+				const mark = `[data-tuning-working="${project}"]`;
+				await b.wait(shown(mark));
 				const badge = `[data-pulse-count="${project}"]`;
 				const css = (key: string) => `getComputedStyle(document.querySelector('${badge}')).${key}`;
 				const original = await b.evaluate(css("color"));
+				const checkPositions = async () => {
+					const count = await b.box(badge);
+					const icon = await b.box(`${mark} [data-working]`);
+					assert.ok(count.x + count.width <= icon.x);
+					return icon.x;
+				};
+				const column = await checkPositions();
 				const name = `[data-coding-row="${project}"] [data-coding-row-name]`;
 				const left = (selector: string) => `document.querySelector('${selector}').getBoundingClientRect().left`;
 				await b.click(toggle);
@@ -74,6 +95,7 @@ if (pulse)
 				await b.wait(`!!document.querySelector('a[data-coding-row] > ${badge}') && ${left(badge)}>${left(name)}`);
 				await select(page, option("position"), "before");
 				await b.wait(`${left(badge)}<${left(name)}`);
+				assert.equal(await checkPositions(), column);
 				await select(page, option("color"), "iris");
 				await b.wait(`${css("color")}!==${JSON.stringify(original)}`);
 				await select(page, option("shape"), "dot");
@@ -90,7 +112,10 @@ if (pulse)
 				await b.click("[data-tuning-apply-layout]");
 				await b.wait("document.querySelectorAll('[data-tuning-grouped] [data-pulse-count]').length===2");
 				await b.wait(`${css("fontSize")}==='0px'`);
+				await b.wait(shown(mark));
+				await checkPositions();
 				await b.reload();
+				await b.wait(shown(mark));
 				await b.wait(shown(`${toggle}[aria-checked=true]`));
 				await b.wait(`!!document.querySelector('${badge}') && ${css("fontSize")}==='0px'`);
 				await b.click(toggle);
@@ -99,6 +124,7 @@ if (pulse)
 				await b.wait(`${css("fontSize")}==='0px'`);
 				await b.click("[data-tuning-reset]");
 				await b.click("[data-tuning-confirm]");
+				await b.wait(`!document.querySelector('${mark}')`);
 				await expandSettings(b);
 				await b.wait(shown(`${toggle}[aria-checked=false]`));
 				await b.wait("document.querySelectorAll('[data-pulse-count]').length===2");

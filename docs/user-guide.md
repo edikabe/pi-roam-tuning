@@ -71,6 +71,10 @@ These work without the index. Apply your changes after editing.
 
 ## Sidebar
 
+Under **Sidebar → Unread and activity**, turn on **Project and space activity** in this browser. Each ancestor shows the native working indicator until the last accessible session stops, even when collapsed. The indicator aligns with session marks on the right. When Tempo is enabled, it automatically follows Tempo’s sidebar animation. Pulse is optional; unread counts stay separate.
+
+**Hide locks on conversations, projects and spaces** is off by default. Turn it on to hide these icons in this browser only. Sharing and permissions stay the same.
+
 **Current conversation** tints the selected row. **Keep the sidebar in all apps** keeps Coding’s sidebar visible for owners on desktop.
 
 ### Mark a conversation as unread

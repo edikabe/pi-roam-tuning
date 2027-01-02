@@ -72,6 +72,10 @@ Tuning n’enregistre ni les extraits ni les recherches. Il utilise le fil natif
 
 ## Barre latérale
 
+Dans **Barre latérale → Non-lus et activité**, active **Activité des projets et espaces** dans ce navigateur. Chaque parent affiche l’indicateur natif jusqu’à la fin de la dernière discussion active accessible, même si la branche est repliée. L’indicateur s’aligne à droite avec celui des discussions. Si Tempo est actif, il reprend automatiquement son animation de barre latérale. Pulse est facultatif et les compteurs de non-lus restent indépendants.
+
+**Masquer les cadenas des discussions, projets et espaces** est désactivé par défaut. Active cette option pour masquer ces icônes uniquement dans ce navigateur. Le partage et les autorisations restent inchangés.
+
 Si ta version de Pulse affiche les compteurs par projet, active **Non-lus de Pulse**. Choisis **Compteur** ou **Pastille**, la couleur du thème ou l’une des 31 couleurs, puis **Avant le nom**, **Après le nom** ou **En fin de ligne** (par défaut, dans la colonne des pastilles de non-lus). L’aperçu montre un exemple. Les projets et espaces changent immédiatement. Désactive l’option pour retrouver l’affichage de Pulse. Les choix restent dans ce navigateur même si la synchronisation est active. Pulse continue de gérer le décompte, les marques et le délai de lecture.
 
 Active **Marquage manuel**, puis choisis **Marquer comme non lue** dans le menu ⋯ d’une discussion. Un point et un titre en gras la signalent jusqu’à sa prochaine ouverture. Tu peux aussi choisir **Retirer le repère non lu**. Ce réglage et les 500 derniers repères restent dans ce navigateur, même avec la synchronisation active. Ils ne modifient ni les notifications de Pi ni ta position de lecture.

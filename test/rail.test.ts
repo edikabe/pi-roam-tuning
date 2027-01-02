@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { bool } from "@earendil-works/pi-roam/v1";
 import { hasLeadingEmoji } from "../src/rail/emoji.ts";
 import { sessionLabel } from "../src/rail/labels.ts";
+import { hideLocks } from "../src/rail/locks.ts";
 import { railMode } from "../src/rail/mode.ts";
 
 test("Touch and hover use the same title column setting, independent of the chevron switch", () => {
@@ -72,4 +74,9 @@ test("Grouped session columns extend to Pulse, bookmarks and archives without mi
 	}
 	assert.equal(sessionLabel({ codingArchivedRow: "project" }, "🖨️ Workshop", true, true), undefined);
 	assert.equal(sessionLabel({ tuningBookmark: "thing" }, "📦 Widget", true), undefined);
+});
+
+test("Sidebar locks stay visible until a local boolean opt-in", () => {
+	assert.equal(hideLocks.initial, false);
+	assert.deepEqual(hideLocks.stored, { version: 1, schema: bool() });
 });

@@ -5,6 +5,10 @@ import type { RailAction, RailRow } from "@earendil-works/pi-roam/v1/web/coding"
 import { messages } from "../messages.ts";
 import { tuning } from "../plugin.ts";
 
+export const treeActivity = tuning.pageSlot<boolean>("tree-activity", {
+	initial: false,
+	stored: { version: 1, schema: bool() },
+});
 export const manualUnread = tuning.pageSlot<boolean>("manual-unread", {
 	initial: false,
 	stored: { version: 1, schema: bool() },

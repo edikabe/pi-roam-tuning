@@ -2,11 +2,21 @@
 
 [Latest release on GitHub](https://github.com/edikabe/pi-roam-tuning/releases/latest) · [Changelog](CHANGELOG.md)
 
-**Next priority:** Collapsible exchanges that keep pending requests and errors visible. Future versions are targets, not commitments.
+**Next priority:** Test pinned sidebar controls. Future versions are targets, not commitments.
 
 Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
 
-## v0.19.0 — Stable reading (validated locally)
+## v0.21.0 — Sidebar controls (planned)
+
+- [ ] Test pinned sidebar controls with Julien.
+
+## v0.20.0 — Sidebar activity and locks (validated locally)
+
+- [x] Show activity on ancestor projects and spaces, aligned with session marks and styled by Tempo when available.
+- [x] Optionally hide lock icons on private conversations, projects and spaces without changing permissions.
+- [x] Verify both browser-local switches with Julien.
+
+## v0.19.0 — Stable reading (released)
 
 - [x] Keep the visible passage in place during history paging and multiline editing (earendil-works/pi#13531, earendil-works/pi#13600).
 - [x] Compensate delayed row resizing while preserving upward wheel gestures in the regression test.

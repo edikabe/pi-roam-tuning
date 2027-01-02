@@ -71,6 +71,10 @@ Ces options fonctionnent sans le sommaire. Applique les changements après modif
 
 ## Barre latérale
 
+Dans **Barre latérale → Non-lus et activité**, active **Activité des projets et espaces** dans ce navigateur. Chaque parent affiche l’indicateur natif jusqu’à la fin de la dernière discussion active accessible, même si la branche est repliée. L’indicateur s’aligne à droite avec celui des discussions. Si Tempo est actif, il reprend automatiquement son animation de barre latérale. Pulse est facultatif et les compteurs de non-lus restent indépendants.
+
+**Masquer les cadenas des discussions, projets et espaces** est désactivé par défaut. Active cette option pour masquer ces icônes uniquement dans ce navigateur. Le partage et les autorisations restent inchangés.
+
 Active **Discussion active** pour colorer la ligne sélectionnée. Sur ordinateur, les propriétaires peuvent activer **Garder la barre latérale dans toutes les applications** pour retrouver la barre de Coding ailleurs.
 
 ### Marquer une discussion comme non lue
