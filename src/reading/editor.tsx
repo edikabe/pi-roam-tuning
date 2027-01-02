@@ -4,6 +4,7 @@ import {
 	RowList,
 	SwitchRow,
 	useMessages,
+	usePageSlot,
 	VisibilityOffIcon,
 } from "@earendil-works/pi-roam/v1/web";
 import { type ReactNode, useMemo, useState } from "react";
@@ -15,24 +16,50 @@ import crumbs from "./crumbs.module.css";
 import styles from "./editor.module.css";
 import { readingLabels } from "./labels.ts";
 import { hasBookmarks, hasIndex, type Reading, times, toggleIndex, withBookmarks, withResume } from "./options.ts";
+import { stableReading } from "./stable.ts";
 
 export function ReadingEditor() {
+	const [stable, setStable] = usePageSlot(stableReading);
 	const [saved, save] = useSetting("reading");
 	const { profile, saving } = useAccount();
 	// Never apply an old preview to a new profile or over another device's changes.
-	const key = [!!profile, saved.mode, saved.marks, saved.resume, saved.breadcrumbs, saved.times, saved.zen].join();
+	const key = [
+		stable,
+		!!profile,
+		saved.mode,
+		saved.marks,
+		saved.resume,
+		saved.breadcrumbs,
+		saved.times,
+		saved.zen,
+	].join();
 	return (
 		<Editor
 			key={key}
+			stable={stable}
 			saved={saved}
 			saving={saving}
-			apply={(options) => save((current) => (same(current, saved) ? options : current))}
+			apply={(options, next) => {
+				if (stable !== next) setStable(next);
+				if (!same(saved, options)) save((current) => (same(current, saved) ? options : current));
+			}}
 		/>
 	);
 }
 
-function Editor({ saved, saving, apply }: { saved: Reading; saving: boolean; apply: (next: Reading) => void }) {
+function Editor({
+	saved,
+	saving,
+	apply,
+	stable,
+}: {
+	stable: boolean;
+	saved: Reading;
+	saving: boolean;
+	apply: (next: Reading, stable: boolean) => void;
+}) {
 	const { t } = useMessages(readingLabels);
+	const [hold, setHold] = useState(stable);
 	const [options, set] = useState(saved);
 	const change = (patch: Partial<Reading>) => set((current) => ({ ...current, ...patch }));
 	return (
@@ -76,6 +103,14 @@ function Editor({ saved, saving, apply }: { saved: Reading; saving: boolean; app
 						)}
 						<SwitchRow
 							Icon={MenuBookIcon}
+							data={{ "data-tuning-reading-stable": "" }}
+							checked={hold}
+							onChange={setHold}
+							label={t("stable")}
+							description={t("stableHint")}
+						/>
+						<SwitchRow
+							Icon={MenuBookIcon}
 							data={{ "data-tuning-reading-resume": "" }}
 							checked={options.resume === true}
 							onChange={(on) => set((current) => withResume(current, on))}
@@ -101,13 +136,16 @@ function Editor({ saved, saving, apply }: { saved: Reading; saving: boolean; app
 					</RowList>
 					<Preview options={options} />
 				</div>
-				{!same(saved, options) ? (
+				{hold !== stable || !same(saved, options) ? (
 					<div className={styles.actions}>
 						<button
 							type="button"
 							className={panel.minor}
 							data-tuning-reading-cancel=""
-							onClick={() => set(saved)}
+							onClick={() => {
+								set(saved);
+								setHold(stable);
+							}}
 						>
 							{t("cancel")}
 						</button>
@@ -116,7 +154,7 @@ function Editor({ saved, saving, apply }: { saved: Reading; saving: boolean; app
 							className={`${panel.minor} ${styles.apply}`}
 							data-tuning-reading-apply=""
 							disabled={saving}
-							onClick={() => apply(options)}
+							onClick={() => apply(options, hold)}
 						>
 							{t("apply")}
 						</button>

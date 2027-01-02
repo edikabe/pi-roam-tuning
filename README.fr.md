@@ -56,6 +56,8 @@ Une fois le **Sommaire des questions** activé, coche **Marque-pages** et appliq
 
 Désactiver les marque-pages les masque sans les effacer. Tuning ne conserve que les identifiants de session, de conversation et de message ainsi que le type de message, dans ce navigateur ou dans ton profil privé si tu as activé la synchronisation. Les extraits sont lus à l’ouverture du sommaire, selon tes droits du moment.
 
+**Stabiliser la lecture** limite les sauts quand les anciens messages se chargent ou que le champ de saisie grandit. Active ce réglage dans **Conversations** et applique-le. Désactivé par défaut, il reste sur cet appareil et fonctionne sans le sommaire. Utilise la flèche vers le bas pour suivre à nouveau les derniers messages.
+
 **Mémoriser la position de lecture** fonctionne sans le sommaire et reste désactivé par défaut. Active ce réglage et applique-le. Arrête-toi au milieu d’une longue réponse, puis rouvre la discussion. Si la synchronisation est activée, essaie sur un autre appareil connecté au même compte Pi. Tuning retrouve le message et la proportion déjà parcourue. Le passage peut varier légèrement si les lignes se répartissent autrement. Une discussion déjà ouverte sur un autre écran ne bouge pas.
 
 Redescends tout en bas pour suivre à nouveau les derniers messages. Les liens directs, les marque-pages et la navigation arrière de Pi sont prioritaires. Si le message n’est plus disponible, le fil natif reste utilisable. Tuning garde jusqu’à 100 positions dans ce navigateur ou dans ton profil privé synchronisé : uniquement les identifiants de session, de discussion et de message et la progression. Désactiver l’option suspend l’enregistrement et la reprise sans effacer les positions.

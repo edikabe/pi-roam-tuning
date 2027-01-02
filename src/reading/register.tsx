@@ -1,12 +1,20 @@
 import { isChordError } from "@earendil-works/pi-roam/v1";
 import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
-import { Components, componentOf, useComponent, usePageView, useRegistry } from "@earendil-works/pi-roam/v1/web";
+import {
+	Components,
+	componentOf,
+	useComponent,
+	usePageSlot,
+	usePageView,
+	useRegistry,
+} from "@earendil-works/pi-roam/v1/web";
 import { Transcript, type TranscriptProps } from "@earendil-works/pi-roam/v1/web/transcript";
 import { type ComponentType, useLayoutEffect, useRef } from "react";
 import { useSetting } from "../sync/connection.ts";
 import type { ViewSlot } from "../views.ts";
 import { enabled } from "./navigation.ts";
 import { Reader } from "./reader.tsx";
+import { stableReading } from "./stable.ts";
 
 type View = ComponentType<TranscriptProps>;
 function withReading(Native: View): View {
@@ -29,7 +37,8 @@ function withReading(Native: View): View {
 	};
 }
 export function ReadingView({ views }: { views: ViewSlot }) {
-	const on = enabled(useSetting("reading")[0]);
+	const stable = usePageSlot(stableReading)[0];
+	const on = enabled(useSetting("reading")[0]) || stable;
 	const view = useComponent(Transcript);
 	const active = useRegistry(Components)?.get(Transcript.name)?.value;
 	const own = useRef<View | null>(null);

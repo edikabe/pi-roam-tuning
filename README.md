@@ -56,6 +56,8 @@ With **Question index** on, enable **Message bookmarks** and apply. Select the b
 
 Turning bookmarks off hides them without deleting them. Tuning saves only session, conversation and entry IDs and the message type, locally or in your private profile if sync is on. Excerpts are read when you open the menu, using your current access.
 
+**Keep reading position** helps prevent jumps when earlier messages load or the message box grows. Enable it under **Conversations** and apply. It is off by default, stays on this device and does not require the index. Use the down arrow to follow the latest messages again.
+
 **Remember reading position** works without the index and is off by default. Turn it on and apply, scroll partway through a long answer, then reopen the conversation. With sync on, open it on another device signed in to the same Pi account. Tuning uses the message and the fraction already scrolled through, so the passage may differ slightly when the text wraps differently. A conversation already open on another screen stays put.
 
 Scroll to the end to follow the latest messages again. Direct links, bookmarks and Pi’s Back navigation take priority. If the saved row is unavailable, the native thread stays usable. Tuning keeps up to 100 positions in this browser or in your private synced profile: just session, conversation and entry IDs and progress. Turning the option off pauses saving and restoring without deleting positions.

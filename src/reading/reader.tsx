@@ -1,4 +1,4 @@
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
+import { useMessages, usePageSlot } from "@earendil-works/pi-roam/v1/web";
 import type { TranscriptProps } from "@earendil-works/pi-roam/v1/web/transcript";
 import { type ComponentType, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Crumbs } from "./crumbs.tsx";
@@ -10,6 +10,9 @@ import { hasBookmarks, hasIndex, type Reading } from "./options.ts";
 import type { Question } from "./questions.ts";
 import styles from "./reader.module.css";
 import { useJump, useList, usePosition, useTapTime } from "./rows.ts";
+import { guardHistory } from "./stability.ts";
+import { stableReading } from "./stable.ts";
+import { guardTyping } from "./typing.ts";
 import { useBookmarks } from "./use-bookmarks.ts";
 import { useResume } from "./use-resume.ts";
 import { Details } from "./zen.tsx";
@@ -19,6 +22,17 @@ export function Reader({ native: Native, source, settings }: Props) {
 	const { t } = useMessages(navigationLabels);
 	const host = useRef<HTMLDivElement>(null);
 	const list = useList(host);
+	const stable = usePageSlot(stableReading)[0];
+	useLayoutEffect(() => {
+		const scroll = list?.parentElement;
+		if (!stable || !list || !scroll) return;
+		const stopHistory = guardHistory(scroll, list);
+		const stopTyping = guardTyping(scroll);
+		return () => {
+			stopHistory();
+			stopTyping?.();
+		};
+	}, [stable, list]);
 	const navigate = hasIndex(settings);
 	const index = useQuestions(source, navigate);
 	const { questions, lookup } = index;

@@ -6,6 +6,12 @@
 
 Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
 
+## v0.19.0 — Stable reading (validated locally)
+
+- [x] Keep the visible passage in place during history paging and multiline editing (earendil-works/pi#13531, earendil-works/pi#13600).
+- [x] Compensate delayed row resizing while preserving upward wheel gestures in the regression test.
+- [x] Verify upward scrolling on macOS with Julien and cover return to the newest message in browser tests.
+
 ## v0.16.0 — Optional Pulse appearance (validated locally, included in v0.17.0)
 
 - [x] Customize the shape, colour and placement of Pulse project and space badges without owning counts or changing read state.
@@ -14,7 +20,7 @@ Each customization should have its own switch and respect Pi Roam permissions. I
 - [x] Center group, archive and Pulse totals on the same axis as session status marks.
 - [x] Confirm the appearance and immediate return to native Pulse counts with Julien.
 
-## v0.17.0 — Settings discovery (validated locally)
+## v0.17.0 — Settings discovery (released)
 
 - [x] Browse by section or goal and search across accessible settings in both languages.
 - [x] Separate the category home from the selected editor, remember the last section locally and make the way back prominent.

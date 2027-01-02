@@ -48,6 +48,7 @@ test(
 			assert.equal(await b.evaluate(shown(`${preview} time`)), false);
 			assert.ok(await b.evaluate(shown(`${preview} details[open]`)));
 			assert.match(await b.text("[data-tuning-reading-editor]"), /Remember reading position/);
+			assert.match(await b.text("[data-tuning-reading-editor]"), /Keep reading position/);
 			await b.click(resume);
 			await b.click(index);
 			await b.wait(shown(toggle));
@@ -68,6 +69,7 @@ test(
 			await language(page, "fr");
 			await b.wait(`document.querySelector('${toggle}').textContent.includes('Séjour à Lyon')`);
 			assert.match(await b.text("[data-tuning-reading-editor]"), /Mémoriser la position de lecture/);
+			assert.match(await b.text("[data-tuning-reading-editor]"), /Stabiliser la lecture/);
 			await b.wait(shown(`${resume}[aria-checked="true"]`));
 			assert.match(await b.text(preview), /Global › Voyages ›\s*Séjour à Lyon/);
 			await b.click(toggle);

@@ -66,6 +66,7 @@ These work without the index. Apply your changes after editing.
 - **Breadcrumbs**: open an accessible parent folder from the conversation title.
 - **Message timestamps**: **Native** keeps Pi’s display, **Always** shows the time, **On demand** reveals it on hover, keyboard focus or tap.
 - **Zen mode**: fold completed steps. Open **Technical details** to inspect them. Pending requests stay visible.
+- **Keep reading position**: hold your place as older messages load or the message box grows. Enable this on each affected device. Use the down arrow to return to the newest message.
 - **Remember reading position**: return to the last passage you read. Scroll to the bottom to follow new messages. Direct links and bookmarks take priority.
 
 ## Sidebar

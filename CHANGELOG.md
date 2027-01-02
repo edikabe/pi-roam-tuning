@@ -1,5 +1,10 @@
 # Tuning
 
+## [0.19.0]
+
+- **Conversations → Keep reading position**: reduce jumps when older messages load, their height changes shortly afterwards, or a draft grows onto more lines. Use the down arrow to follow the latest messages again. Off by default and local to this device, independent of **Remember reading position**.
+- **Conversations → Stabiliser la lecture** : limite les sauts quand les anciens messages se chargent, changent de hauteur juste après leur affichage ou que la saisie passe sur plusieurs lignes. La flèche vers le bas permet de suivre à nouveau les derniers messages. Ce réglage local à l’appareil est désactivé par défaut et indépendant de **Mémoriser la position de lecture**.
+
 ## [0.17.0]
 
 - **Find settings** by section or goal. Search from the home screen or any section, use ↑/↓ and Enter to jump to a setting without changing it, or Escape to clear the search. Return to results with your query intact.

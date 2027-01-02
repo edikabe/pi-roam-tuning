@@ -6,6 +6,8 @@ export const readingLabels = tuning.messages(
 			title: "Reading and navigation",
 			native: "Native",
 			outline: "Question index",
+			stable: "Keep reading position",
+			stableHint: "On this device, keep the same passage visible when older messages load or the message box grows.",
 			resume: "Remember reading position",
 			resumeHint: "Pick up where you left off in each conversation, across devices if sync is on.",
 			marks: "Message bookmarks",
@@ -36,6 +38,9 @@ export const readingLabels = tuning.messages(
 			title: "Lecture et navigation",
 			native: "Natif",
 			outline: "Sommaire des questions",
+			stable: "Stabiliser la lecture",
+			stableHint:
+				"Sur cet appareil, garde le même passage à l’écran quand les anciens messages se chargent ou que le champ de saisie grandit.",
 			resume: "Mémoriser la position de lecture",
 			resumeHint:
 				"Reprends chaque discussion là où tu l’as laissée, sur tous tes appareils si la synchronisation est activée.",

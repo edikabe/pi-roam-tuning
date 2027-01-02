@@ -66,6 +66,7 @@ Ces options fonctionnent sans le sommaire. Applique les changements après modif
 - **Fil d’Ariane** : remonte vers un dossier accessible depuis le titre.
 - **Horodatage des messages** : **Natif** conserve l’affichage de Pi, **Toujours** affiche l’heure, **À la demande** la révèle au survol, au clavier ou au toucher.
 - **Mode Zen** : replie les étapes terminées. **Détails techniques** les rouvre. Les demandes en attente restent visibles.
+- **Stabiliser la lecture** : garde le passage visible quand les anciens messages se chargent ou que la saisie prend plusieurs lignes. Active ce réglage sur chaque appareil concerné. La flèche vers le bas permet de revenir au dernier message.
 - **Mémoriser la position de lecture** : reprends au dernier passage lu. Redescends en bas pour suivre les nouveaux messages. Les liens directs et les signets restent prioritaires.
 
 ## Barre latérale
