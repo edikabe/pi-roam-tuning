@@ -9,6 +9,7 @@ import { watchLabels } from "./labels.ts";
 import styles from "./layout.module.css";
 import { hideLocks } from "./locks.ts";
 import { railMode } from "./mode.ts";
+import { dockPlacement, pinActions, pinDock, watchPins } from "./pin.ts";
 import { hasPulse } from "./pulse.ts";
 import { PulseMarker } from "./pulse-view.tsx";
 import { TreeActivity } from "./tree-activity.tsx";
@@ -19,6 +20,12 @@ import { watchUnread } from "./unread-labels.ts";
 // replace RailRowView: Pi owns navigation, native tooltips, folds, marks and menus.
 export function RailLayout({ model, bind }: { model: RailModel; bind: BindRail }) {
 	const ref = useRef<HTMLSpanElement>(null);
+	const [actions] = usePageSlot(pinActions);
+	const [pin] = usePageSlot(pinDock);
+	const dockOnly = dockPlacement(actions, pin).sticky;
+	useLayoutEffect(() => {
+		if (ref.current && (actions || dockOnly)) return watchPins(ref.current, actions, dockOnly);
+	}, [actions, dockOnly]);
 	const [hidden] = usePageSlot(hideLocks);
 	const [manual] = usePageSlot(manualUnread);
 	const [ids] = usePageSlot(unreadIds);

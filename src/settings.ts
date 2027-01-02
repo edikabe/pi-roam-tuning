@@ -3,6 +3,7 @@ import { preview, useShown } from "./assistant/overlay.ts";
 import { policy } from "./assistant/policy.ts";
 import { collapsed, recent } from "./organization/device.ts";
 import { hideLocks } from "./rail/locks.ts";
+import { pinActions, pinDock } from "./rail/pin.ts";
 import { pulseBadges } from "./rail/pulse.ts";
 import { manualUnread, treeActivity, unreadIds } from "./rail/unread.ts";
 import { stableReading } from "./reading/stable.ts";
@@ -33,6 +34,8 @@ export function useReset() {
 		slotOf(host, stableReading).remove();
 		slotOf(host, collapsed).remove();
 		slotOf(host, recent).remove();
+		slotOf(host, pinActions).remove();
+		slotOf(host, pinDock).remove();
 		slotOf(host, hideLocks).remove();
 		slotOf(host, manualUnread).remove();
 		slotOf(host, treeActivity).remove();

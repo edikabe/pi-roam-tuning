@@ -6,6 +6,8 @@ import { sessionLabel } from "../src/rail/labels.ts";
 import { hideLocks } from "../src/rail/locks.ts";
 import { railMode } from "../src/rail/mode.ts";
 
+import { dockPlacement, pinActions, pinDock, pinSizes } from "../src/rail/pin.ts";
+
 test("Touch and hover use the same title column setting, independent of the chevron switch", () => {
 	for (const alignSessions of [false, true])
 		for (const showChevrons of [false, true]) {
@@ -79,4 +81,26 @@ test("Grouped session columns extend to Pulse, bookmarks and archives without mi
 test("Sidebar locks stay visible until a local boolean opt-in", () => {
 	assert.equal(hideLocks.initial, false);
 	assert.deepEqual(hideLocks.stored, { version: 1, schema: bool() });
+});
+
+test("Actions and the shortcut dock default on, browser-local switches", () => {
+	assert.equal(pinActions.initial, true);
+	assert.equal(pinDock.initial, true);
+	for (const slot of [pinActions, pinDock]) assert.deepEqual(slot.stored, { version: 1, schema: bool() });
+});
+test("Pinning leaves room for navigation with tall headers and short or hidden rails", () => {
+	assert.deepEqual(pinSizes(800, 150, true), { top: 150, limit: 250 });
+	assert.deepEqual(pinSizes(800, 0, true), { top: 0, limit: 266 });
+	assert.deepEqual(pinSizes(800, 150, false), { top: 150, limit: 0 });
+	assert.deepEqual(pinSizes(400, 137, true), { top: 137, limit: 0 });
+	assert.deepEqual(pinSizes(400, 136, true), { top: 136, limit: 64 });
+	assert.deepEqual(pinSizes(200, 150, false), { top: 0, limit: 0 });
+	assert.deepEqual(pinSizes(0, 0, true), { top: 0, limit: 0 });
+});
+
+test("The dock joins the header only when both switches are on", () => {
+	assert.deepEqual(dockPlacement(true, true), { header: true, sticky: false });
+	assert.deepEqual(dockPlacement(false, true), { header: false, sticky: true });
+	for (const actions of [true, false])
+		assert.deepEqual(dockPlacement(actions, false), { header: false, sticky: false });
 });

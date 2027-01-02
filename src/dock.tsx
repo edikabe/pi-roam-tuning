@@ -13,6 +13,7 @@ import {
 	useMessages,
 	useNames,
 	useNarrowViewport,
+	usePageSlot,
 	useRegistry,
 	useTargetNames,
 	useThings,
@@ -27,6 +28,7 @@ import { messages } from "./messages.ts";
 import panel from "./panel.module.css";
 import type { Place } from "./places.ts";
 import { section } from "./plugin.ts";
+import { dockPlacement, pinActions, pinDock } from "./rail/pin.ts";
 import { limit, type Pin, useRailToggle } from "./settings.ts";
 import { useSetting } from "./sync/connection.ts";
 
@@ -62,10 +64,12 @@ function useDock(live = false) {
 	return { pins, save, available, entries: pins.map(resolve), loading: targets.loading };
 }
 
-export function DockSection() {
+export function DockSection({ header = false }: { header?: boolean }) {
+	const [actions] = usePageSlot(pinActions);
+	const [dock] = usePageSlot(pinDock);
 	const [on] = useRailToggle("showDock", true);
 	const narrow = useNarrowViewport();
-	return on && !narrow ? <Dock /> : null;
+	return on && !narrow && header === dockPlacement(actions, dock).header ? <Dock /> : null;
 }
 function Dock() {
 	const { t } = useMessages(messages);

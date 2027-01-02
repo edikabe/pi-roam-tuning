@@ -2,15 +2,16 @@
 
 [Latest release on GitHub](https://github.com/edikabe/pi-roam-tuning/releases/latest) · [Changelog](CHANGELOG.md)
 
-**Next priority:** Test pinned sidebar controls. Future versions are targets, not commitments.
+**Next priority:** Prepare the v0.21.0 release. Future versions are targets, not commitments.
 
 Each customization should have its own switch and respect Pi Roam permissions. If an extension point is unavailable, Tuning should keep the native interface rather than modify Pi Roam’s core. Agents can suggest changes, but only the person reviewing them can apply them.
 
-## v0.21.0 — Sidebar controls (planned)
+## v0.21.0 — Sidebar controls (validated locally)
 
-- [ ] Test pinned sidebar controls with Julien.
+- [x] Pin actions and the desktop shortcut dock independently by default, keeping Pulse in the scrolling list.
+- [x] Validate the transparent header and subtle scroll shadow with Julien.
 
-## v0.20.0 — Sidebar activity and locks (validated locally)
+## v0.20.0 — Sidebar activity and locks (released)
 
 - [x] Show activity on ancestor projects and spaces, aligned with session marks and styled by Tempo when available.
 - [x] Optionally hide lock icons on private conversations, projects and spaces without changing permissions.

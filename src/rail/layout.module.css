@@ -99,3 +99,59 @@
 		display: none;
 	}
 }
+
+/* Keep the header in normal flow on the sidebar's own glass. Only the list
+ * scrolls, so no fill is needed and Prism keeps its positioning context. */
+[data-coding-rail]:has(.marker[data-pin-actions]) {
+	block-size: var(--tuning-rail-height);
+	min-block-size: 0;
+	gap: max(0.5rem, var(--semantic-dimension-space-gap-small));
+	& > [data-coding-rail-actions] {
+		position: relative;
+		flex: none;
+	}
+	& > [data-coding-browse] {
+		flex: 1 1 0;
+		min-block-size: 0;
+		overflow-y: auto;
+		margin-inline: calc(-1 * var(--rail-inset, 0px));
+		padding-inline: var(--rail-inset, 0px);
+	}
+}
+[data-coding-rail-scroll]:has(.marker[data-pin-dock]) {
+	scroll-padding-block-start: var(--tuning-padding);
+}
+[data-coding-rail]:has(.marker[data-pin-dock]) > [data-coding-browse] > [data-coding-section="edikabe.tuning.dock"] {
+	position: sticky;
+	inset-block-start: 0;
+	flex: none;
+	max-block-size: var(--tuning-limit);
+	overflow-y: auto;
+	z-index: 3;
+}
+[data-coding-rail]:has(.marker[data-pin-dock][data-pin-scrolled])
+	> [data-coding-browse]
+	> [data-coding-section="edikabe.tuning.dock"] {
+	background: color-mix(in srgb, var(--semantic-color-background-surface) 38%, transparent);
+	backdrop-filter: blur(20px);
+	box-shadow: 0 0.25rem 0.4rem -0.25rem rgb(0 0 0 / 14%);
+	border-radius: 0.65rem;
+}
+
+/* A feathered shadow across the gap, without tinting the glass or catching clicks. */
+[data-coding-rail]:has(.marker[data-pin-actions][data-pin-scrolled]) > [data-coding-rail-actions]::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+	z-index: 1;
+	inset-inline: 0;
+	inset-block-start: 100%;
+	block-size: 0.5rem;
+	background: linear-gradient(rgb(0 0 0 / 10%), transparent);
+	mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+/* Fade only the clipped edge, never the first row at rest. */
+[data-coding-rail]:has(.marker[data-pin-actions][data-pin-scrolled]) > [data-coding-browse] {
+	mask-image: linear-gradient(transparent, black 0.75rem);
+}

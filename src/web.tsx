@@ -115,7 +115,8 @@ export default defineFacet((host, self) => {
 			order: 95,
 			component: ({ model }) => <RailLayout model={model} bind={branches.bind} />,
 		},
-		{ slot: "body", part: tuning.id("dock"), order: 5, component: DockSection },
+		{ slot: "header", part: tuning.id("dock-header"), order: 1000, component: () => <DockSection header /> },
+		{ slot: "body", part: tuning.id("dock"), order: 5, component: () => <DockSection /> },
 	]);
 	// Group the holds under one provider so Pi can key them by plugin and position.
 	contribute(host, tuning.id("page"), (live) => {

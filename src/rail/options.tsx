@@ -10,9 +10,12 @@ import {
 import { messages } from "../messages.ts";
 import { useRailToggle } from "../settings.ts";
 import { hideLocks } from "./locks.ts";
+import { pinActions, pinDock } from "./pin.ts";
 import { manualUnread } from "./unread.ts";
 
 export function RailOptions() {
+	const [dock, setDock] = usePageSlot(pinDock);
+	const [pinned, setPinned] = usePageSlot(pinActions);
 	const { t } = useMessages(messages);
 
 	const [arrows, setArrows] = useRailToggle("showChevrons");
@@ -20,6 +23,20 @@ export function RailOptions() {
 	const [align, setAlign] = useRailToggle("alignSessions");
 	return (
 		<RowList>
+			<SwitchRow
+				data={{ "data-tuning-pin-actions": "" }}
+				checked={pinned}
+				label={t("pinActions")}
+				description={t("pinActionsHint")}
+				onChange={setPinned}
+			/>
+			<SwitchRow
+				data={{ "data-tuning-pin-dock": "" }}
+				checked={dock}
+				label={t("pinDock")}
+				description={t("pinDockHint")}
+				onChange={setDock}
+			/>
 			<SwitchRow
 				Icon={ChevronRightIcon}
 				data={{ "data-tuning-chevrons": "" }}

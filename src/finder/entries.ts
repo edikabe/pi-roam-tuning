@@ -51,6 +51,8 @@ export function useEntries(caps: Capabilities, available: Tab[]) {
 	for (const key of ["resume", "breadcrumbs", "times", "zen"] as const)
 		chat(key === "zen" ? "readGoal" : "resumeGoal", r(key), `[data-tuning-reading-${key}]`);
 	rail("unreadGoal", t("treeActivity"), "[data-tuning-tree-activity]", t("activityGroup"));
+	rail("sortGoal", t("pinActions"), "[data-tuning-pin-actions]");
+	rail("sortGoal", t("pinDock"), "[data-tuning-pin-dock]");
 	if (pulse) rail("unreadGoal", t("pulseStyle"), "[data-tuning-pulse]", t("badgeTerms"));
 	rail("unreadGoal", t("manualUnread"), "[data-tuning-manual-unread]", `${t("markUnread")} ${t("unreadGoal")}`);
 	if (caps.rootVisible) rail("sortGoal", t("placeStyles"), "[data-tuning-folders]", t("folderTerms"));

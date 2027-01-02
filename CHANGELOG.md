@@ -1,5 +1,10 @@
 # Tuning
 
+## [0.21.0]
+
+- **Sidebar**: **Pin sidebar actions** and **Pin the shortcut dock** are on by default in this browser. Turn either off to let that row scroll with the list. On desktop, the dock includes its settings button. Pulse scrolls with the conversations. If the window is too short, the sidebar returns to normal scrolling.
+- **Barre latérale** : **Épingler les commandes** et **Épingler le dock de raccourcis** sont activés par défaut dans ce navigateur. Désactive l’une ou l’autre option pour faire défiler la rangée correspondante avec la liste. Sur ordinateur, le bouton de réglages reste avec le dock. Pulse défile avec les discussions. Si la fenêtre est trop basse, le défilement normal reprend.
+
 ## [0.20.0]
 
 - Under **Sidebar → Unread and activity**, turn on **Project and space activity** in this browser. Each ancestor shows the native working indicator until the last accessible session stops, even when collapsed. The indicator aligns with session marks on the right. When Tempo is enabled, it automatically follows Tempo’s sidebar animation. Pulse is optional; unread counts stay separate.
